@@ -23,6 +23,15 @@ Description: "Diagnostic report profile for laboratory, diagnostic imaging, path
 
 
 
+// BREF-20: date the test was performed at the receiving facility
+* effective[x] MS
+* effective[x] insert ObligationOptional
+* effective[x] ^short = "When the test was performed (BREF-20)"
+
+* encounter MS
+* encounter insert ObligationOptional
+* encounter only Reference(ERefEncounter)
+
 * performer only Reference(PHCorePractitioner or PHCoreOrganization)
 
 * result only Reference(ERefObservation)

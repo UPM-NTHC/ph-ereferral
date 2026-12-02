@@ -66,7 +66,9 @@ Description: "Profile for ServiceRequest resource in the Philippine eReferral co
 // TDG Row REF-15: "Time Called" and other supporting clinical information
 // Clinical Summary elements: Conditions, Observations, Procedures, Medications,
 // Immunizations, and DiagnosticReports
-* supportingInfo only Reference(ERefCondition or ERefObservation or ERefProcedure or ERefMedicationAdministration or ERefImmunization or ERefDiagnosticReport)
+// Back referral (BREF-24 to BREF-28) adds discharge medications (MedicationRequest)
+// and treatment regimens (MedicationStatement). See decision D-011.
+* supportingInfo only Reference(ERefCondition or ERefObservation or ERefProcedure or ERefMedicationAdministration or ERefImmunization or ERefDiagnosticReport or ERefMedicationRequest or ERefMedicationStatement)
 
 // TDG Row REF-16: "Reason for Referral (service type)" - Clinical reason for the referral
 // TERMINOLOGY: for review

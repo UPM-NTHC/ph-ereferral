@@ -9,6 +9,8 @@
 
 This tutorial walks you through the complete eReferral initiation workflow using a **FHIR transaction Bundle**. You will learn how to submit a referral with conditional PUT for master data and POST for clinical data, and how to trace the referral through task state progression.
 
+> **Next:** After this tutorial, continue with [Ana Reyes Back Referral](sample-case-ana-reyes-back-referral.html) to close the referral loop when DRSTMH discharges the patient.
+
 ---
 
 ## Table of Contents

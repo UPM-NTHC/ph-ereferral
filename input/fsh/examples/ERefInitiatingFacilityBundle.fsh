@@ -122,6 +122,9 @@ Description: "Ana Luisa Reyes, 38-year-old female, G2P1, 32 weeks AOG, from Bara
 * address.extension[cityMunicipality].valueCoding = $PSGC#0600407000 "Kalibo"
 * address.extension[barangay].valueCoding = $PSGC#0600407013 "Poblacion"
 
+// Civil status (BREF-15, shown on the back referral form)
+* maritalStatus = http://terminology.hl7.org/CodeSystem/v3-MaritalStatus#M "Married"
+
 // Next of Kin — Husband (REF-29, profile requires contact.relationship + contact.name)
 * contact.relationship[0] = http://terminology.hl7.org/CodeSystem/v3-RoleCode#HUSB "Husband"
 * contact.name.use = #official
@@ -188,6 +191,9 @@ Description: "Kalibo Health Center, the initiating/referring facility for Ana Re
 * identifier[0].value = "3056"
 * identifier[+].system = "https://fhir.doh.gov.ph/phcore/Identifier/hcpn-code"
 * identifier[=].value = "Aklan HCPN"
+// BREF-12: Destination Facility PhilHealth Accreditation Number (PAN)
+* identifier[+].system = "http://nhdr.gov.ph/fhir/Identifier/philhealthaccreditationnumber"
+* identifier[=].value = "P06003056"
 
 // REF-8: Initiating Facility Contact Number
 * telecom.system = #phone
@@ -248,6 +254,9 @@ Description: "Dr. Rafael S. Tumbokon Memorial Hospital (DRSTMH), the receiving f
 * identifier[0].value = "513"
 * identifier[+].system = "https://fhir.doh.gov.ph/phcore/Identifier/hcpn-code"
 * identifier[=].value = "Aklan HCPN"
+// BREF-10: Receiving Facility PhilHealth Accreditation Number (PAN)
+* identifier[+].system = "http://nhdr.gov.ph/fhir/Identifier/philhealthaccreditationnumber"
+* identifier[=].value = "H06000513"
 
 * telecom.system = #phone
 * telecom.value = "(043) 756-3124"

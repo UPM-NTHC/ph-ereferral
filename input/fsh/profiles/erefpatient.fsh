@@ -62,6 +62,12 @@ Description: "Patient profile for the Philippine eReferral system. Extends PHCor
 * birthDate insert ObligationRequired
 
 
+// Civil status (BREF-15, back referral form)
+* maritalStatus MS
+* maritalStatus insert ObligationOptional
+* maritalStatus ^short = "Civil status (BREF-15)"
+
+
 // Invariant: If contact is provided, relationship should indicate the nature of the relationship
 Invariant: ereferral-patient-1
 Description: "If contact is provided, either name or telecom must be present."
