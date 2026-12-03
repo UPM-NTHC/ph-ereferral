@@ -36,7 +36,12 @@ Description: "Dr. Teresa Santos, attending obstetrician-gynecologist at Dr. Rafa
 * name.family = "Santos"
 * name.given[0] = "Teresa"
 * name.prefix = "Dr."
-* identifier.system = "https://prc.gov.ph/"
+// PH Core 0.2.1: the PRC license is a qualification (slice PRCLicense, invariant ph-prc-001).
+* qualification[PRCLicense].code = $phcore-prc#2200 "Physician"
+* qualification[PRCLicense].identifier.system = "https://www.prc.gov.ph"
+* qualification[PRCLicense].identifier.value = "6123457"
+// Searchable copy of the PRC number for the conditional PUT
+* identifier.system = "https://www.prc.gov.ph"
 * identifier.value = "6123457"
 
 
@@ -51,8 +56,9 @@ Description: "Links Dr. Teresa Santos to Dr. Rafael S. Tumbokon Memorial Hospita
 * organization.reference = "urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126"
 // BREF-05: reuses the Practitioner Role value set from the forward referral
 * code = $sct#158965000 "Medical practitioner"
-* identifier.system = "https://prc.gov.ph/"
-* identifier.value = "6123457"
+// Facility-scoped role identifier: <NHFR code>-<PRC number> (see the submission Bundle notes)
+* identifier.system = "https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role"
+* identifier.value = "513-6123457"
 
 
 // --- ENCOUNTER — BREF-01 Admission, BREF-02 Discharge -------------------------
@@ -386,7 +392,8 @@ Description: "Forward referral Task closed by DRSTMH at discharge. Task.output p
 //
 // The forward referral already exists on the server, so basedOn uses a
 // literal reference (ServiceRequest/ExampleERefServiceRequest) rather than a
-// urn:uuid. Entries referenced by later entries appear first.
+// urn:uuid. Conditional PUT identifiers follow PH Core 0.2.1 (see the submission
+// Bundle notes). Entry order is for readability only.
 // =============================================================================
 
 Instance: ExampleERefBackReferralBundle
@@ -406,22 +413,22 @@ Description: "Transaction bundle for Ana Reyes' back referral from Dr. Rafael S.
 * entry[+].fullUrl = "urn:uuid:af76fd20-1a44-4ca5-a2c9-7f6fa37a9c2b"
 * entry[=].resource = ExampleERefPractitionerAttending
 * entry[=].request.method = #PUT
-* entry[=].request.url = "Practitioner?identifier=https://prc.gov.ph/|6123457"
+* entry[=].request.url = "Practitioner?identifier=https://www.prc.gov.ph|6123457"
 
 * entry[+].fullUrl = "urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b"
 * entry[=].resource = ExampleERefOrganizationKaliboHC
 * entry[=].request.method = #PUT
-* entry[=].request.url = "Organization?identifier=https://fhir.doh.gov.ph/phcore/Identifier/doh-nhfr-code|3056"
+* entry[=].request.url = "Organization?identifier=https://nhfr.doh.gov.ph/|3056"
 
 * entry[+].fullUrl = "urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126"
 * entry[=].resource = ExampleERefOrganizationDRSTMH
 * entry[=].request.method = #PUT
-* entry[=].request.url = "Organization?identifier=https://fhir.doh.gov.ph/phcore/Identifier/doh-nhfr-code|513"
+* entry[=].request.url = "Organization?identifier=https://nhfr.doh.gov.ph/|513"
 
 * entry[+].fullUrl = "urn:uuid:35108c5e-43c7-478c-bc84-eda21924947b"
 * entry[=].resource = ExampleERefPractitionerRoleAttending
 * entry[=].request.method = #PUT
-* entry[=].request.url = "PractitionerRole?identifier=https://prc.gov.ph/|6123457"
+* entry[=].request.url = "PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role|513-6123457"
 
 // ---- Clinical / business data: POST -----------------------------------------
 * entry[+].fullUrl = "urn:uuid:51f71c33-07d3-4f96-98cb-8ad15703ad8a"
