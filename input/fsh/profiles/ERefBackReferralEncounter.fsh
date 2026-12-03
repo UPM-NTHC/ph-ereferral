@@ -10,7 +10,7 @@
 Profile: ERefBackReferralEncounter
 Parent: ERefEncounter
 Id: ereferral-back-referral-encounter
-Title: "ERefBackReferralEncounter"
+Title: "PH eReferral Back Referral Encounter"
 Description: "The admission or visit at the receiving facility that ends in discharge and a back referral. A new Encounter, separate from the forward referral encounter at the referring facility."
 
 // Link to the forward referral that brought the patient in

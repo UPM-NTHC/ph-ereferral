@@ -1,6 +1,6 @@
-### EReferral DiagnosticReport
+### PH eReferral DiagnosticReport
 
-The **EReferral DiagnosticReport** profile represents diagnostic reports shared as supporting clinical information in a Philippine eReferral. Reports are linked from `ServiceRequest.supportingInfo`.
+The **PH eReferral DiagnosticReport** profile represents diagnostic reports shared as supporting clinical information in a Philippine eReferral. Reports are linked from `ServiceRequest.supportingInfo`.
 
 The minimum requirement is `DiagnosticReport.presentedForm` with an `Attachment` carrying the complete report content. `presentedForm.contentType` is required when `presentedForm` is populated.
 

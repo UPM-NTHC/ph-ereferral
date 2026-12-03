@@ -1,7 +1,7 @@
 Profile: ERefServiceRequest
 Parent: PHCoreServiceRequest
 Id: ereferral-service-request
-Title: "EReferral ServiceRequest"
+Title: "PH eReferral ServiceRequest"
 Description: "Profile for ServiceRequest resource in the Philippine eReferral context. This profile defines the core referral request structure for referring patients between healthcare facilities."
 // Must Support Elements - arranged by TDG Row sequence (REF-1 to REF-21)
 

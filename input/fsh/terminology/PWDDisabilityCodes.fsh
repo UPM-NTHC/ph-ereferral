@@ -3,7 +3,7 @@
 
 CodeSystem: PWDDisabilityTypeCS
 Id: pwd-disability-type-cs
-Title: "PWD Disability Type Code System"
+Title: "PH eReferral PWD Disability Type Code System"
 Description: "Code system for types of disability as defined by the Philippine government for PWD registration."
 * ^status = #draft
 * ^experimental = true
@@ -22,7 +22,7 @@ Description: "Code system for types of disability as defined by the Philippine g
 
 ValueSet: PWDDisabilityTypeVS
 Id: pwd-disability-type-vs
-Title: "PWD Disability Type Value Set"
+Title: "PH eReferral PWD Disability Type Value Set"
 Description: "Value set for types of disability as defined by the Philippine government for PWD registration."
 * ^status = #draft
 * ^experimental = true

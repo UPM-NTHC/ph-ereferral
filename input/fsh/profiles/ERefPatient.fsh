@@ -4,7 +4,7 @@
 Profile: ERefPatient
 Parent: PHCorePatient
 Id: ereferral-patient
-Title: "ERefPatient"
+Title: "PH eReferral Patient"
 Description: "Patient profile for the Philippine eReferral system. Extends PHCorePatient with additional elements specific to referral workflows. This profile supports the patient demographic requirements defined in the eReferral TDG (Technical Development Group) mapping, elements REF-21 through REF-30."
 
 // Inherited from PHCorePatient:

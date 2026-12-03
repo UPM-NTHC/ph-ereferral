@@ -1,7 +1,7 @@
 Profile: ERefProvenance
 Parent: PHCoreProvenance
 Id: ereferral-provenance
-Title: "EReferral Provenance"
+Title: "PH eReferral Provenance"
 Description: "Profile for tracking audit trail of eReferral actions including signatures and timestamps in the Philippine eReferral context."
 
 
