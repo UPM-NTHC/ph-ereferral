@@ -8,7 +8,7 @@
 Profile: ERefMedicationStatement
 Parent: PHCoreMedicationStatement
 Id: ereferral-medication-statement
-Title: "EReferral MedicationStatement"
+Title: "PH eReferral MedicationStatement"
 Description: "Treatment regimen the patient was started on, resumed, or not given at the receiving facility, shared with the back referral (BREF-26 to BREF-28)."
 
 // BREF-26: registry or shared health record identifier for the regimen

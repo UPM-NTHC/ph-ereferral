@@ -1,6 +1,6 @@
-### EReferral RelatedPerson Profile
+### PH eReferral RelatedPerson Profile
 
-The **EReferral RelatedPerson** profile represents an optional patient contact exchanged as a separate resource in the Philippine eReferral workflow.
+The **PH eReferral RelatedPerson** profile represents an optional patient contact exchanged as a separate resource in the Philippine eReferral workflow.
 
 Use this profile when next-of-kin, emergency contact, guardian, or accompanying-person details need to be represented independently from `Patient.contact`. The profile maps to TDG element **REF-29: Accompanied By / Next of Kin**.
 
@@ -15,7 +15,7 @@ This profile supports:
 
 #### PH Core Alignment
 
-This profile extends **PHCoreRelatedPerson**. PH Core already provides the Philippine localization for RelatedPerson, including PH Core address support. EReferral adds referral-specific must-support expectations and an extensible binding for common relationship roles.
+This profile extends **PHCoreRelatedPerson**. PH Core already provides the Philippine localization for RelatedPerson, including PH Core address support. PH eReferral adds referral-specific must-support expectations and an extensible binding for common relationship roles.
 
 #### Optionality
 

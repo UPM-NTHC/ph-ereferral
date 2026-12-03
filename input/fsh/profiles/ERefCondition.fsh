@@ -1,7 +1,7 @@
 Profile: ERefCondition
 Parent: PHCoreCondition
 Id: ereferral-condition
-Title: "EReferral Condition"
+Title: "PH eReferral Condition"
 Description: "Condition profile for diagnoses, problems, or clinical conditions relevant to a Philippine eReferral request."
 
 // TDG Row REF-16: Clinical reason for referral via ServiceRequest.reasonReference

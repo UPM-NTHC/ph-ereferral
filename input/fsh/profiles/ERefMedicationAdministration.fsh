@@ -1,7 +1,7 @@
 Profile: ERefMedicationAdministration
 Parent: PHCoreMedicationAdministration
 Id: ereferral-medication-administration
-Title: "EReferral MedicationAdministration"
+Title: "PH eReferral MedicationAdministration"
 Description: "Profile for medications administered to patients in the Philippine eReferral context. Captures medications given as part of treatment (REF-39). Linked to the encounter via MedicationAdministration.context for clinical context."
 
 // TDG Row REF-39: "Treatment Given" - Stabilization procedures/meds
