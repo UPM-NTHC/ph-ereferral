@@ -46,3 +46,17 @@ The extension http://hl7.org/fhir/StructureDefinition/elementdefinition-maxValue
 # === INFORMATION 04: This string is inherited from FHIR R4 MedicationDispense mapping metadata. ===
 # The angle-bracket notation names HL7 v2 datatypes in the daysSupply mapping; it is literal source documentation, not authored HTML markup.
 The string value contains text that looks like embedded HTML tags. If this content is rendered to HTML without appropriate post-processing, it may be a security risk
+
+# --- eReferral-specific: bp component co-coding (TDG REF-33) ---
+#   Five encodings of ExampleERefObservationBP were built and compared before this entry was added.
+#   V1 LOINC components + SNOMED panel: 0 bp rows (58 hints), but no per-component SNOMED.
+#   V2 LOINC + SNOMED on each component: 4 information rows, 43 warnings, 2 errors. This is the shipped encoding.
+#   V3 SNOMED-only components: 4 slice-cardinality errors ("a matching slice is required, but not found"); the slices need LOINC.
+#   V4 SNOMED-only panel: 0 rows only because the spec-mandated bp validation never runs, so the LOINC panel code is lost.
+#   V5 component SNOMED codes moved onto Observation.code: 0 rows, but code codings must be synonyms of one concept.
+#   Slicing: Observation.component.code.coding is sliced on (system, code) with rules = open, so a second coding
+#   can never match a slice and the note is unavoidable for V2. It is informational, not a conformance failure.
+#   The SystolicBP and DiastolicBP slices keep min = 1, and a wrong component code (tested: LOINC 8867-4 in
+#   component[0].code) still fails "a matching slice is required, but not found", so this entry cannot hide a defect.
+#   Revisit if the bp slicing rules change or the validator stops reporting unnamed-slice notes for open slicing.
+This element does not match any known slice defined in the profile http://hl7.org/fhir/StructureDefinition/bp|%
