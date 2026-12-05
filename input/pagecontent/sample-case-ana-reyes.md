@@ -9,6 +9,8 @@
 
 This tutorial walks you through the complete eReferral initiation workflow using a **FHIR transaction Bundle**. You will learn how to submit a referral with conditional PUT for master data and POST for clinical data, and how to trace the referral through task state progression.
 
+> **Next:** After this tutorial, continue with [Ana Reyes Back Referral](sample-case-ana-reyes-back-referral.html) to close the referral loop when DRSTMH discharges the patient.
+
 ---
 
 ## Table of Contents
@@ -217,7 +219,7 @@ Accept: application/fhir+json
       "fullUrl": "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542",
       "resource": {
         "resourceType": "Patient",
-        "meta": {"profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ERefPatient"]},
+        "meta": {"profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-patient"]},
         "name": [{"use": "official", "family": "Reyes", "given": ["Ana", "Luisa"]}],
         "gender": "female",
         "birthDate": "1988-03-12",
@@ -247,22 +249,31 @@ Accept: application/fhir+json
       "resource": {
         "resourceType": "Practitioner",
         "meta": {"profile": ["https://fhir.doh.gov.ph/phcore/StructureDefinition/ph-core-practitioner"]},
-        "identifier": [{"system": "https://prc.gov.ph/", "value": "5466863"}],
-        "name": [{"use": "official", "family": "Villanueva", "given": ["Maria"], "prefix": ["Dr."]}]
+        "identifier": [{"system": "https://www.prc.gov.ph", "value": "5466863"}],
+        "name": [{"use": "official", "family": "Villanueva", "given": ["Maria"], "prefix": ["Dr."]}],
+        // PH Core 0.2.1: PRC license as qualification[PRCLicense]
+        "qualification": [{
+          "identifier": [{"system": "https://www.prc.gov.ph", "value": "5466863"}],
+          "code": {"coding": [{"system": "https://fhir.doh.gov.ph/phcore/CodeSystem/prc", "code": "2200", "display": "Physician"}]}
+        }]
       },
       // PUT by PRC license number → upsert Practitioner (referring: Dr. Villanueva)
-      "request": {"method": "PUT", "url": "Practitioner?identifier=https://prc.gov.ph/|5466863"}
+      "request": {"method": "PUT", "url": "Practitioner?identifier=https://www.prc.gov.ph|5466863"}
     },
     {
       "fullUrl": "urn:uuid:4f8b2c1d-9a3e-4b7c-8d1f-2e6a5b3c0d9e",
       "resource": {
         "resourceType": "Practitioner",
         "meta": {"profile": ["https://fhir.doh.gov.ph/phcore/StructureDefinition/ph-core-practitioner"]},
-        "identifier": [{"system": "https://prc.gov.ph/", "value": "7890123"}],
-        "name": [{"use": "official", "family": "Lim", "given": ["Carlos"], "prefix": ["Dr."]}]
+        "identifier": [{"system": "https://www.prc.gov.ph", "value": "7890123"}],
+        "name": [{"use": "official", "family": "Lim", "given": ["Carlos"], "prefix": ["Dr."]}],
+        "qualification": [{
+          "identifier": [{"system": "https://www.prc.gov.ph", "value": "7890123"}],
+          "code": {"coding": [{"system": "https://fhir.doh.gov.ph/phcore/CodeSystem/prc", "code": "2200", "display": "Physician"}]}
+        }]
       },
       // PUT by PRC license number → upsert Practitioner (receiving: Dr. Carlos Lim)
-      "request": {"method": "PUT", "url": "Practitioner?identifier=https://prc.gov.ph/|7890123"}
+      "request": {"method": "PUT", "url": "Practitioner?identifier=https://www.prc.gov.ph|7890123"}
     },
     {
       "fullUrl": "urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b",
@@ -271,8 +282,9 @@ Accept: application/fhir+json
         "meta": {"profile": ["https://fhir.doh.gov.ph/phcore/StructureDefinition/ph-core-organization"]},
         "name": "Kalibo Health Center",
         "identifier": [
-          {"system": "https://fhir.doh.gov.ph/phcore/Identifier/doh-nhfr-code", "value": "3056"},
-          {"system": "https://fhir.doh.gov.ph/phcore/Identifier/hcpn-code", "value": "Aklan HCPN"}
+          {"system": "https://nhfr.doh.gov.ph/", "value": "3056"},
+          {"system": "https://fhir.doh.gov.ph/phcore/Identifier/hcpn-code", "value": "Aklan HCPN"},
+          {"system": "http://nhdr.gov.ph/fhir/Identifier/philhealthaccreditationnumber", "value": "P06003056"}
         ],
         "telecom": [{"system": "phone", "value": "(043) 756-2233", "use": "work"}],
         "address": [{
@@ -286,19 +298,20 @@ Accept: application/fhir+json
         }]
       },
       // PUT by NHFR code → upsert Organization (referring: KHC)
-      "request": {"method": "PUT", "url": "Organization?identifier=https://fhir.doh.gov.ph/phcore/Identifier/doh-nhfr-code|3056"}
+      "request": {"method": "PUT", "url": "Organization?identifier=https://nhfr.doh.gov.ph/|3056"}
     },
     {
       "fullUrl": "urn:uuid:06924c91-7363-40ab-932b-6f64d0a102b9",
       "resource": {
         "resourceType": "PractitionerRole",
-        "meta": {"profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ERefPractitionerRole"]},
+        "meta": {"profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-practitioner-role"]},
+        "identifier": [{"system": "https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role", "value": "3056-5466863"}],
         "practitioner": {"reference": "urn:uuid:309021d0-7abe-4b54-b2e9-23a056851d0e"},
         "organization": {"reference": "urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b"},
         "code": [{"coding": [{"system": "http://snomed.info/sct", "code": "158965000", "display": "Medical practitioner"}]}]
       },
-      // PUT by PRC ID → upsert PractitionerRole (referring: KHC, inherits Practitioner's PRC)
-      "request": {"method": "PUT", "url": "PractitionerRole?identifier=https://prc.gov.ph/|5466863"}
+      // PUT by facility-scoped role ID (<NHFR>-<PRC>) → upsert PractitionerRole (referring: Dr. Villanueva at KHC)
+      "request": {"method": "PUT", "url": "PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role|3056-5466863"}
     },
     {
       "fullUrl": "urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126",
@@ -307,25 +320,27 @@ Accept: application/fhir+json
         "meta": {"profile": ["https://fhir.doh.gov.ph/phcore/StructureDefinition/ph-core-organization"]},
         "name": "Dr. Rafael S. Tumbokon Memorial Hospital",
         "identifier": [
-          {"system": "https://fhir.doh.gov.ph/phcore/Identifier/doh-nhfr-code", "value": "513"},
-          {"system": "https://fhir.doh.gov.ph/phcore/Identifier/hcpn-code", "value": "Aklan HCPN"}
+          {"system": "https://nhfr.doh.gov.ph/", "value": "513"},
+          {"system": "https://fhir.doh.gov.ph/phcore/Identifier/hcpn-code", "value": "Aklan HCPN"},
+          {"system": "http://nhdr.gov.ph/fhir/Identifier/philhealthaccreditationnumber", "value": "H06000513"}
         ],
         "telecom": [{"system": "phone", "value": "(043) 756-3124", "use": "work"}]
       },
       // PUT by NHFR code → upsert Organization (receiving: DRSTMH)
-      "request": {"method": "PUT", "url": "Organization?identifier=https://fhir.doh.gov.ph/phcore/Identifier/doh-nhfr-code|513"}
+      "request": {"method": "PUT", "url": "Organization?identifier=https://nhfr.doh.gov.ph/|513"}
     },
     {
       "fullUrl": "urn:uuid:6ce0a17b-7fb3-4075-a524-3afd390731de",
       "resource": {
         "resourceType": "PractitionerRole",
-        "meta": {"profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ERefPractitionerRole"]},
+        "meta": {"profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-practitioner-role"]},
+        "identifier": [{"system": "https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role", "value": "513-7890123"}],
         "practitioner": {"reference": "urn:uuid:4f8b2c1d-9a3e-4b7c-8d1f-2e6a5b3c0d9e"},
         "organization": {"reference": "urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126"},
         "code": [{"coding": [{"system": "http://snomed.info/sct", "code": "158965000", "display": "Medical practitioner"}]}]
       },
-      // PUT by PRC ID → upsert PractitionerRole (receiving: DRSTMH, inherits Dr. Carlos Lim's PRC)
-      "request": {"method": "PUT", "url": "PractitionerRole?identifier=https://prc.gov.ph/|7890123"}
+      // PUT by facility-scoped role ID (<NHFR>-<PRC>) → upsert PractitionerRole (receiving: Dr. Carlos Lim at DRSTMH)
+      "request": {"method": "PUT", "url": "PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role|513-7890123"}
     }
     // ── Clinical / Business Data: POST entries (new resource per referral) ──
     // Entries 8–20 (ServiceRequest, Encounter, Conditions, Observations,

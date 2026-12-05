@@ -56,7 +56,9 @@ This FHIR IG is provided for testing purposes and is not yet suitable for produc
 
 For the narrative and policy foundation of this implementation guide, see [WHO SMART Guidelines L1 Basis for the PH eReferral IG](who-smart-l1.html).
 
-For the minimum v0.1 testing path, build instructions, fixture pack, and release-readiness checklist, see [v0.1 Connectathon Quick-Start, Test Pack, and Release Readiness](connectathon-readiness.html).
+Version 0.2 covers the complete referral loop: the **forward referral** from an initiating facility to a receiving facility, and the **back referral** from the receiving facility after discharge. See the [Referral Workflow](referral-workflow.html), the [Ana Reyes forward referral](sample-case-ana-reyes.html) and [back referral](sample-case-ana-reyes-back-referral.html) tutorials, and the [Scope and Release Notes](v01-scope.html).
+
+For the minimum v0.2 testing path, build instructions, fixture pack, and release-readiness checklist, see [Connectathon Quick-Start, Test Pack, and Release Readiness](connectathon-readiness.html).
 
 ## What is a Use Case IG?
 

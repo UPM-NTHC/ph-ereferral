@@ -1,9 +1,9 @@
-# v0.1 Referral Logical Information Model
+# Referral Logical Information Model
 
 ## Purpose
 
-This page describes the logical information model for the v0.1 PH eReferral
-package. It defines the main groups of information that should be available for
+This page describes the logical information model for the v0.2 PH eReferral
+package, covering both the forward referral and the back referral. It defines the main groups of information that should be available for
 a safe referral handover before describing how those groups relate to current
 PeReF FHIR profiles, examples, and illustrative RESTful interactions.
 
@@ -15,7 +15,7 @@ logical model structure and add approved clinical content where needed.
 
 ## Guiding Principle
 
-For v0.1, PeReF uses the principle that a referral package should contain
+For v0.2, PeReF uses the principle that a referral package should contain
 enough core information for the receiving facility to:
 
 - identify the patient;
@@ -61,18 +61,21 @@ considering the physical FHIR representation.
 | Clinical context and prior care | What is the patient's current condition, and what has already been done? | Supports safe handover, continuity of care, and avoidance of duplicate or unsafe treatment. | `ServiceRequest.supportingInfo`; Observation; Condition; Procedure; [EReferral MedicationAdministration](StructureDefinition-ereferral-medication-administration.html); [ERefImmunization](StructureDefinition-ereferral-immunization.html). |
 | Workflow and response tracking | Where is the referral in the process, and what has the receiving side reported? | Tracks responsibility, response, redirection, and closure without changing the clinical referral request itself. | [EReferral Task](StructureDefinition-ereferral-task.html); `Task.focus`; `Task.status`; `Task.businessStatus`; `Task.statusReason`; `Task.output`. |
 | Audit and provenance | Who submitted, signed, or changed referral information? | Supports traceability, trust, review, and medico-legal accountability. | [EReferral Provenance](StructureDefinition-ereferral-provenance.html); `ServiceRequest.relevantHistory`; `Provenance.target`; `Provenance.recorded`; `Provenance.agent`; `Provenance.signature`. |
+| Discharge and outcome (back referral) | What happened at the receiving facility, and when was the patient discharged? | Lets the referring facility continue care without repeating work. | [ERefBackReferralEncounter](StructureDefinition-ereferral-back-referral-encounter.html) `period`; final diagnosis in `ServiceRequest.reasonReference`; physical exam, initial impression, management, and tests in `ServiceRequest.supportingInfo`. |
+| Discharge medication and treatment (back referral) | What should the patient keep taking, and what was started, held, or not given? | Supports medication continuity and avoids unsafe gaps or duplicates. | [EReferral MedicationRequest](StructureDefinition-ereferral-medication-request.html); [EReferral MedicationStatement](StructureDefinition-ereferral-medication-statement.html). |
+| Follow-up (back referral) | Where and when should the patient be seen next, and what should they do at home? | Closes the referral loop and supports continuity of primary care. | [EReferral Back Referral ServiceRequest](StructureDefinition-ereferral-back-referral-service-request.html) `patientInstruction`, `performer`, and `basedOn`; back referral Task. |
 {:.ph-table}
 
 <!-- markdownlint-enable MD013 -->
 
-## v0.1 Data Dictionary Traceability
+## Data Dictionary Traceability
 
 The data dictionary remains the source of individual data elements. This page
-groups the v0.1 general referral elements into referral-package concepts so
+groups the forward (REF) and back referral (BREF) elements into referral-package concepts so
 reviewers and implementers can discuss the dataset without starting from FHIR
 paths.
 
-Current draft mapping references include these v0.1 row clusters and gap
+Current draft mapping references include these row clusters and gap
 annotations so missing row numbers are not read as accidental omissions:
 
 <!-- markdownlint-disable MD013 -->
@@ -90,6 +93,19 @@ annotations so missing row numbers are not read as accidental omissions:
 | Removed data dictionary row | REF-20 | Removed in current data dictionary |
 | Patient demographics and contact details | REF-21 to REF-30 | Patient identity |
 | Treatment given | REF-39 | Clinical context and prior care |
+| Admission and discharge dates | BREF-01, BREF-02 | Discharge and outcome |
+| Back-referring attending physician and role | BREF-04, BREF-05 | Sending context (of the back referral) |
+| Back referral signature | BREF-07 | Audit and provenance (in TDG review) |
+| Receiving facility address and PAN | BREF-08, BREF-10 | Sending context (of the back referral) |
+| Destination facility and PAN | BREF-11, BREF-12 | Receiving context (of the back referral) |
+| Date of back referral and registry entry | BREF-14, BREF-33 | Referral request; workflow tracking |
+| Civil status | BREF-15 | Patient identity |
+| Physical exam, impression, diagnosis, management, tests | BREF-16 to BREF-21 | Discharge and outcome |
+| Recommendations and remarks | BREF-22, BREF-23 | Follow-up |
+| Discharge medications and treatment regimen | BREF-24 to BREF-28 | Discharge medication and treatment |
+| Home instruction, follow-up date and facility | BREF-29 to BREF-31 | Follow-up |
+| Date received by destination facility | BREF-34 | Workflow and response tracking |
+| Rejected back referral rows | BREF-03, BREF-06, BREF-09, BREF-13, BREF-32 | Not profiled (see Decision Log D-014) |
 {:.ph-table}
 
 <!-- markdownlint-enable MD013 -->
@@ -126,6 +142,9 @@ specialty or program-specific referral use cases.
 | Workflow tracking to request | `Task.focus` | The Task tracking status, receiving response, assignment, and closure for the ServiceRequest. |
 | Audit record to request | `ServiceRequest.relevantHistory`; `Provenance.target` | The provenance record for signatures, submissions, and updates. |
 | ServiceRequest to Encounter | `ServiceRequest.encounter` | The encounter associated with acting on or closing the referral. |
+| Back referral to forward referral | `ServiceRequest.basedOn` | The back referral answers the forward referral. |
+| Receiving-facility stay to forward referral | `Encounter.basedOn` | The admission or visit that the forward referral led to. |
+| Forward referral closure | `Task.output.valueReference` | The completed forward referral Task points to the back referral. |
 | Clinical Summary Resources to Encounter | `Condition.encounter`;  `Observation.encounter`; `Procedure.encounter`; `DiagnosticReport.encounter` | The encounter associated with the clinical summary resources. |
 {:.ph-table}
 
@@ -208,6 +227,8 @@ from the diagram for readability.
 | Record onward referral | `POST /ServiceRequest`; `PUT/PATCH /Task/{id}` | ServiceRequest, Task | An onward ServiceRequest can use `ServiceRequest.replaces` to link back to the previous referral request. |
 | Record audit event or signature | `POST /Provenance` | ERefProvenance | Provenance can target the ServiceRequest and record signer, author, update, or other auditable activity. |
 | Record encounter or closure context | `POST /Encounter`; `PUT/PATCH /Task/{id}` | ERefEncounter, Task | Encounter can point back to the referral using `Encounter.basedOn`. Task completion records closure of the workflow tracking item. |
+| Send the back referral | `POST /` with a transaction Bundle, or `POST /ServiceRequest` then `POST /Task` | ERefBackReferralEncounter, ERefBackReferralServiceRequest, ERefTask | `ServiceRequest.basedOn` points to the forward referral. Close the forward referral Task with `PUT/PATCH /Task/{id}` (`status = completed`, `output` = back referral). |
+| Receive the back referral | `GET /ServiceRequest?based-on=ServiceRequest/{id}`; `PUT/PATCH /Task/{id}` | ServiceRequest, Task | The destination facility finds the back referral and sets its Task to `received` (BREF-34). |
 | Submit as one package when supported | `POST /` with a transaction Bundle | Bundle containing the referral package resources | Transaction Bundles are useful for keeping references consistent, but server support and security rules must be confirmed. |
 {:.ph-table}
 
@@ -217,7 +238,7 @@ from the diagram for readability.
 
 Reviewers should confirm:
 
-- the logical groups match clinical and operational expectations for v0.1;
+- the logical groups match clinical and operational expectations for v0.2;
 - the data dictionary row clusters are accurate;
 - the profile relationships are consistent with the current PeReF profiles;
 - REST interaction examples match the intended server CapabilityStatement;

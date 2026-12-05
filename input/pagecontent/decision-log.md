@@ -1,6 +1,6 @@
-# v0.1 Decision Log and ADR Status
+# Decision Log and ADR Status
 
-This page records the decision status relevant to the v0.1 connectathon readiness guide. It is not a full architectural decision record system; it identifies accepted, provisional, and pending decisions that affect testing.
+This page records the decision status relevant to the v0.1 and v0.2 connectathon readiness guides. It is not a full architectural decision record system; it identifies accepted, provisional, and pending decisions that affect testing.
 
 ## Decision Summary
 
@@ -15,15 +15,21 @@ This page records the decision status relevant to the v0.1 connectathon readines
 | D-005 | Receiving-facility response states | Pending review | Current fixtures support requested, accepted, and completed. Richer received, accepted, rejected, and referred-onward semantics are under review. | Issue [#47](https://github.com/ph-ereferral-organization/ph-ereferral/issues/47), PR [#84](https://github.com/ph-ereferral-organization/ph-ereferral/pull/84) |
 | D-006 | Non-response and SLA handling | Deferred | Non-response is out of scope until timing and escalation rules are formally defined. | Issue [#47](https://github.com/ph-ereferral-organization/ph-ereferral/issues/47) |
 | D-007 | Versioned release deployment | Pending | No formal versioned v0.1 release URL or tag is available yet. | Issue [#73](https://github.com/ph-ereferral-organization/ph-ereferral/issues/73) |
-| D-008 | Back-referral | Deferred for this test pack | Back-referral is policy-relevant but is not included in the v0.1 minimum connectathon path. | [WHO SMART L1 Basis](who-smart-l1.html) |
+| D-008 | Back-referral | Accepted for v0.2 testing (was deferred in v0.1) | Back referral is part of the v0.2 connectathon path, based on the CDG Back Referral Data Dictionary rows marked "Final for IG Dev". | [Referral Workflow](referral-workflow.html), [WHO SMART L1 Basis](who-smart-l1.html) |
+| D-009 | Back-referral linkage | Accepted for v0.2 testing | A back referral is a new ServiceRequest authored by the receiving facility, with `basedOn` pointing to the forward referral. It has its own Task (`code = back-referral`). The forward referral Task is completed with `output` pointing to the back referral. This follows CDG mappings BREF-11 ("Facility in the Task & ServiceRequest"), BREF-14 (`ServiceRequest.authoredOn`) and BREF-34 (`Task.status = received`). | [EReferral Back Referral ServiceRequest](StructureDefinition-ereferral-back-referral-service-request.html) |
+| D-010 | Back-referral document | Accepted for v0.2 testing | No Composition or document Bundle is defined for back referral in v0.2, although BREF-07 mentions an `ERefBackReferralComposition`. One representation (ServiceRequest plus referenced resources) keeps the connectathon path simple. A document form can be added later if a signed, printable record is required. | BREF-07 |
+| D-011 | Medication content in referrals | Accepted for v0.2 testing | `ServiceRequest.supportingInfo` on the base EReferral ServiceRequest now also allows ERefMedicationRequest and ERefMedicationStatement, so the back referral can carry discharge medications (BREF-24, BREF-25) and treatment regimens (BREF-26 to BREF-28). Forward referrals may use them too. | [EReferral ServiceRequest](StructureDefinition-ereferral-service-request.html) |
+| D-012 | Initial impression vs final diagnosis | Provisional | Both are ERefCondition with category `encounter-diagnosis`. Initial impression (BREF-17) uses `verificationStatus = provisional` and goes in `supportingInfo`; final diagnosis (BREF-18) uses `verificationStatus = confirmed` and goes in `reasonReference`. CDG note "Use RS Condition.category.code" needs confirmation. | BREF-17, BREF-18 |
+| D-013 | Treatment regimen status | Provisional | CDG draft terms map to R4 `MedicationStatement.status`: active to `active`, hold to `on-hold`, inactive to `stopped`, noncompliant or not given to `not-taken`. A warning invariant asks for `statusReason` when `not-taken` (BREF-28). | [EReferral MedicationStatement](StructureDefinition-ereferral-medication-statement.html) |
+| D-014 | Rejected and in-review BREF rows | Accepted for v0.2 testing | Not profiled: BREF-03 (time out of unit), BREF-06 (practitioner contact), BREF-09 (facility contact number), BREF-13 (destination health personnel), and BREF-32 (copy given to patient), all rejected by TDG. BREF-07 (signature) is in review; Provenance records authorship without a signature in the examples. | CDG Back Referral Data Dictionary |
 
 </div>
 
 ## ADR Status
 
-Formal ADR files are not yet present in this repository. Until ADR files are added, this page should be used as the release-readiness decision index for the v0.1 test pack.
+Formal ADR files are not yet present in this repository. Until ADR files are added, this page should be used as the release-readiness decision index for the v0.2 test pack.
 
 Before tagging a release candidate, reviewers should either:
 
-- confirm that this decision summary is sufficient for v0.1, or
+- confirm that this decision summary is sufficient for v0.2, or
 - create formal ADR files and replace the provisional entries with links to those ADRs.
