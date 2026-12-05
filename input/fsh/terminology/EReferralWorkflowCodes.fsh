@@ -3,7 +3,7 @@
 
 CodeSystem: EReferralWorkflowCS
 Id: ereferral-workflow
-Title: "eReferral Workflow Code System"
+Title: "PH eReferral Workflow Code System"
 Description: "Local workflow codes for Philippine eReferral receiving-facility responses and related referral coordination events."
 * ^status = #draft
 * ^experimental = false
@@ -21,7 +21,7 @@ Description: "Local workflow codes for Philippine eReferral receiving-facility r
 
 ValueSet: EReferralReceivingResponse
 Id: ereferral-receiving-response
-Title: "eReferral Receiving Facility Response"
+Title: "PH eReferral Receiving Facility Response Value Set"
 Description: "Response states used by a receiving facility after referral receipt in the PH eReferral workflow."
 * ^status = #draft
 * ^experimental = false

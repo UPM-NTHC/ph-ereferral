@@ -1,7 +1,7 @@
 Profile: ERefTask
 Parent: PHCoreTask
 Id: ereferral-task
-Title: "EReferral Task"
+Title: "PH eReferral Task"
 Description: "Task profile for Philippine eReferral workflow management. Tracks referral state transitions from request through completion, supporting workflow coordination between sending and receiving facilities."
 
 // TDG Row REF-9: "Care Navigator" -> Task.owner / Task.requester for task assignment

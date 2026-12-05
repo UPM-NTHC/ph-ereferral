@@ -217,12 +217,12 @@ Search parameter support is a server capability decision; check the server Capab
 
 ### Profiles Used
 
-- [EReferral Back Referral ServiceRequest](StructureDefinition-ereferral-back-referral-service-request.html)
-- [ERefBackReferralEncounter](StructureDefinition-ereferral-back-referral-encounter.html)
-- [EReferral MedicationRequest](StructureDefinition-ereferral-medication-request.html)
-- [EReferral MedicationStatement](StructureDefinition-ereferral-medication-statement.html)
-- [EReferral Task](StructureDefinition-ereferral-task.html)
-- [EReferral Condition](StructureDefinition-ereferral-condition.html), [EReferral Observation](StructureDefinition-ereferral-observation.html), [EReferral Procedure](StructureDefinition-ereferral-procedure.html), [EReferral DiagnosticReport](StructureDefinition-ereferral-diagnostic-report.html)
+- [PH eReferral Back Referral ServiceRequest](StructureDefinition-ereferral-back-referral-service-request.html)
+- [PH eReferral Back Referral Encounter](StructureDefinition-ereferral-back-referral-encounter.html)
+- [PH eReferral MedicationRequest](StructureDefinition-ereferral-medication-request.html)
+- [PH eReferral MedicationStatement](StructureDefinition-ereferral-medication-statement.html)
+- [PH eReferral Task](StructureDefinition-ereferral-task.html)
+- [PH eReferral Condition](StructureDefinition-ereferral-condition.html), [PH eReferral Observation](StructureDefinition-ereferral-observation.html), [PH eReferral Procedure](StructureDefinition-ereferral-procedure.html), [PH eReferral DiagnosticReport](StructureDefinition-ereferral-diagnostic-report.html)
 
 ### Example Instances Used
 

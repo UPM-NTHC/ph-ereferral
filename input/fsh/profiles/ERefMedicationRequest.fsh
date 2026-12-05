@@ -4,7 +4,7 @@
 Profile: ERefMedicationRequest
 Parent: PHCoreMedicationRequest
 Id: ereferral-medication-request
-Title: "EReferral MedicationRequest"
+Title: "PH eReferral MedicationRequest"
 Description: "Discharge medication prescribed by the receiving facility and shared with the back referral (BREF-24, BREF-25)."
 
 * status MS

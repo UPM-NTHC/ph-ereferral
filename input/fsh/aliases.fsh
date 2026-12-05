@@ -35,6 +35,12 @@ Alias: $obligation = http://hl7.org/fhir/StructureDefinition/obligation
 // Using lowercase aliases with $ prefix (like EU EPS) for concise RuleSet usage
 // These resolve to full canonical URLs required by the obligation extension
 // PH eReferral depends on fhir.ph.core, so these ActorDefinitions are available
-Alias: $server = https://fhir.doh.gov.ph/phcore/ActorDefinition/Server
-Alias: $consumer = https://fhir.doh.gov.ph/phcore/ActorDefinition/Consumer
-Alias: $creator = https://fhir.doh.gov.ph/phcore/ActorDefinition/Creator
+// NOTE: PH Core replaced its old Server/Consumer/Creator actors with PHCoreServer and
+// PHCoreClient (ph-core PR #403). The old canonicals no longer exist, so every obligation
+// referencing them fails canonical resolution (TYPE_SPECIFIC_CHECKS_DT_CANONICAL_RESOLVE).
+// PH Core has no separate creator actor: a client that produces resources for a write
+// interaction fulfils the population obligations, so $creator and $consumer both map to
+// PHCoreClient. This mirrors the actor model PH Core itself publishes.
+Alias: $server = https://fhir.doh.gov.ph/phcore/ActorDefinition/PHCoreServer
+Alias: $consumer = https://fhir.doh.gov.ph/phcore/ActorDefinition/PHCoreClient
+Alias: $creator = https://fhir.doh.gov.ph/phcore/ActorDefinition/PHCoreClient

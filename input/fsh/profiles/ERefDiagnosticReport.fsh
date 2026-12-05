@@ -5,7 +5,7 @@
 Profile: ERefDiagnosticReport
 Parent: DiagnosticReport
 Id: ereferral-diagnostic-report
-Title: "EReferral DiagnosticReport"
+Title: "PH eReferral DiagnosticReport"
 Description: "Diagnostic report profile for laboratory, diagnostic imaging, pathology, and histopathology reports shared as supporting clinical information in a Philippine eReferral."
 
 * ^status = #draft
