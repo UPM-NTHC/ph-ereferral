@@ -205,9 +205,9 @@ parameters:
   special-url:
     - https://fhir.doh.gov.ph/phcore/CodeSystem/PHCW
     - https://fhir.doh.gov.ph/phcore/CodeSystem/PSOC
-    - https://www.fhir.doh.gov.ph/pheref/ValueSet/practitioner-role
-    - https://www.fhir.doh.gov.ph/pheref/ValueSet/referral-category
-    - https://www.fhir.doh.gov.ph/pheref/ValueSet/reason-for-referral-service-type
+    - https://fhir.doh.gov.ph/pheref/ValueSet/practitioner-role
+    - https://fhir.doh.gov.ph/pheref/ValueSet/referral-category
+    - https://fhir.doh.gov.ph/pheref/ValueSet/reason-for-referral-service-type
 #
 # ╭──────────────────────────────────────────SUSHI flags───────────────────────────────────────────╮
 # │  The flags below configure aspects of how SUSHI processes FSH.                                 │
