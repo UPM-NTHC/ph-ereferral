@@ -4,7 +4,7 @@
 
 The [PH eReferral Task](StructureDefinition-ereferral-task.html) carries the referral's changing receiving state, while the [PH eReferral ServiceRequest](StructureDefinition-ereferral-service-request.html) carries the fixed requesting data. The data dictionary states (NOTE-2):
 
-> All Requesting data is represented by ServiceRequest. These are data elements that remain fixed throughout the referral process (the "root" of the referral). For example: Referring Practitioner, Initiating Facility, Reason for referral. Once established, these values do not change as the referral progresses. All Receiving data is represented by a Task. These are data elements that are moving/dynamic -- may change as the referral is acted upon. For example: Receiving facility, care navigator, time called. Acceptance or rejection of the referral may change these values.
+> All Requesting data is represented by ServiceRequest. These are data elements that remain fixed throughout the referral process (the "root" of the referral). For example: Referring Practitioner, Initiating Facility, Reason for referral. Once established, these values remain fixed as the referral progresses. All Receiving data is represented by a Task. These are data elements that are moving/dynamic -- may change as the referral is acted upon. For example: Receiving facility, care navigator, time called. Acceptance or rejection of the referral may change these values.
 
 `ServiceRequest.status` remains `active` in the examples; an end-of-referral rule is not yet defined ([#187](https://github.com/UPM-NTHC/ph-ereferral/issues/187)).
 
@@ -188,7 +188,7 @@ Start from the Task returned by `GET [base]/Task/{id}`: it already carries the s
 
 <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rs-id-title rs-id-desc" width="100%" viewBox="0 0 1180 160" preserveAspectRatio="xMidYMin meet">
   <title id="rs-id-title">Where the Task id comes from</title>
-  <desc id="rs-id-desc">Post the referral Bundle and read the Task id abc123 from the transaction response entry response location Task slash abc123 slash history slash 1. Keep the id and use it to update the Task without resending the Bundle.</desc>
+  <desc id="rs-id-desc">Post the referral Bundle and read the Task id abc123 from the transaction response entry response location Task slash abc123 slash history slash 1. Keep the id to update the Task.</desc>
   <defs>
     <style>
       .rs-id-box { fill: #eef4fb; stroke: #2f5f8f; stroke-width: 2; rx: 8; }
@@ -209,7 +209,7 @@ Start from the Task returned by `GET [base]/Task/{id}`: it already carries the s
   <text x="1030" y="62" text-anchor="middle" class="rs-id-small">PUT [base]/Task/abc123</text>
   <path d="M275 57 L350 57" class="rs-id-arrow"/>
   <path d="M830 57 L905 57" class="rs-id-arrow"/>
-  <text x="590" y="125" text-anchor="middle" class="rs-id-note">Keep this id; do not resend the Bundle to change state.</text>
+  <text x="590" y="125" text-anchor="middle" class="rs-id-note">Keep this id to update the Task.</text>
 </svg>
 
 <!-- markdownlint-enable MD013 MD033 -->
@@ -230,7 +230,7 @@ Content-Type: application/json-patch+json
 ]
 ```
 
-Servers may not support PATCH; PUT is the baseline for the connectathon. Do not resend the whole referral Bundle to change state; a resend creates a new Task (the ServiceRequest is protected by conditional create). Before resending, search `ServiceRequest?identifier={system}|{value}` and `Task?focus=ServiceRequest/{servicerequest-id}`.
+Servers may not support PATCH; PUT is the baseline for the connectathon. To change state, update the existing Task with `PUT` (or `PATCH`) using its id. To check whether a referral already reached the server, search `ServiceRequest?identifier={system}|{value}` and `Task?focus=ServiceRequest/{servicerequest-id}`.
 
 ## Referencing the ServiceRequest
 
@@ -238,13 +238,11 @@ How a Task points to its ServiceRequest depends on how the request is sent.
 
 <div class="ph-table" markdown="1">
 
-| Where | Reference form | Use when | Helios result |
+| Where | Reference form | Use when | What the FHIR server does |
 | --- | --- | --- | --- |
-| Inside the referral Bundle | `urn:uuid:{uuid}` | Both resources are in the same Bundle | Resolved |
-| Inside a transaction Bundle | `ServiceRequest?identifier={system}\|{value}` | The ServiceRequest is already on the server and you know its identifier | Resolved to the server id |
-| Standalone `PUT Task/{id}` | `ServiceRequest/{servicerequest-id}` | You know the server id | Stored as sent |
-| Standalone `PUT Task/{id}` | `ServiceRequest?identifier=…` | Do not use | Stored as text; `Task?focus=` does not find it |
-| Any | `focus.identifier` only (logical reference) | Do not use for workflow Tasks | Valid, but `Task?focus=` does not find it |
+| Inside the referral Bundle | `urn:uuid:{uuid}` | Both resources are in the same Bundle | Replaces it with the new resource's reference. |
+| Inside a transaction Bundle | `ServiceRequest?identifier={system}\|{value}` | The ServiceRequest is already on the server and you know its identifier | Resolves it to the one matching ServiceRequest. |
+| `PUT Task/{id}` | `ServiceRequest/{servicerequest-id}` | You know the server id | Keeps it as sent. |
 
 </div>
 
@@ -252,12 +250,11 @@ How a Task points to its ServiceRequest depends on how the request is sent.
 
 <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rs-ref-title rs-ref-desc" width="100%" viewBox="0 0 1180 330" preserveAspectRatio="xMidYMin meet">
   <title id="rs-ref-title">How Task references resolve</title>
-  <desc id="rs-ref-desc">A transaction resolves a conditional ServiceRequest identifier to a server reference. A standalone PUT can use a server reference, but stores a conditional reference as text, so focus search does not find it.</desc>
+  <desc id="rs-ref-desc">In a transaction, the FHIR server resolves a conditional ServiceRequest identifier to a server reference. A standalone PUT uses the server reference directly.</desc>
   <defs>
     <style>
       .rs-ref-box { fill: #eef4fb; stroke: #2f5f8f; stroke-width: 2; rx: 8; }
       .rs-ref-server { fill: #edf7f0; stroke: #28724a; stroke-width: 2; rx: 8; }
-      .rs-ref-muted { fill: #f5f5f5; stroke: #5b6770; stroke-width: 2; rx: 8; }
       .rs-ref-arrow { stroke: #2f4050; stroke-width: 2.4; marker-end: url(#rs-ref-arrow); fill: none; }
       .rs-ref-small { font-family: Arial, sans-serif; font-size: 14px; fill: #1b1f24; }
       .rs-ref-note { font-family: Arial, sans-serif; font-size: 13px; fill: #44515f; }
@@ -267,30 +264,25 @@ How a Task points to its ServiceRequest depends on how the request is sent.
     </marker>
   </defs>
   <text x="295" y="28" text-anchor="middle" class="rs-ref-small">Inside a transaction Bundle</text>
-  <text x="885" y="28" text-anchor="middle" class="rs-ref-small">Standalone PUT Task/{id}</text>
+  <text x="885" y="28" text-anchor="middle" class="rs-ref-small">PUT Task/{id}</text>
   <rect x="45" y="50" width="500" height="65" class="rs-ref-box"/>
   <text x="295" y="75" text-anchor="middle" class="rs-ref-small"><tspan x="295">Task.focus =</tspan><tspan x="295" dy="18">ServiceRequest?identifier=sys|REF-2026-000123</tspan></text>
   <path d="M295 115 L295 175" class="rs-ref-arrow"/>
   <text x="310" y="150" class="rs-ref-note">server resolves</text>
   <rect x="100" y="180" width="390" height="65" class="rs-ref-server"/>
-  <text x="295" y="205" text-anchor="middle" class="rs-ref-small"><tspan x="295">ServiceRequest/{id}</tspan><tspan x="295" dy="18">✓ found by Task?focus=</tspan></text>
+  <text x="295" y="205" text-anchor="middle" class="rs-ref-small"><tspan x="295">ServiceRequest/{id}</tspan><tspan x="295" dy="18">✓ resolved</tspan></text>
   <rect x="625" y="50" width="330" height="65" class="rs-ref-box"/>
   <text x="790" y="75" text-anchor="middle" class="rs-ref-small"><tspan x="790">Task.focus =</tspan><tspan x="790" dy="18">ServiceRequest/{id}</tspan></text>
   <path d="M955 82 L985 82" class="rs-ref-arrow"/>
   <rect x="990" y="50" width="150" height="65" class="rs-ref-server"/>
-  <text x="1065" y="88" text-anchor="middle" class="rs-ref-small">✓ found</text>
-  <rect x="625" y="180" width="330" height="65" class="rs-ref-box"/>
-  <text x="790" y="205" text-anchor="middle" class="rs-ref-small"><tspan x="790">Task.focus =</tspan><tspan x="790" dy="18">ServiceRequest?identifier=…</tspan></text>
-  <path d="M955 212 L985 212" class="rs-ref-arrow"/>
-  <rect x="990" y="180" width="150" height="65" class="rs-ref-muted"/>
-  <text x="1065" y="205" text-anchor="middle" class="rs-ref-small"><tspan x="1065">stored as text</tspan><tspan x="1065" dy="18">✗ not found</tspan></text>
+  <text x="1065" y="88" text-anchor="middle" class="rs-ref-small">✓ resolvable</text>
 </svg>
 
 <!-- markdownlint-enable MD013 MD033 -->
 
 ### Update by identifier (transaction)
 
-If you know the ServiceRequest's identifier but not its server id, send the update as a one-entry transaction; the server resolves the reference, and fails the whole request if nothing or more than one record matches. Because `PUT` replaces the entire resource, start from the full Task returned by `GET [base]/Task/{id}` and keep every existing element (such as `note`); omitting an element deletes it.
+If you know the ServiceRequest's identifier but not its server id, send the update as a one-entry transaction; the server resolves the reference. The identifier must match exactly one ServiceRequest. Because `PUT` replaces the entire resource, start from the full Task returned by `GET [base]/Task/{id}` and keep every existing element (such as `note`); omitting an element deletes it.
 
 ```
 POST [base]/
