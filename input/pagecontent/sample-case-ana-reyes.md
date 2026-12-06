@@ -194,12 +194,12 @@ This makes repeated submissions **idempotent** — posting the same referral twi
 ### Resending a referral
 
 Senders SHOULD search `ServiceRequest?identifier=<system>|<value>` before resending.
-ServiceRequest and Task use conditional create as an eReferral design choice: 201 means created, 200 already exists, and 412 more than one match ([PH Core conformance](https://build.fhir.org/ig/UPM-NTHC/ph-core/branches/0.2.1/en/client-server-conformance.html)).
+ServiceRequest uses conditional create as an eReferral design choice: 201 means created, 200 already exists, and 412 more than one match ([PH Core conformance](https://build.fhir.org/ig/UPM-NTHC/ph-core/branches/0.2.1/en/client-server-conformance.html)).
 Supporting clinical records use plain POST, so a blind resend duplicates them.
 
 ### The 7 Conditional PUT Entries
 
-The full bundle contains 21 entries. The 7 master data entries below use conditional PUT. The remaining 14 clinical entries use POST: ServiceRequest and Task use conditional create, while the other clinical entries use plain POST.
+The full bundle contains 21 entries. The 7 master data entries below use conditional PUT. The remaining 14 clinical entries use POST: ServiceRequest uses conditional create, while the other clinical entries use plain POST.
 
 #### Request
 
@@ -215,7 +215,7 @@ Accept: application/fhir+json
 // Target server: https://cdr.fhirlab.net/fhir
 // Bundle type: transaction (atomic — all-or-nothing)
 // Entry strategy: PUT + identifier → upsert master data
-//                 POST          → conditional create for ServiceRequest and Task; plain POST for other clinical data
+//                 POST          → conditional create for ServiceRequest; plain POST for other clinical data
 {
   "resourceType": "Bundle",
   "type": "transaction",
@@ -311,13 +311,13 @@ Accept: application/fhir+json
       "resource": {
         "resourceType": "PractitionerRole",
         "meta": {"profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-practitioner-role"]},
-        "identifier": [{"system": "https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/3056/practitioner-role", "value": "ROLE-000101", "assigner": {"reference": "urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b"}}],
+        "identifier": [{"system": "https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role", "value": "3056-5466863"}],
         "practitioner": {"reference": "urn:uuid:309021d0-7abe-4b54-b2e9-23a056851d0e"},
         "organization": {"reference": "urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b"},
         "code": [{"coding": [{"system": "http://snomed.info/sct", "code": "158965000", "display": "Medical practitioner"}]}]
       },
-      // PUT by facility-issued role ID → upsert PractitionerRole (referring: Dr. Villanueva at KHC)
-      "request": {"method": "PUT", "url": "PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/3056/practitioner-role|ROLE-000101"}
+      // PUT by facility-scoped role ID (<NHFR>-<PRC>) → upsert PractitionerRole (referring: Dr. Villanueva at KHC)
+      "request": {"method": "PUT", "url": "PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role|3056-5466863"}
     },
     {
       "fullUrl": "urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126",
@@ -340,23 +340,23 @@ Accept: application/fhir+json
       "resource": {
         "resourceType": "PractitionerRole",
         "meta": {"profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-practitioner-role"]},
-        "identifier": [{"system": "https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/513/practitioner-role", "value": "ROLE-000102", "assigner": {"reference": "urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126"}}],
+        "identifier": [{"system": "https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role", "value": "513-7890123"}],
         "practitioner": {"reference": "urn:uuid:4f8b2c1d-9a3e-4b7c-8d1f-2e6a5b3c0d9e"},
         "organization": {"reference": "urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126"},
         "code": [{"coding": [{"system": "http://snomed.info/sct", "code": "158965000", "display": "Medical practitioner"}]}]
       },
-      // PUT by facility-issued role ID → upsert PractitionerRole (receiving: Dr. Carlos Lim at DRSTMH)
-      "request": {"method": "PUT", "url": "PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/513/practitioner-role|ROLE-000102"}
+      // PUT by facility-scoped role ID (<NHFR>-<PRC>) → upsert PractitionerRole (receiving: Dr. Carlos Lim at DRSTMH)
+      "request": {"method": "PUT", "url": "PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role|513-7890123"}
     }
     // ── Clinical / Business Data: POST entries ──
-    // Entries 8–21 use POST; ServiceRequest and Task use conditional create
+    // Entries 8–21 use POST; ServiceRequest uses conditional create
     // by identifier, while the other entries use plain POST.
     // See the full Bundle JSON download for all 21 entries.
   ]
 }
 ```
 
-> The remaining 14 clinical entries use `POST`. ServiceRequest and Task use conditional create by identifier (`ifNoneExist`); the other entries create new records. Full bundle available below.
+> The remaining 14 clinical entries use `POST`. ServiceRequest uses conditional create by identifier (`ifNoneExist`); the other entries create new records. Full bundle available below.
 
 ### Full Bundle Downloads
 
@@ -740,7 +740,7 @@ Accept: application/fhir+json
 ```jsonc
 // Transaction Bundle — 21 entries, submit as a single file.
   // Master data (entries 1–7): PUT  + identifier → upsert
-// Clinical data   (entries 8–21): POST; ServiceRequest and Task use conditional create
+// Clinical data   (entries 8–21): POST; ServiceRequest uses conditional create
 // Intra-bundle references use urn:uuid: matching each entry's fullUrl.
 // See "The Transaction Bundle" section above for the complete annotated JSON.
 {
@@ -857,8 +857,8 @@ curl -s "https://cdr.fhirlab.net/fhir/Task/{task-id}" \
 ### Bundle Structure
 
 - The eReferral initiation Bundle is a **`transaction`** type Bundle — all entries succeed or fail atomically
-- **Master data** (Patient, Practitioner ×2, Organization ×2, PractitionerRole ×2) uses conditional **PUT** — resubmitting the same identifiers updates existing records. Each PractitionerRole has its own facility-issued identifier.
-- **Clinical data** (ServiceRequest, Encounter, Condition, Observation, Procedure, DiagnosticReport, Task, Provenance) uses **POST** — ServiceRequest and Task use conditional create by identifier; other clinical entries create new records
+- **Master data** (Patient, Practitioner ×2, Organization ×2, PractitionerRole ×2) uses conditional **PUT** — resubmitting the same identifiers updates existing records. Each PractitionerRole has its own facility-scoped identifier.
+- **Clinical data** (ServiceRequest, Encounter, Condition, Observation, Procedure, DiagnosticReport, Task, Provenance) uses **POST** — ServiceRequest uses conditional create by identifier; other clinical entries create new records
 - Intra-Bundle references use **`urn:uuid:`** identifiers matching entry `fullUrl` values
 
 ### Codes and Terminology
