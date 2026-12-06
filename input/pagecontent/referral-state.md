@@ -38,11 +38,11 @@ The current examples set `Task.owner` when the referral is created, while the [C
 
 Read the current resource, change `status` and `lastModified`, and send the full resource back:
 
-```http
+```
 GET [base]/Task/{id}
 ```
 
-```http
+```
 PUT [base]/Task/{id}
 Content-Type: application/fhir+json
 ```
@@ -88,7 +88,7 @@ Start from the Task returned by `GET [base]/Task/{id}`: it already carries the s
 
 If the server supports JSON Patch, update the existing fields without sending the full resource:
 
-```http
+```
 PATCH [base]/Task/{id}
 Content-Type: application/json-patch+json
 ```
