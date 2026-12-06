@@ -119,6 +119,8 @@ The back referral steps follow the CDG Back Referral Data Dictionary (BREF-01 to
 
 A destination facility can find back referrals for its own referrals with `GET ServiceRequest?based-on=ServiceRequest/{id}` or `GET Task?code=https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow|back-referral&owner=Organization/{id}`. Actual search support belongs in the server CapabilityStatement.
 
+For which side writes each Task state and how to query it, see [Capturing Referral State](referral-state.html).
+
 ## Known Limitations
 
 This workflow page intentionally documents unresolved areas rather than silently making them normative.
