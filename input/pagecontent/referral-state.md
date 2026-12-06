@@ -232,6 +232,110 @@ Content-Type: application/json-patch+json
 
 Servers may not support PATCH; PUT is the baseline for the connectathon. Do not resend the whole referral Bundle to change state; a resend creates a new Task (the ServiceRequest is protected by conditional create). Before resending, search `ServiceRequest?identifier={system}|{value}` and `Task?focus=ServiceRequest/{id}`.
 
+## Referencing the ServiceRequest
+
+How a Task points to its ServiceRequest depends on how the request is sent.
+
+<div class="ph-table" markdown="1">
+
+| Where | Reference form | Use when | Helios result |
+| --- | --- | --- | --- |
+| Inside the referral Bundle | `urn:uuid:{uuid}` | Both resources are in the same Bundle | Resolved |
+| Inside a transaction Bundle | `ServiceRequest?identifier={system}\|{value}` | The ServiceRequest is already on the server and you know its identifier | Resolved to the server id |
+| Standalone `PUT Task/{id}` | `ServiceRequest/{servicerequest-id}` | You know the server id | Stored as sent |
+| Standalone `PUT Task/{id}` | `ServiceRequest?identifier=…` | Do not use | Stored as text; `Task?focus=` does not find it |
+| Any | `focus.identifier` only (logical reference) | Do not use for workflow Tasks | Valid, but `Task?focus=` does not find it |
+
+</div>
+
+<!-- markdownlint-disable MD013 MD033 -->
+
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rs-ref-title rs-ref-desc" width="100%" viewBox="0 0 1180 330" preserveAspectRatio="xMidYMin meet">
+  <title id="rs-ref-title">How Task references resolve</title>
+  <desc id="rs-ref-desc">A transaction resolves a conditional ServiceRequest identifier to a server reference. A standalone PUT can use a server reference, but stores a conditional reference as text, so focus search does not find it.</desc>
+  <defs>
+    <style>
+      .rs-ref-box { fill: #eef4fb; stroke: #2f5f8f; stroke-width: 2; rx: 8; }
+      .rs-ref-server { fill: #edf7f0; stroke: #28724a; stroke-width: 2; rx: 8; }
+      .rs-ref-muted { fill: #f5f5f5; stroke: #5b6770; stroke-width: 2; rx: 8; }
+      .rs-ref-arrow { stroke: #2f4050; stroke-width: 2.4; marker-end: url(#rs-ref-arrow); fill: none; }
+      .rs-ref-small { font-family: Arial, sans-serif; font-size: 14px; fill: #1b1f24; }
+      .rs-ref-note { font-family: Arial, sans-serif; font-size: 13px; fill: #44515f; }
+    </style>
+    <marker id="rs-ref-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2f4050"/>
+    </marker>
+  </defs>
+  <text x="295" y="28" text-anchor="middle" class="rs-ref-small">Inside a transaction Bundle</text>
+  <text x="885" y="28" text-anchor="middle" class="rs-ref-small">Standalone PUT Task/{id}</text>
+  <rect x="45" y="50" width="500" height="65" class="rs-ref-box"/>
+  <text x="295" y="75" text-anchor="middle" class="rs-ref-small"><tspan x="295">Task.focus =</tspan><tspan x="295" dy="18">ServiceRequest?identifier=sys|REF-2026-000123</tspan></text>
+  <path d="M295 115 L295 175" class="rs-ref-arrow"/>
+  <text x="310" y="150" class="rs-ref-note">server resolves</text>
+  <rect x="100" y="180" width="390" height="65" class="rs-ref-server"/>
+  <text x="295" y="205" text-anchor="middle" class="rs-ref-small"><tspan x="295">ServiceRequest/{id}</tspan><tspan x="295" dy="18">✓ found by Task?focus=</tspan></text>
+  <rect x="625" y="50" width="330" height="65" class="rs-ref-box"/>
+  <text x="790" y="75" text-anchor="middle" class="rs-ref-small"><tspan x="790">Task.focus =</tspan><tspan x="790" dy="18">ServiceRequest/{id}</tspan></text>
+  <path d="M955 82 L985 82" class="rs-ref-arrow"/>
+  <rect x="990" y="50" width="150" height="65" class="rs-ref-server"/>
+  <text x="1065" y="88" text-anchor="middle" class="rs-ref-small">✓ found</text>
+  <rect x="625" y="180" width="330" height="65" class="rs-ref-box"/>
+  <text x="790" y="205" text-anchor="middle" class="rs-ref-small"><tspan x="790">Task.focus =</tspan><tspan x="790" dy="18">ServiceRequest?identifier=…</tspan></text>
+  <path d="M955 212 L985 212" class="rs-ref-arrow"/>
+  <rect x="990" y="180" width="150" height="65" class="rs-ref-muted"/>
+  <text x="1065" y="205" text-anchor="middle" class="rs-ref-small"><tspan x="1065">stored as text</tspan><tspan x="1065" dy="18">✗ not found</tspan></text>
+</svg>
+
+<!-- markdownlint-enable MD013 MD033 -->
+
+### Update by identifier (transaction)
+
+If you know the ServiceRequest's identifier but not its server id, send the update as a one-entry transaction; the server resolves the reference, and fails the whole request if nothing or more than one record matches.
+
+```
+POST [base]/
+Content-Type: application/fhir+json
+```
+
+```json
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Task",
+        "id": "{id}",
+        "meta": {
+          "profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-task"]
+        },
+        "code": {
+          "coding": [
+            {
+              "code": "3457005",
+              "system": "http://snomed.info/sct",
+              "display": "Patient referral"
+            }
+          ],
+          "text": "eReferral for severe pre-eclampsia management"
+        },
+        "status": "accepted",
+        "intent": "order",
+        "focus": { "reference": "ServiceRequest?identifier=https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/3056/service-request|REF-2026-000123" },
+        "for": { "reference": "Patient/{patient-id}" },
+        "requester": { "reference": "PractitionerRole/{requester-role-id}" },
+        "owner": { "reference": "PractitionerRole/{owner-role-id}" },
+        "authoredOn": "2026-06-18T08:30:00+08:00",
+        "lastModified": "2026-06-18T10:30:00+08:00"
+      },
+      "request": { "method": "PUT", "url": "Task/{id}" }
+    }
+  ]
+}
+```
+
+Conditional references are processed only in transactions ([FHIR R4 transaction rules](https://hl7.org/fhir/R4/http.html#trules)).
+
 ## Reading state (polling)
 
 <div class="ph-table" markdown="1">
