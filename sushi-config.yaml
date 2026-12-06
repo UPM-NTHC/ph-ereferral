@@ -78,37 +78,26 @@ dependencies:
 # ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
 menu:
   Home: index.html
+  Implementation:
+    Submit a Referral (Ana Reyes): sample-case-ana-reyes.html
+    Submit a Back Referral (Ana Reyes): sample-case-ana-reyes-back-referral.html
+    Capturing Referral State: referral-state.html
+    Connectathon Readiness: connectathon-readiness.html
   Guidance:
     WHO SMART L1 Basis: who-smart-l1.html
     Referral Workflow: referral-workflow.html
-    Capturing Referral State: referral-state.html
     Logical Information Model: logical-information-model.html
-    Connectathon Readiness: connectathon-readiness.html
+  Artifacts: artifacts.html
+  References:
+    Data Dictionary: data-dictionary.html
+    Source Documents: references.html
+  Release and Review:
     Scope and Release Notes: v01-scope.html
     Coverage Map: coverage-map.html
     Decision Log: decision-log.html
-  For Developers:
-    Capturing Referral State: referral-state.html
-    Connectathon Readiness: connectathon-readiness.html
-    Referral Tutorial (Ana Reyes): sample-case-ana-reyes.html
-    Back Referral Tutorial (Ana Reyes): sample-case-ana-reyes-back-referral.html
-    Example Referral Bundle: Bundle-ExampleERefSubmissionBundle.html
-    Example Back Referral Bundle: Bundle-ExampleERefBackReferralBundle.html
-    Task Profile: StructureDefinition-ereferral-task.html
-    ServiceRequest Profile: StructureDefinition-ereferral-service-request.html
-    Back Referral ServiceRequest Profile: StructureDefinition-ereferral-back-referral-service-request.html
-    Workflow Codes: CodeSystem-ereferral-workflow.html
-    Data Dictionary: data-dictionary.html
-  Artifacts:
-    Artifacts Summary: artifacts.html
+  Find Pages:
     Table of Contents: toc.html
     Search: searchform.html
-  Sample Cases:
-    Ana Reyes Referral: sample-case-ana-reyes.html
-    Ana Reyes Back Referral: sample-case-ana-reyes-back-referral.html
-  References:
-    Documents: references.html
-    Data Dictionary: data-dictionary.html
 
 # ╭───────────────────────────Less Common Implementation Guide Properties──────────────────────────╮
 # │  Uncomment the properties below to configure additional properties on the ImplementationGuide  │
