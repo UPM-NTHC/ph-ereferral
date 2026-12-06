@@ -4,6 +4,11 @@
 >
 > **Prerequisite:** Familiarity with basic FHIR concepts (resources, references, Bundles). If you are new to FHIR, read [What is FHIR?](https://www.hl7.org/fhir/overview.html) first.
 
+<div style="border:2px solid #2f5f8f;border-left:8px solid #2f5f8f;background:#eef4fb;border-radius:8px;padding:14px 18px;margin:18px 0;">
+<p style="margin:0 0 6px;font-weight:700;font-size:1.1em;color:#2f5f8f;">&#10148; Next: update and track the referral</p>
+<p style="margin:0;">After submitting, all Task status changes (received, accepted, rejected, completed) and the queries to follow them are on <a href="referral-state.html"><b>Capturing Referral State</b></a>. Read it before updating any Task.</p>
+</div>
+
 **Test Server (REST API):** `https://cdr.fhirlab.net/fhir`  
 **Terminology Server (Code Lookup):** `https://tx.fhirlab.net/fhir`
 
@@ -59,7 +64,7 @@ This tutorial walks you through the complete eReferral initiation workflow using
 
 ### What This Referral Models
 
-This is a **referral initiation** — the moment Kalibo Health Center determines Ana needs higher-level care and sends the referral to DRSTMH. It is modeled as a **FHIR transaction Bundle** containing 20 entries that together form a complete, self-contained referral payload.
+This is a **referral initiation** — the moment Kalibo Health Center determines Ana needs higher-level care and sends the referral to DRSTMH. It is modeled as a **FHIR transaction Bundle** containing 21 entries that together form a complete, self-contained referral payload.
 
 ---
 
@@ -509,213 +514,24 @@ curl -s "https://cdr.fhirlab.net/fhir/Condition?subject=Patient/{patient-id}" \
 
 ## Tracing the Workflow — Task State Progression
 
-The referral workflow is tracked through the **Task** resource's `status` field. This section shows how to update the Task as the referral moves through its lifecycle.
+The transaction creates a ServiceRequest and a Task with `status = requested`. Keep their server-assigned IDs from the transaction response.
 
-### Workflow States
+1. DRSTMH acknowledges the referral by updating the Task to `received`, then records `accepted` or `rejected`.
+2. If accepted, DRSTMH issues a back referral and completes the forward Task, linking its output to the back-referral ServiceRequest.
+3. KHC records receipt on the separate back-referral Task.
 
-The referral follows this state progression:
+<div style="border:2px solid #2f5f8f;border-left:8px solid #2f5f8f;background:#eef4fb;border-radius:8px;padding:14px 18px;margin:18px 0;">
+<p style="margin:0 0 6px;font-weight:700;font-size:1.1em;color:#2f5f8f;">&#10148; Next: update and track the referral</p>
+<p style="margin:0;">After submitting, all Task status changes (received, accepted, rejected, completed) and the queries to follow them are on <a href="referral-state.html"><b>Capturing Referral State</b></a>. Read it before updating any Task.</p>
+</div>
 
-1. **`requested`** — Referral sent (initiation Bundle)
-2. **`received`** — Receiving facility acknowledges
-3. **`accepted`** — Receiving facility accepts referral
-4. **`completed`** — Referral encounter complete
-5. **`rejected`** — Cannot accept referral
-
-### Step 1: Referral Created (`requested`)
-
-This is the state after the transaction Bundle POST. The Task is created with `status = "requested"`.
-
-```
-GET https://cdr.fhirlab.net/fhir/Task/{task-id}
-Accept: application/fhir+json
-```
-
-```bash
-# Read the Task to verify initial state
-curl -s "https://cdr.fhirlab.net/fhir/Task/{task-id}" \
-  -H "Accept: application/fhir+json" | jq '.status'
-# Expected: "requested"
-```
-
-### Step 2: Receiving Facility Acknowledges (`received`)
-
-The receiving facility updates the Task to indicate receipt:
-
-```
-PUT https://cdr.fhirlab.net/fhir/Task/{task-id}
-Content-Type: application/fhir+json
-Accept: application/fhir+json
-```
-
-```jsonc
-// Task update body — fields that change per state transition:
-//   status:       "requested" → "received" → "accepted" → "completed"
-//   lastModified: timestamp of state change
-//   note:         free-text reason for transition
-// All other fields must be kept from the original Task resource.
-{
-  "resourceType": "Task",
-  "id": "{task-id}",
-  "meta": {"profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-task"]},
-  "status": "received",                                              // ⬅ the target state
-  "intent": "order",
-  "code": {"coding": [{"system": "http://snomed.info/sct", "code": "3457005", "display": "Patient referral"}]},
-  "focus": {"reference": "ServiceRequest/{sr-id}"},
-  "for": {"reference": "Patient/{patient-id}"},
-  "requester": {"reference": "PractitionerRole/{pr-khc-id}"},
-  "owner": {"reference": "PractitionerRole/{pr-rstmh-id}"},
-  "authoredOn": "2026-06-18T08:30:00+08:00",
-  "lastModified": "2026-06-18T09:00:00+08:00",                     // ⬅ set to now
-  "note": [{"text": "Referral received by DRSTMH. Pending triage review."}]
-}
-```
-
-```bash
-curl -s -X PUT "https://cdr.fhirlab.net/fhir/Task/{task-id}" \
-  -H "Content-Type: application/fhir+json" \
-  -H "Accept: application/fhir+json" \
-  -d '{
-    "resourceType": "Task",
-    "id": "{task-id}",
-    "meta": {"profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-task"]},
-    "status": "received",
-    "intent": "order",
-    "code": {"coding": [{"system": "http://snomed.info/sct", "code": "3457005", "display": "Patient referral"}]},
-    "focus": {"reference": "ServiceRequest/{sr-id}"},
-    "for": {"reference": "Patient/{patient-id}"},
-    "requester": {"reference": "PractitionerRole/{pr-khc-id}"},
-    "owner": {"reference": "PractitionerRole/{pr-rstmh-id}"},
-    "authoredOn": "2026-06-18T08:30:00+08:00",
-    "lastModified": "2026-06-18T09:00:00+08:00",
-    "note": [{"text": "Referral received by DRSTMH. Pending triage review."}]
-  }'
-```
-
-### Step 3: Receiving Facility Accepts (`accepted`)
-
-After triage review, the receiving facility accepts the referral:
-
-```
-PUT https://cdr.fhirlab.net/fhir/Task/{task-id}
-Content-Type: application/fhir+json
-Accept: application/fhir+json
-```
-
-```jsonc
-// Same body structure as Step 2 — only status and note change:
-//   status:       "accepted"
-//   lastModified: updated timestamp
-//   note:         acceptance rationale
-{
-  // ... all immutable fields from Step 2, then:
-  "status": "accepted",
-  "lastModified": "2026-06-18T09:45:00+08:00",
-  "note": [{"text": "Referral accepted. Patient will be admitted for severe pre-eclampsia management."}]
-}
-```
-
-```bash
-curl -s -X PUT "https://cdr.fhirlab.net/fhir/Task/{task-id}" \
-  -H "Content-Type: application/fhir+json" \
-  -H "Accept: application/fhir+json" \
-  -d '{
-    "resourceType": "Task",
-    "id": "{task-id}",
-    "meta": {"profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-task"]},
-    "status": "accepted",
-    "intent": "order",
-    "code": {"coding": [{"system": "http://snomed.info/sct", "code": "3457005", "display": "Patient referral"}]},
-    "focus": {"reference": "ServiceRequest/{sr-id}"},
-    "for": {"reference": "Patient/{patient-id}"},
-    "requester": {"reference": "PractitionerRole/{pr-khc-id}"},
-    "owner": {"reference": "PractitionerRole/{pr-rstmh-id}"},
-    "authoredOn": "2026-06-18T08:30:00+08:00",
-    "lastModified": "2026-06-18T09:45:00+08:00",
-    "note": [{"text": "Referral accepted. Patient will be admitted for severe pre-eclampsia management."}]
-  }'
-```
-
-### Step 4: Referral Completed (`completed`)
-
-After the referral encounter is complete:
-
-```
-PUT https://cdr.fhirlab.net/fhir/Task/{task-id}
-Content-Type: application/fhir+json
-Accept: application/fhir+json
-```
-
-```jsonc
-// Same body structure as Step 2 — only status and note change:
-//   status:       "completed"
-//   lastModified: updated timestamp
-//   note:         completion summary
-{
-  // ... all immutable fields from Step 2, then:
-  "status": "completed",
-  "lastModified": "2026-06-18T14:00:00+08:00",
-  "note": [{"text": "Referral completed. Patient admitted and stabilized at DRSTMH."}]
-}
-```
-
-```bash
-curl -s -X PUT "https://cdr.fhirlab.net/fhir/Task/{task-id}" \
-  -H "Content-Type: application/fhir+json" \
-  -H "Accept: application/fhir+json" \
-  -d '{
-    "resourceType": "Task",
-    "id": "{task-id}",
-    "meta": {"profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-task"]},
-    "status": "completed",
-    "intent": "order",
-    "code": {"coding": [{"system": "http://snomed.info/sct", "code": "3457005", "display": "Patient referral"}]},
-    "focus": {"reference": "ServiceRequest/{sr-id}"},
-    "for": {"reference": "Patient/{patient-id}"},
-    "requester": {"reference": "PractitionerRole/{pr-khc-id}"},
-    "owner": {"reference": "PractitionerRole/{pr-rstmh-id}"},
-    "authoredOn": "2026-06-18T08:30:00+08:00",
-    "lastModified": "2026-06-18T14:00:00+08:00",
-    "note": [{"text": "Referral completed. Patient admitted and stabilized at DRSTMH."}]
-  }'
-```
-
-> **Important:** When using PUT to update the Task, you must send the **complete** resource, including all existing fields. PUT replaces the entire resource. If you omit a required field, the server may reject the update. Read the current Task first with GET, modify the fields you want to change, then PUT the complete resource back.
-
-### Using PATCH for Status Updates
-
-If your FHIR server supports PATCH, you can update only the `status` field:
-
-```
-PATCH https://cdr.fhirlab.net/fhir/Task/{task-id}
-Content-Type: application/json-patch+json
-Accept: application/fhir+json
-```
-
-```jsonc
-// JSON Patch body: only the fields that change
-// op:   "replace" — update an existing field's value
-// path: JSON Pointer to the field being changed
-[
-  {"op": "replace", "path": "/status", "value": "accepted"},
-  {"op": "replace", "path": "/lastModified", "value": "2026-06-18T09:45:00+08:00"}
-]
-```
-
-```bash
-curl -s -X PATCH "https://cdr.fhirlab.net/fhir/Task/{task-id}" \
-  -H "Content-Type: application/json-patch+json" \
-  -H "Accept: application/fhir+json" \
-  -d '[
-    {"op": "replace", "path": "/status", "value": "accepted"},
-    {"op": "replace", "path": "/lastModified", "value": "2026-06-18T09:45:00+08:00"}
-  ]'
-```
+The examples leave `ServiceRequest.status` active; the end-of-referral rule is still open.
 
 ---
 
 ## Complete cURL Commands
 
-This section provides the full sequence of commands ready to copy-paste for a connectathon test run. Replace `{id}` placeholders with the actual server-assigned IDs from previous responses.
+These commands submit and inspect the referral for a connectathon test run. Replace `{id}` placeholders with the actual server-assigned IDs from previous responses.
 
 ### 1. Verify Server is Available
 
@@ -748,7 +564,7 @@ Accept: application/fhir+json
   "type": "transaction",
   "entry": [
     // entries 1–7: Patient, 2× Practitioner, 2× Organization, 2× PractitionerRole (PUT)
-    // entries 8–20: ServiceRequest, Encounter, 2× Condition, 6× Observation,
+    // entries 8–21: ServiceRequest, Encounter, 2× Condition, 6× Observation,
     //              Procedure, DiagnosticReport, Task, Provenance (POST)
   ]
 }
@@ -793,62 +609,14 @@ curl -s "https://cdr.fhirlab.net/fhir/ServiceRequest?subject=Patient/{patient-id
 
 ### 5. Trace the Workflow
 
-```
-GET https://cdr.fhirlab.net/fhir/Task/{task-id}
-Accept: application/fhir+json
-
-PATCH https://cdr.fhirlab.net/fhir/Task/{task-id}
-Content-Type: application/json-patch+json
-Accept: application/fhir+json
-```
-
-```jsonc
-// JSON Patch body per state — change "status" to advance the workflow:
-//   "requested" → "received" → "accepted" → "completed"
-[
-  {"op": "replace", "path": "/status", "value": "received"},        // ⬅ the target state
-  {"op": "replace", "path": "/lastModified", "value": "2026-06-18T09:00:00+08:00"}
-]
-```
+Read the Task using the ID from the transaction response:
 
 ```bash
-# Step 1: Check initial Task status
-curl -s "https://cdr.fhirlab.net/fhir/Task/{task-id}" \
-  -H "Accept: application/fhir+json" | jq '.status'
-# Expected: "requested"
-
-# Step 2: Update Task to received
-curl -s -X PATCH "https://cdr.fhirlab.net/fhir/Task/{task-id}" \
-  -H "Content-Type: application/json-patch+json" \
-  -H "Accept: application/fhir+json" \
-  -d '[{"op": "replace", "path": "/status", "value": "received"}]'
-
-# Step 3: Update Task to accepted
-curl -s -X PATCH "https://cdr.fhirlab.net/fhir/Task/{task-id}" \
-  -H "Content-Type: application/json-patch+json" \
-  -H "Accept: application/fhir+json" \
-  -d '[{"op": "replace", "path": "/status", "value": "accepted"}]'
-
-# Step 4: Update Task to completed
-curl -s -X PATCH "https://cdr.fhirlab.net/fhir/Task/{task-id}" \
-  -H "Content-Type: application/json-patch+json" \
-  -H "Accept: application/fhir+json" \
-  -d '[{"op": "replace", "path": "/status", "value": "completed"}]'
-```
-
-### 6. Verify Final State
-
-```
-GET https://cdr.fhirlab.net/fhir/Task/{task-id}
-Accept: application/fhir+json
-```
-
-```bash
-# Verify Task is completed
 curl -s "https://cdr.fhirlab.net/fhir/Task/{task-id}" \
   -H "Accept: application/fhir+json" | jq '{id, status, lastModified}'
-# Expected: status = "completed"
 ```
+
+For updates, see [Capturing Referral State](referral-state.html). To issue the back referral and complete the forward Task, follow the [back-referral tutorial](sample-case-ana-reyes-back-referral.html).
 
 ---
 
@@ -876,9 +644,8 @@ curl -s "https://cdr.fhirlab.net/fhir/Task/{task-id}" \
 
 ### Workflow Tracing
 
-- The **Task** resource tracks referral lifecycle: `requested` → `received` → `accepted` → `completed`
-- Each state transition updates `Task.status` and `Task.lastModified`
-- Use **PUT** (full resource replacement) or **PATCH** (partial update) to advance the workflow state
+- The **Task** resource tracks the referral lifecycle: `requested` → `received` → `accepted` → `completed`; rejection is an alternative response
+- Update the existing Task as the referral progresses. See [Capturing Referral State](referral-state.html) for the affected fields and resources
 - The **Provenance** resource captures signature attestation and audit trail
 
 ### Server-Specific Notes

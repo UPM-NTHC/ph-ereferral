@@ -4,10 +4,15 @@
 >
 > **Prerequisite:** The forward referral Bundle from the first tutorial has been posted, so the Patient, both facilities, and the forward referral ServiceRequest and Task already exist on the server.
 
+<div style="border:2px solid #2f5f8f;border-left:8px solid #2f5f8f;background:#eef4fb;border-radius:8px;padding:14px 18px;margin:18px 0;">
+<p style="margin:0 0 6px;font-weight:700;font-size:1.1em;color:#2f5f8f;">&#10148; Next: update and track the back referral</p>
+<p style="margin:0;">Recording receipt on the back-referral Task and completing the forward Task are described on <a href="referral-state.html"><b>Capturing Referral State</b></a>.</p>
+</div>
+
 **Test Server (REST API):** `https://cdr.fhirlab.net/fhir`  
 **Terminology Server (Code Lookup):** `https://tx.fhirlab.net/fhir`
 
-This tutorial continues Ana Reyes' story at Dr. Rafael S. Tumbokon Memorial Hospital (DRSTMH). You will close the forward referral, send a back referral to Kalibo Health Center (KHC) in one transaction Bundle, and record its receipt at KHC. It follows the CDG Back Referral Data Dictionary (BREF-01 to BREF-34) and decision [D-009](decision-log.html): the back referral is a new ServiceRequest whose `basedOn` points to the forward referral.
+This tutorial continues Ana Reyes' story at Dr. Rafael S. Tumbokon Memorial Hospital (DRSTMH). You will send a back referral to Kalibo Health Center (KHC) in a transaction Bundle, complete the forward referral Task, and record receipt at KHC. It follows the CDG Back Referral Data Dictionary (BREF-01 to BREF-34) and decision [D-009](decision-log.html): the back referral is a new ServiceRequest whose `basedOn` points to the forward referral.
 
 ---
 
@@ -116,7 +121,9 @@ BREF-03, BREF-06, BREF-09, BREF-13 and BREF-32 were rejected by TDG and are not 
 DRSTMH sends one transaction Bundle with 18 entries:
 
 - **Conditional PUT (5 entries):** Patient (now with civil status), Practitioner Dr. Teresa Santos, Organization KHC and Organization DRSTMH (both with PhilHealth PAN), and PractitionerRole for Dr. Santos at DRSTMH.
-- **POST (13 entries):** back referral Encounter, 2 Conditions (initial impression and final diagnosis), physical exam Observation, Procedure, DiagnosticReport, 2 MedicationRequests, 2 MedicationStatements, back referral ServiceRequest, back referral Task, and Provenance.
+- **POST (13 entries):** back referral Encounter, 2 Conditions (initial impression and final diagnosis), physical exam Observation, Procedure, DiagnosticReport, 2 MedicationRequests, 2 MedicationStatements, back referral ServiceRequest, back referral Task, and Provenance. The ServiceRequest uses conditional create; the other entries use plain POST.
+
+Before resending, search for the back-referral ServiceRequest by identifier and its Task; [Capturing Referral State](referral-state.html) lists the searches.
 
 The key resource is the back referral ServiceRequest:
 
@@ -159,41 +166,17 @@ curl -s -X POST "https://cdr.fhirlab.net/fhir" \
 
 ## Closing the Forward Referral
 
-When DRSTMH issues the back referral, it completes the forward referral Task and points its output at the back referral. See [Example eReferral Task - Completed with Back Referral](Task-ExampleERefTaskCompleted.html).
+After the back-referral Bundle succeeds, keep the back-referral ServiceRequest and Task IDs from the transaction response. DRSTMH reads the existing forward Task, sets it to `completed`, updates `lastModified`, and adds an `output` reference to the back-referral ServiceRequest. Preserve the Task's other existing fields.
 
-```bash
-curl -s -X PATCH "https://cdr.fhirlab.net/fhir/Task/{forward-task-id}" \
-  -H "Content-Type: application/json-patch+json" \
-  -H "Accept: application/fhir+json" \
-  -d '[
-    {"op": "replace", "path": "/status", "value": "completed"},
-    {"op": "replace", "path": "/lastModified", "value": "2026-06-24T10:30:00+08:00"},
-    {"op": "add", "path": "/executionPeriod", "value": {"start": "2026-06-18T09:50:00+08:00", "end": "2026-06-24T10:30:00+08:00"}},
-    {"op": "add", "path": "/output", "value": [{
-      "type": {"coding": [{"system": "https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow", "code": "back-referral"}]},
-      "valueReference": {"reference": "ServiceRequest/{back-referral-sr-id}"}
-    }]}
-  ]'
-```
+See [Capturing Referral State](referral-state.html) for how to find and update the Task, and [Example eReferral Task - Completed with Back Referral](Task-ExampleERefTaskCompleted.html) for the result.
 
 ---
 
 ## Receiving the Back Referral
 
-KHC records receipt by setting the back referral Task to `received`. `lastModified` is the date received (BREF-34). See [Example Back Referral Task - Received](Task-ExampleERefBackReferralTaskReceived.html).
+KHC reads the back-referral Task, changes its status from `requested` to `received`, and sets `lastModified` to the date received (BREF-34). Preserve its other existing fields. See [Capturing Referral State](referral-state.html) for update guidance and [Example Back Referral Task - Received](Task-ExampleERefBackReferralTaskReceived.html) for the result.
 
-```bash
-curl -s -X PATCH "https://cdr.fhirlab.net/fhir/Task/{back-referral-task-id}" \
-  -H "Content-Type: application/json-patch+json" \
-  -H "Accept: application/fhir+json" \
-  -d '[
-    {"op": "replace", "path": "/status", "value": "received"},
-    {"op": "add", "path": "/businessStatus", "value": {"coding": [{"system": "https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow", "code": "received"}]}},
-    {"op": "replace", "path": "/lastModified", "value": "2026-06-25T09:15:00+08:00"}
-  ]'
-```
-
-This closes the referral loop.
+This records receipt of the back referral and closes the loop in this example.
 
 ---
 
