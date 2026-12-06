@@ -247,11 +247,11 @@ Title: "Example Back Referral — Ana Reyes DRSTMH to Kalibo Health Center"
 Description: "Back referral from Dr. Rafael S. Tumbokon Memorial Hospital to Kalibo Health Center after Ana Reyes' discharge, based on the forward referral ExampleERefServiceRequest."
 // AU eRequesting order identifiers: https://build.fhir.org/ig/hl7au/au-fhir-erequesting/general-guidance.html
 
-// Facility-issued identifier with assigner, per AU Base (https://build.fhir.org/ig/hl7au/au-fhir-base/StructureDefinition-au-localorderidentifier-definitions.html).
 * identifier.system = "https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/513/service-request"
 * identifier.value = "REF-2026-000124"
-* identifier.assigner.reference = "urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126"
-* identifier.type = http://terminology.hl7.org/CodeSystem/v2-0203#PLAC
+// Proposed (pending team decision): placer type and issuing facility, per HL7 AU eRequesting (https://build.fhir.org/ig/hl7au/au-fhir-erequesting/general-guidance.html) and AU Base (https://build.fhir.org/ig/hl7au/au-fhir-base/StructureDefinition-au-localorderidentifier-definitions.html)
+// * identifier.type = http://terminology.hl7.org/CodeSystem/v2-0203#PLAC
+// * identifier.assigner.reference = "urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126"
 * status = #active
 * intent = #order
 * code = EReferralWorkflowCS#back-referral "Back referral"

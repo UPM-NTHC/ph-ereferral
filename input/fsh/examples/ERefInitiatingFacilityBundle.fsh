@@ -517,11 +517,11 @@ Description: "Referral request from Kalibo Health Center to Dr. Rafael S. Tumbok
 
 // Status and intent
 // AU eRequesting order identifiers: https://build.fhir.org/ig/hl7au/au-fhir-erequesting/general-guidance.html
-// Facility-issued identifier with assigner, per AU Base (https://build.fhir.org/ig/hl7au/au-fhir-base/StructureDefinition-au-localorderidentifier-definitions.html).
 * identifier.system = "https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/3056/service-request"
 * identifier.value = "REF-2026-000123"
-* identifier.assigner.reference = "urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b"
-* identifier.type = http://terminology.hl7.org/CodeSystem/v2-0203#PLAC
+// Proposed (pending team decision): placer type and issuing facility, per HL7 AU eRequesting (https://build.fhir.org/ig/hl7au/au-fhir-erequesting/general-guidance.html) and AU Base (https://build.fhir.org/ig/hl7au/au-fhir-base/StructureDefinition-au-localorderidentifier-definitions.html)
+// * identifier.type = http://terminology.hl7.org/CodeSystem/v2-0203#PLAC
+// * identifier.assigner.reference = "urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b"
 * status = #active
 * intent = #order
 
