@@ -78,7 +78,7 @@ The [PH eReferral Task](StructureDefinition-ereferral-task.html) carries the ref
 
 The current examples set `Task.owner` when the referral is created, while the [Connectathon Readiness](connectathon-readiness.html) page says the owner is assigned when the referral is received. This difference is tracked in [#189](https://github.com/UPM-NTHC/ph-ereferral/issues/189).
 
-`Task.businessStatus` codes (`received`, `accepted`, `rejected`, `referred-onward`), `Task.statusReason` (including `capacity-full`), and `Task.output` are used in the existing guide examples but have no data dictionary rows yet; alignment is tracked in ([#189](https://github.com/UPM-NTHC/ph-ereferral/issues/189)).
+`Task.businessStatus` codes (`received`, `accepted`, `rejected`, `referred-onward`), `Task.statusReason` (including `capacity-full`), and `Task.output` are used in the existing guide examples but have no data dictionary rows yet; alignment is tracked in [#189](https://github.com/UPM-NTHC/ph-ereferral/issues/189).
 
 ## Status map
 
@@ -147,7 +147,7 @@ PUT [base]/Task/{id}
 Content-Type: application/fhir+json
 ```
 
-Start from the Task returned by `GET [base]/Task/{id}`: it already carries the server ids. Change only `status` and `lastModified`, keep every other element, and send it back with `PUT`.
+Start from the Task returned by `GET [base]/Task/{id}`: it already carries the server ids. Change only `status` and `lastModified`, keep every other element (`PUT` replaces the entire resource, so omitting any element deletes it), and send it back with `PUT`.
 
 ```json
 {
@@ -230,7 +230,7 @@ Content-Type: application/json-patch+json
 ]
 ```
 
-Servers may not support PATCH; PUT is the baseline for the connectathon. Do not resend the whole referral Bundle to change state; a resend creates a new Task (the ServiceRequest is protected by conditional create). Before resending, search `ServiceRequest?identifier={system}|{value}` and `Task?focus=ServiceRequest/{id}`.
+Servers may not support PATCH; PUT is the baseline for the connectathon. Do not resend the whole referral Bundle to change state; a resend creates a new Task (the ServiceRequest is protected by conditional create). Before resending, search `ServiceRequest?identifier={system}|{value}` and `Task?focus=ServiceRequest/{servicerequest-id}`.
 
 ## Referencing the ServiceRequest
 
@@ -290,7 +290,7 @@ How a Task points to its ServiceRequest depends on how the request is sent.
 
 ### Update by identifier (transaction)
 
-If you know the ServiceRequest's identifier but not its server id, send the update as a one-entry transaction; the server resolves the reference, and fails the whole request if nothing or more than one record matches.
+If you know the ServiceRequest's identifier but not its server id, send the update as a one-entry transaction; the server resolves the reference, and fails the whole request if nothing or more than one record matches. Because `PUT` replaces the entire resource, start from the full Task returned by `GET [base]/Task/{id}` and keep every existing element (such as `note`); omitting an element deletes it.
 
 ```
 POST [base]/
@@ -325,6 +325,7 @@ Content-Type: application/fhir+json
         "for": { "reference": "Patient/{patient-id}" },
         "requester": { "reference": "PractitionerRole/{requester-role-id}" },
         "owner": { "reference": "PractitionerRole/{owner-role-id}" },
+        "note": [{ "text": "New referral for Ana Reyes with severe pre-eclampsia. Awaiting DRSTMH response." }],
         "authoredOn": "2026-06-18T08:30:00+08:00",
         "lastModified": "2026-06-18T10:30:00+08:00"
       },
