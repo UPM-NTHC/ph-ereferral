@@ -87,7 +87,9 @@ menu:
     WHO SMART L1 Basis: who-smart-l1.html
     Referral Workflow: referral-workflow.html
     Logical Information Model: logical-information-model.html
-  Artifacts: artifacts.html
+  Artifacts:
+    Artifacts Summary: artifacts.html
+    Table of Contents: toc.html
   References:
     Data Dictionary: data-dictionary.html
     Source Documents: references.html
@@ -95,9 +97,6 @@ menu:
     Scope and Release Notes: v01-scope.html
     Coverage Map: coverage-map.html
     Decision Log: decision-log.html
-  Find Pages:
-    Table of Contents: toc.html
-    Search: searchform.html
 
 # ╭───────────────────────────Less Common Implementation Guide Properties──────────────────────────╮
 # │  Uncomment the properties below to configure additional properties on the ImplementationGuide  │
