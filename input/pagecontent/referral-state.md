@@ -10,6 +10,60 @@ The [PH eReferral Task](StructureDefinition-ereferral-task.html) carries the ref
 
 ## Who writes what
 
+<!-- markdownlint-disable MD013 MD033 -->
+
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rs-who-title rs-who-desc" width="100%" viewBox="0 0 1500 465" preserveAspectRatio="xMidYMin meet">
+  <title id="rs-who-title">Who writes each referral Task state</title>
+  <desc id="rs-who-desc">The referring facility sends the referral. The receiving facility acknowledges, responds, and, after acceptance, closes the forward referral with a back referral. The destination facility receives the back referral. Rejection is an alternative response.</desc>
+  <defs>
+    <style>
+      .rs-who-box { fill: #eef4fb; stroke: #2f5f8f; stroke-width: 2; rx: 8; }
+      .rs-who-lane { stroke: #8894a0; stroke-width: 2; }
+      .rs-who-arrow { stroke: #2f4050; stroke-width: 2.4; marker-end: url(#rs-who-arrow); fill: none; }
+      .rs-who-text { font-family: Arial, sans-serif; font-size: 18px; fill: #1b1f24; }
+      .rs-who-small { font-family: Arial, sans-serif; font-size: 14px; fill: #1b1f24; }
+      .rs-who-note { font-family: Arial, sans-serif; font-size: 13px; fill: #44515f; }
+    </style>
+    <marker id="rs-who-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2f4050"/>
+    </marker>
+  </defs>
+  <text x="300" y="28" text-anchor="middle" class="rs-who-small">Send referral</text>
+  <text x="550" y="28" text-anchor="middle" class="rs-who-small">Receive / acknowledge</text>
+  <text x="800" y="28" text-anchor="middle" class="rs-who-small">Respond</text>
+  <text x="1050" y="20" text-anchor="middle" class="rs-who-small"><tspan x="1050">Close forward referral</tspan><tspan x="1050" dy="18">with back referral</tspan></text>
+  <text x="1300" y="28" text-anchor="middle" class="rs-who-small">Receive back referral</text>
+  <line x1="175" y1="55" x2="1450" y2="55" class="rs-who-lane"/>
+  <line x1="175" y1="155" x2="1450" y2="155" class="rs-who-lane"/>
+  <line x1="175" y1="270" x2="1450" y2="270" class="rs-who-lane"/>
+  <line x1="175" y1="370" x2="1450" y2="370" class="rs-who-lane"/>
+  <text x="10" y="110" class="rs-who-small">Referring facility</text>
+  <text x="10" y="215" class="rs-who-small">Receiving facility</text>
+  <text x="10" y="325" class="rs-who-small">Destination facility</text>
+  <rect x="200" y="75" width="200" height="60" class="rs-who-box"/>
+  <text x="300" y="100" text-anchor="middle" class="rs-who-small"><tspan x="300">POST Bundle</tspan><tspan x="300" dy="18">Task → requested</tspan></text>
+  <rect x="450" y="182" width="200" height="60" class="rs-who-box"/>
+  <text x="550" y="207" text-anchor="middle" class="rs-who-small"><tspan x="550">PUT Task</tspan><tspan x="550" dy="18">→ received</tspan></text>
+  <rect x="700" y="182" width="200" height="60" class="rs-who-box"/>
+  <text x="800" y="207" text-anchor="middle" class="rs-who-small"><tspan x="800">PUT Task</tspan><tspan x="800" dy="18">→ accepted / rejected</tspan></text>
+  <rect x="950" y="175" width="200" height="75" class="rs-who-box"/>
+  <text x="1050" y="197" text-anchor="middle" class="rs-who-small"><tspan x="1050">POST back SR + Task</tspan><tspan x="1050" dy="18">back Task → requested</tspan><tspan x="1050" dy="18">forward Task → completed</tspan></text>
+  <rect x="1200" y="290" width="200" height="60" class="rs-who-box"/>
+  <text x="1300" y="315" text-anchor="middle" class="rs-who-small"><tspan x="1300">PUT back Task</tspan><tspan x="1300" dy="18">→ received</tspan></text>
+  <path d="M400 120 L450 190" class="rs-who-arrow"/>
+  <path d="M650 212 L700 212" class="rs-who-arrow"/>
+  <path d="M900 212 L950 212" class="rs-who-arrow"/>
+  <text x="925" y="260" text-anchor="middle" class="rs-who-note">accepted</text>
+  <path d="M1150 235 L1200 305" class="rs-who-arrow"/>
+  <text x="300" y="400" text-anchor="middle" class="rs-who-note">REF-13 / REF-15</text>
+  <text x="550" y="400" text-anchor="middle" class="rs-who-note">REF-17</text>
+  <text x="800" y="400" text-anchor="middle" class="rs-who-note">NOTE-1 / REF-18</text>
+  <text x="1050" y="400" text-anchor="middle" class="rs-who-note">BREF-14 / BREF-33 + D-009</text>
+  <text x="1300" y="400" text-anchor="middle" class="rs-who-note">BREF-34</text>
+</svg>
+
+<!-- markdownlint-enable MD013 MD033 -->
+
 <div class="ph-table" markdown="1">
 
 | Step | Data dictionary row | Who writes | What changes | FHIR element(s) |
@@ -27,6 +81,52 @@ The current examples set `Task.owner` when the referral is created, while the [C
 `Task.businessStatus` codes (`received`, `accepted`, `rejected`, `referred-onward`), `Task.statusReason` (including `capacity-full`), and `Task.output` are used in the existing guide examples but have no data dictionary rows yet; alignment is tracked in ([#189](https://github.com/UPM-NTHC/ph-ereferral/issues/189)).
 
 ## Status map
+
+<!-- markdownlint-disable MD013 MD033 -->
+
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rs-status-title rs-status-desc" width="100%" viewBox="0 0 1180 320" preserveAspectRatio="xMidYMin meet">
+  <title id="rs-status-title">Forward and back-referral Task status map</title>
+  <desc id="rs-status-desc">The forward Task moves from requested to received, then either accepted and completed with output to the back-referral ServiceRequest, or rejected when forwarded or returned. The back-referral Task moves from requested to received.</desc>
+  <defs>
+    <style>
+      .rs-status-box { fill: #eef4fb; stroke: #2f5f8f; stroke-width: 2; rx: 8; }
+      .rs-status-end { fill: #eef4fb; stroke: #2f5f8f; stroke-width: 4; rx: 8; }
+      .rs-status-arrow { stroke: #2f4050; stroke-width: 2.4; marker-end: url(#rs-status-arrow); fill: none; }
+      .rs-status-text { font-family: Arial, sans-serif; font-size: 18px; fill: #1b1f24; }
+      .rs-status-small { font-family: Arial, sans-serif; font-size: 14px; fill: #1b1f24; }
+      .rs-status-note { font-family: Arial, sans-serif; font-size: 13px; fill: #44515f; }
+    </style>
+    <marker id="rs-status-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2f4050"/>
+    </marker>
+  </defs>
+  <text x="30" y="30" class="rs-status-small">Forward Task</text>
+  <rect x="30" y="45" width="180" height="58" class="rs-status-box"/>
+  <rect x="300" y="45" width="180" height="58" class="rs-status-box"/>
+  <rect x="570" y="45" width="180" height="58" class="rs-status-box"/>
+  <rect x="840" y="45" width="180" height="58" class="rs-status-end"/>
+  <text x="120" y="80" text-anchor="middle" class="rs-status-text">requested</text>
+  <text x="390" y="80" text-anchor="middle" class="rs-status-text">received</text>
+  <text x="660" y="80" text-anchor="middle" class="rs-status-text">accepted</text>
+  <text x="930" y="80" text-anchor="middle" class="rs-status-text">completed</text>
+  <path d="M210 74 L300 74" class="rs-status-arrow"/>
+  <path d="M480 74 L570 74" class="rs-status-arrow"/>
+  <path d="M750 74 L840 74" class="rs-status-arrow"/>
+  <text x="930" y="125" text-anchor="middle" class="rs-status-note">output → back-referral ServiceRequest</text>
+  <path d="M390 103 L390 155" class="rs-status-arrow"/>
+  <rect x="300" y="158" width="180" height="58" class="rs-status-end"/>
+  <text x="390" y="193" text-anchor="middle" class="rs-status-text">rejected</text>
+  <text x="500" y="190" class="rs-status-note">forwarded (REF-18) or returned</text>
+  <text x="30" y="272" class="rs-status-small">Back-referral Task:</text>
+  <rect x="175" y="240" width="160" height="58" class="rs-status-box"/>
+  <text x="255" y="275" text-anchor="middle" class="rs-status-text">requested</text>
+  <path d="M335 269 L390 269" class="rs-status-arrow"/>
+  <rect x="392" y="240" width="160" height="58" class="rs-status-box"/>
+  <text x="472" y="275" text-anchor="middle" class="rs-status-text">received</text>
+  <text x="570" y="274" class="rs-status-note">BREF-34</text>
+</svg>
+
+<!-- markdownlint-enable MD013 MD033 -->
 
 - Forward Task: `requested` → `received` → `accepted` → `completed`.
 - Forward Task: `received` → `rejected` (forwarded or returned).
@@ -83,6 +183,36 @@ Start from the Task returned by `GET [base]/Task/{id}`: it already carries the s
 ```
 
 `{id}` comes from the transaction response: in `entry.response.location` = `Task/abc123/_history/1`, the id is `abc123`.
+
+<!-- markdownlint-disable MD013 MD033 -->
+
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rs-id-title rs-id-desc" width="100%" viewBox="0 0 1180 160" preserveAspectRatio="xMidYMin meet">
+  <title id="rs-id-title">Where the Task id comes from</title>
+  <desc id="rs-id-desc">Post the referral Bundle and read the Task id abc123 from the transaction response entry response location Task slash abc123 slash history slash 1. Keep the id and use it to update the Task without resending the Bundle.</desc>
+  <defs>
+    <style>
+      .rs-id-box { fill: #eef4fb; stroke: #2f5f8f; stroke-width: 2; rx: 8; }
+      .rs-id-server { fill: #edf7f0; stroke: #28724a; stroke-width: 2; rx: 8; }
+      .rs-id-arrow { stroke: #2f4050; stroke-width: 2.4; marker-end: url(#rs-id-arrow); fill: none; }
+      .rs-id-small { font-family: Arial, sans-serif; font-size: 14px; fill: #1b1f24; }
+      .rs-id-note { font-family: Arial, sans-serif; font-size: 13px; fill: #44515f; }
+    </style>
+    <marker id="rs-id-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2f4050"/>
+    </marker>
+  </defs>
+  <rect x="25" y="25" width="250" height="65" class="rs-id-box"/>
+  <text x="150" y="51" text-anchor="middle" class="rs-id-small"><tspan x="150">POST [base]/</tspan><tspan x="150" dy="18">(referral Bundle)</tspan></text>
+  <rect x="350" y="25" width="480" height="65" class="rs-id-server"/>
+  <text x="590" y="51" text-anchor="middle" class="rs-id-small"><tspan x="590">response entry.response.location =</tspan><tspan x="590" dy="18">Task/<tspan font-weight="bold">abc123</tspan>/_history/1</tspan></text>
+  <rect x="905" y="25" width="250" height="65" class="rs-id-box"/>
+  <text x="1030" y="62" text-anchor="middle" class="rs-id-small">PUT [base]/Task/abc123</text>
+  <path d="M275 57 L350 57" class="rs-id-arrow"/>
+  <path d="M830 57 L905 57" class="rs-id-arrow"/>
+  <text x="590" y="125" text-anchor="middle" class="rs-id-note">Keep this id; do not resend the Bundle to change state.</text>
+</svg>
+
+<!-- markdownlint-enable MD013 MD033 -->
 
 ### PATCH: optional
 
