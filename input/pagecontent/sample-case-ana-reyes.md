@@ -200,7 +200,7 @@ This makes repeated submissions **idempotent** — posting the same referral twi
 
 Senders SHOULD search `ServiceRequest?identifier=<system>|<value>` before resending.
 ServiceRequest uses conditional create as an eReferral design choice: 201 means created, 200 already exists, and 412 more than one match ([PH Core conformance](https://build.fhir.org/ig/UPM-NTHC/ph-core/branches/0.2.1/en/client-server-conformance.html)).
-Supporting clinical records use plain POST, so a blind resend duplicates them.
+Supporting clinical records use plain POST; check the referral with `ServiceRequest?identifier=` first ([Capturing Referral State](referral-state.html) lists the searches).
 
 ### The 7 Conditional PUT Entries
 
