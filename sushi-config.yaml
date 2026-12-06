@@ -79,7 +79,7 @@ dependencies:
 menu:
   Home: index.html
   Implementation:
-    Submit a Referral (Ana Reyes): sample-case-ana-reyes.html
+    Submit a Forward Referral (Ana Reyes): sample-case-ana-reyes.html
     Submit a Back Referral (Ana Reyes): sample-case-ana-reyes-back-referral.html
     Capturing Referral State: referral-state.html
     Connectathon Readiness: connectathon-readiness.html
