@@ -71,7 +71,7 @@ The [PH eReferral Task](StructureDefinition-ereferral-task.html) carries the ref
 | Send referral | REF-13, REF-15 | Referring facility | Create the ServiceRequest and a Task with `status = requested`, `focus` referencing the ServiceRequest, and `owner` referencing the receiving PractitionerRole. | `ServiceRequest.authoredOn` (REF-13), `Task.authoredOn` (REF-15) |
 | Receive / acknowledge | REF-17 | Receiving facility | Change Task status from `requested` to `received`. | `Task.status`, `Task.lastModified` |
 | Respond | NOTE-1, REF-18 | Receiving facility | Accept: `accepted`; forward to another facility: `rejected` (REF-18, Action Point Forwarded); return or reject: `rejected`. | `Task.status`, `Task.statusReason`, `Task.businessStatus` |
-| Close forward referral with back referral | BREF-14, BREF-33 (date); linkage per [D-009](decision-log.html) | Receiving facility | Create the back-referral ServiceRequest with `basedOn` referencing the forward ServiceRequest, and a back-referral Task with `status = requested`. Set the forward Task to `completed` with `output` referencing the back-referral ServiceRequest. | `ServiceRequest.authoredOn` (BREF-14, BREF-33), `ServiceRequest.basedOn`, `Task.code`, `Task.status`, `Task.focus`, `Task.output` |
+| Close forward referral with back referral | BREF-14, BREF-33 (date); linkage per [D-009](decision-log.html) | Receiving facility | Create the back-referral ServiceRequest with `basedOn` referencing the forward ServiceRequest, and a back-referral Task with `status = requested`. `basedOn` references the forward referral by identifier. Set the forward Task to `completed` with `output` referencing the back-referral ServiceRequest. | `ServiceRequest.authoredOn` (BREF-14, BREF-33), `ServiceRequest.basedOn`, `Task.code`, `Task.status`, `Task.focus`, `Task.output` |
 | Receive back referral | BREF-34 | Destination facility | Change the back-referral Task from `requested` to `received`; set `lastModified` to the date received. | `Task.status`, `Task.lastModified` |
 
 </div>
@@ -134,53 +134,74 @@ The current examples set `Task.owner` when the referral is created, while the [C
 
 ## Sending an update
 
-### PUT: read, modify, and write the full Task
+### 1. Find the Task
 
-Read the current resource, change `status` and `lastModified`, and send the full resource back:
-
-```
-GET [base]/Task/{id}
-```
+Keep the Task id from the transaction response (`entry.response.location`), or find it from the referral identifier:
 
 ```
-PUT [base]/Task/{id}
+GET [base]/Task?focus:ServiceRequest.identifier={sr-system}|{sr-value}
+```
+
+### 2. Update the Task
+
+Start from the Task returned by `GET [base]/Task/{id}`: it already carries the server ids. Change only `status` and `lastModified`, keep every other element (`PUT` replaces the entire resource, so omitting any element deletes it), and send it back with `PUT`. Each conditional reference must match exactly one resource.
+
+```
+POST [base]/
 Content-Type: application/fhir+json
 ```
 
-Start from the Task returned by `GET [base]/Task/{id}`: it already carries the server ids. Change only `status` and `lastModified`, keep every other element (`PUT` replaces the entire resource, so omitting any element deletes it), and send it back with `PUT`.
-
 ```json
 {
-  "resourceType": "Task",
-  "id": "{id}",
-  "meta": {
-    "profile": [
-      "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-task"
-    ]
-  },
-  "code": {
-    "coding": [
-      {
-        "code": "3457005",
-        "system": "http://snomed.info/sct",
-        "display": "Patient referral"
-      }
-    ],
-    "text": "eReferral for severe pre-eclampsia management"
-  },
-  "focus": { "reference": "ServiceRequest/{servicerequest-id}" },
-  "for": { "reference": "Patient/{patient-id}" },
-  "requester": { "reference": "PractitionerRole/{requester-role-id}" },
-  "owner": { "reference": "PractitionerRole/{owner-role-id}" },
-  "note": [
-    { "text": "New referral for Ana Reyes with severe pre-eclampsia. Awaiting DRSTMH response." }
-  ],
-  "intent": "order",
-  "status": "received",
-  "authoredOn": "2026-06-18T08:30:00+08:00",
-  "lastModified": "2026-06-18T09:45:00+08:00"
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Task",
+        "id": "{id}",
+        "meta": {
+          "profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-task"]
+        },
+        "code": {
+          "coding": [
+            {
+              "code": "3457005",
+              "system": "http://snomed.info/sct",
+              "display": "Patient referral"
+            }
+          ],
+          "text": "eReferral for severe pre-eclampsia management"
+        },
+        "status": "received",
+        "intent": "order",
+        "focus": {
+          "reference": "ServiceRequest?identifier=https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/3056/service-request|REF-2026-000123",
+          "identifier": { "system": "https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/3056/service-request", "value": "REF-2026-000123" }
+        },
+        "for": {
+          "reference": "Patient?identifier=http://philsys.gov.ph/fhir/Identifier/philsys-id|7731-0812-4491-0326",
+          "identifier": { "system": "http://philsys.gov.ph/fhir/Identifier/philsys-id", "value": "7731-0812-4491-0326" }
+        },
+        "requester": {
+          "reference": "PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role|3056-5466863",
+          "identifier": { "system": "https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role", "value": "3056-5466863" }
+        },
+        "owner": {
+          "reference": "PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role|513-7890123",
+          "identifier": { "system": "https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role", "value": "513-7890123" }
+        },
+        "note": [{ "text": "New referral for Ana Reyes with severe pre-eclampsia. Awaiting DRSTMH response." }],
+        "authoredOn": "2026-06-18T08:30:00+08:00",
+        "lastModified": "2026-06-18T09:45:00+08:00"
+      },
+      "request": { "method": "PUT", "url": "Task/{id}" }
+    }
+  ]
 }
 ```
+
+Inside a transaction the FHIR server resolves each `?identifier=` reference to the one matching resource and keeps the `identifier`, so the Task can be found by identifier later ([FHIR R4 transaction rules](https://hl7.org/fhir/R4/http.html#trules)).
 
 `{id}` comes from the transaction response: in `entry.response.location` = `Task/abc123/_history/1`, the id is `abc123`.
 
@@ -230,27 +251,33 @@ Content-Type: application/json-patch+json
 ]
 ```
 
-Servers may not support PATCH; PUT is the baseline for the connectathon. To change state, update the existing Task with `PUT` (or `PATCH`) using its id. To check whether a referral already reached the server, search `ServiceRequest?identifier={system}|{value}` and `Task?focus=ServiceRequest/{servicerequest-id}`.
+Servers may not support PATCH; PUT is the baseline for the connectathon. To change state, update the existing Task with `PUT` (or `PATCH`) using its id. To check whether a referral already reached the server, search `ServiceRequest?identifier={sr-system}|{sr-value}` and `Task?focus:ServiceRequest.identifier={sr-system}|{sr-value}`.
 
-## Referencing the ServiceRequest
-
-How a Task points to its ServiceRequest depends on how the request is sent.
+## Referencing by identifier
 
 <div class="ph-table" markdown="1">
 
-| Where | Reference form | Use when | What the FHIR server does |
-| --- | --- | --- | --- |
-| Inside the referral Bundle | `urn:uuid:{uuid}` | Both resources are in the same Bundle | Replaces it with the new resource's reference. |
-| Inside a transaction Bundle | `ServiceRequest?identifier={system}\|{value}` | The ServiceRequest is already on the server and you know its identifier | Resolves it to the one matching ServiceRequest. |
-| `PUT Task/{id}` | `ServiceRequest/{servicerequest-id}` | You know the server id | Keeps it as sent. |
+| Resource | Has a business identifier? | How to reference or find it |
+| --- | --- | --- |
+| Patient | Yes (PhilSys) | `Patient?identifier=http://philsys.gov.ph/fhir/Identifier/philsys-id\|{philsys}` + `identifier` |
+| PractitionerRole | Yes | `PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role\|{role}` + `identifier` |
+| ServiceRequest (referral) | Yes | `ServiceRequest?identifier={sr-system}\|{sr-value}` + `identifier` |
+| Task | No | `Task?focus:ServiceRequest.identifier={sr-system}\|{sr-value}` |
+| Back-referral ServiceRequest | Yes, and `basedOn` → forward referral by identifier | `ServiceRequest?based-on:ServiceRequest.identifier={sr-system}\|{sr-value}` |
+| Encounter | No | `Encounter?based-on:ServiceRequest.identifier={sr-system}\|{sr-value}` |
+| Condition, Observation, Procedure, DiagnosticReport, MedicationRequest | No | `Condition?encounter.based-on:ServiceRequest.identifier={sr-system}\|{sr-value}` (substitute the resource type) |
+| MedicationStatement | No | `MedicationStatement?context.based-on:ServiceRequest.identifier={sr-system}\|{sr-value}` |
+| Provenance | No | `Provenance?target:ServiceRequest.identifier={sr-system}\|{sr-value}` |
 
 </div>
+
+Use the `?identifier=` form inside a transaction Bundle; add the same `identifier` so later searches can find the record. Inside the referral Bundle, entries refer to each other with `urn:uuid:` fullUrls.
 
 <!-- markdownlint-disable MD013 MD033 -->
 
 <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rs-ref-title rs-ref-desc" width="100%" viewBox="0 0 1180 330" preserveAspectRatio="xMidYMin meet">
-  <title id="rs-ref-title">How Task references resolve</title>
-  <desc id="rs-ref-desc">In a transaction, the FHIR server resolves a conditional ServiceRequest identifier to a server reference. A standalone PUT uses the server reference directly.</desc>
+  <title id="rs-ref-title">Reference by identifier and find a Task by chain</title>
+  <desc id="rs-ref-desc">The FHIR server resolves a Patient conditional reference and keeps its identifier. A chained search finds the Task from its referral identifier.</desc>
   <defs>
     <style>
       .rs-ref-box { fill: #eef4fb; stroke: #2f5f8f; stroke-width: 2; rx: 8; }
@@ -263,71 +290,22 @@ How a Task points to its ServiceRequest depends on how the request is sent.
       <path d="M0,0 L0,6 L9,3 z" fill="#2f4050"/>
     </marker>
   </defs>
-  <text x="295" y="28" text-anchor="middle" class="rs-ref-small">Inside a transaction Bundle</text>
-  <text x="885" y="28" text-anchor="middle" class="rs-ref-small">PUT Task/{id}</text>
+  <text x="295" y="28" text-anchor="middle" class="rs-ref-small">Key resources (have an identifier)</text>
+  <text x="885" y="28" text-anchor="middle" class="rs-ref-small">Resources without an identifier</text>
   <rect x="45" y="50" width="500" height="65" class="rs-ref-box"/>
-  <text x="295" y="75" text-anchor="middle" class="rs-ref-small"><tspan x="295">Task.focus =</tspan><tspan x="295" dy="18">ServiceRequest?identifier=sys|REF-2026-000123</tspan></text>
+  <text x="295" y="75" text-anchor="middle" class="rs-ref-small"><tspan x="295">Patient?identifier=…</tspan><tspan x="295" dy="18">+ identifier</tspan></text>
   <path d="M295 115 L295 175" class="rs-ref-arrow"/>
-  <text x="310" y="150" class="rs-ref-note">server resolves</text>
+  <text x="310" y="150" class="rs-ref-note">FHIR server resolves</text>
   <rect x="100" y="180" width="390" height="65" class="rs-ref-server"/>
-  <text x="295" y="205" text-anchor="middle" class="rs-ref-small"><tspan x="295">ServiceRequest/{id}</tspan><tspan x="295" dy="18">✓ resolved</tspan></text>
-  <rect x="625" y="50" width="330" height="65" class="rs-ref-box"/>
-  <text x="790" y="75" text-anchor="middle" class="rs-ref-small"><tspan x="790">Task.focus =</tspan><tspan x="790" dy="18">ServiceRequest/{id}</tspan></text>
-  <path d="M955 82 L985 82" class="rs-ref-arrow"/>
-  <rect x="990" y="50" width="150" height="65" class="rs-ref-server"/>
-  <text x="1065" y="88" text-anchor="middle" class="rs-ref-small">✓ resolvable</text>
+  <text x="295" y="218" text-anchor="middle" class="rs-ref-small">Patient/{id} ✓ identifier kept</text>
+  <rect x="625" y="50" width="500" height="65" class="rs-ref-box"/>
+  <text x="875" y="88" text-anchor="middle" class="rs-ref-small">Task?focus:ServiceRequest.identifier=…</text>
+  <path d="M875 115 L875 175" class="rs-ref-arrow"/>
+  <rect x="680" y="180" width="390" height="65" class="rs-ref-server"/>
+  <text x="875" y="218" text-anchor="middle" class="rs-ref-small">✓ finds the Task</text>
 </svg>
 
 <!-- markdownlint-enable MD013 MD033 -->
-
-### Update by identifier (transaction)
-
-If you know the ServiceRequest's identifier but not its server id, send the update as a one-entry transaction; the server resolves the reference. The identifier must match exactly one ServiceRequest. Because `PUT` replaces the entire resource, start from the full Task returned by `GET [base]/Task/{id}` and keep every existing element (such as `note`); omitting an element deletes it.
-
-```
-POST [base]/
-Content-Type: application/fhir+json
-```
-
-```json
-{
-  "resourceType": "Bundle",
-  "type": "transaction",
-  "entry": [
-    {
-      "resource": {
-        "resourceType": "Task",
-        "id": "{id}",
-        "meta": {
-          "profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-task"]
-        },
-        "code": {
-          "coding": [
-            {
-              "code": "3457005",
-              "system": "http://snomed.info/sct",
-              "display": "Patient referral"
-            }
-          ],
-          "text": "eReferral for severe pre-eclampsia management"
-        },
-        "status": "accepted",
-        "intent": "order",
-        "focus": { "reference": "ServiceRequest?identifier=https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/3056/service-request|REF-2026-000123" },
-        "for": { "reference": "Patient/{patient-id}" },
-        "requester": { "reference": "PractitionerRole/{requester-role-id}" },
-        "owner": { "reference": "PractitionerRole/{owner-role-id}" },
-        "note": [{ "text": "New referral for Ana Reyes with severe pre-eclampsia. Awaiting DRSTMH response." }],
-        "authoredOn": "2026-06-18T08:30:00+08:00",
-        "lastModified": "2026-06-18T10:30:00+08:00"
-      },
-      "request": { "method": "PUT", "url": "Task/{id}" }
-    }
-  ]
-}
-```
-
-Conditional references are processed only in transactions ([FHIR R4 transaction rules](https://hl7.org/fhir/R4/http.html#trules)).
 
 ## Reading state (polling)
 
@@ -335,14 +313,13 @@ Conditional references are processed only in transactions ([FHIR R4 transaction 
 
 | Who asks | Question | Query |
 | --- | --- | --- |
-| Receiving | New referrals assigned to me | `GET [base]/Task?owner=PractitionerRole/{id}&status=requested` |
-| Receiving | New referrals with request and patient | `GET [base]/Task?status=requested&_include=Task:focus&_include=Task:patient` |
-| Referring | What happened to my referral | `GET [base]/Task?focus=ServiceRequest/{id}` |
-| Referring | Was my referral already received by the server | `GET [base]/ServiceRequest?identifier={system}\|{value}` |
-| Either | Referral with its Task | `GET [base]/ServiceRequest?_id={id}&_revinclude=Task:focus` |
+| Receiving | New referrals assigned to me | `GET [base]/Task?owner:identifier=https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role\|{role}&status=requested` |
+| Referring | What happened to my referral | `GET [base]/Task?focus:ServiceRequest.identifier={sr-system}\|{sr-value}` |
+| Referring | Was my referral already received by the server | `GET [base]/ServiceRequest?identifier={sr-system}\|{sr-value}` |
+| Either | Referral with its Task, back referral and Encounter | `GET [base]/ServiceRequest?identifier={sr-system}\|{sr-value}&_revinclude=Task:focus&_revinclude=ServiceRequest:based-on&_revinclude=Encounter:based-on` |
 | Either | What changed since my last check | `GET [base]/Task?_lastUpdated=gt{instant}` |
 | Either | Status history of one Task | `GET [base]/Task/{id}/_history` |
-| Destination | Back referrals for my referral | `GET [base]/ServiceRequest?based-on=ServiceRequest/{forward-id}` |
+| Destination | Back referrals for my referral | `GET [base]/ServiceRequest?based-on:ServiceRequest.identifier={sr-system}\|{sr-value}` |
 
 </div>
 
