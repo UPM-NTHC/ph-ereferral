@@ -78,21 +78,25 @@ dependencies:
 # ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
 menu:
   Home: index.html
+  Implementation:
+    Submit a Forward Referral (Ana Reyes): sample-case-ana-reyes.html
+    Submit a Back Referral (Ana Reyes): sample-case-ana-reyes-back-referral.html
+    Capturing Referral State: referral-state.html
+    Connectathon Readiness: connectathon-readiness.html
   Guidance:
     WHO SMART L1 Basis: who-smart-l1.html
     Referral Workflow: referral-workflow.html
     Logical Information Model: logical-information-model.html
-    Connectathon Readiness: connectathon-readiness.html
+  Artifacts:
+    Artifacts Summary: artifacts.html
+    Table of Contents: toc.html
+  References:
+    Data Dictionary: data-dictionary.html
+    Source Documents: references.html
+  Release and Review:
     Scope and Release Notes: v01-scope.html
     Coverage Map: coverage-map.html
     Decision Log: decision-log.html
-  Artifacts: artifacts.html
-  Sample Cases:
-    Ana Reyes Referral: sample-case-ana-reyes.html
-    Ana Reyes Back Referral: sample-case-ana-reyes-back-referral.html
-  References:
-    Documents: references.html
-    Data Dictionary: data-dictionary.html
 
 # ╭───────────────────────────Less Common Implementation Guide Properties──────────────────────────╮
 # │  Uncomment the properties below to configure additional properties on the ImplementationGuide  │

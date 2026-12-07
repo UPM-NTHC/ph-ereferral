@@ -96,6 +96,8 @@ Use this as the connectathon smoke test from a clean checkout with the listed fi
 
 </div>
 
+See [Capturing Referral State](referral-state.html) for the update requests and polling queries.
+
 Pass criteria for the by-hand test:
 
 - Required examples render in the IG.
