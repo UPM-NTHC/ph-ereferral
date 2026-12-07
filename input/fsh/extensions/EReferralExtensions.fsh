@@ -2,7 +2,7 @@
 
 Extension: PWDDisabilityExtension
 Id: ereferral-pwd-disability
-Title: "PWD Disability Registration"
+Title: "PH eReferral PWD Disability Registration"
 Description: "Extension for Person With Disability (PWD) registration information in the Philippine eReferral system. Captures PWD ID number, disability type, and ID expiration date."
 * ^status = #draft
 * ^experimental = true

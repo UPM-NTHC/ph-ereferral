@@ -51,22 +51,22 @@ The data dictionary covers the following eReferral profiles:
 
 | Profile | TDG Elements | FHIR Resource |
 |---------|-------------|---------------|
-| [EReferral ServiceRequest](StructureDefinition-ereferral-service-request.html) | REF-1 to REF-21, REF-41 | ServiceRequest |
-| [EReferral Back Referral ServiceRequest](StructureDefinition-ereferral-back-referral-service-request.html) | BREF-04, BREF-05, BREF-11, BREF-14, BREF-18, BREF-22, BREF-23, BREF-29 to BREF-31, BREF-33 | ServiceRequest |
-| [ERefBackReferralEncounter](StructureDefinition-ereferral-back-referral-encounter.html) | BREF-01, BREF-02, BREF-04, BREF-08, BREF-10 | Encounter |
-| [EReferral MedicationRequest](StructureDefinition-ereferral-medication-request.html) | BREF-24, BREF-25 | MedicationRequest |
-| [EReferral MedicationStatement](StructureDefinition-ereferral-medication-statement.html) | BREF-26 to BREF-28 | MedicationStatement |
-| [ERefPatient](StructureDefinition-ereferral-patient.html) | REF-21 to REF-30, BREF-15 | Patient |
-| [EReferral Task](StructureDefinition-ereferral-task.html) | REF-9, REF-15, REF-17, REF-18, BREF-34 | Task |
-| [EReferral Provenance](StructureDefinition-ereferral-provenance.html) | REF-3, REF-4 | Provenance |
-| [ERefEncounter](StructureDefinition-ereferral-encounter.html) | (linking resource) | Encounter |
+| [PH eReferral ServiceRequest](StructureDefinition-ereferral-service-request.html) | REF-1 to REF-21, REF-41 | ServiceRequest |
+| [PH eReferral Back Referral ServiceRequest](StructureDefinition-ereferral-back-referral-service-request.html) | BREF-04, BREF-05, BREF-11, BREF-14, BREF-18, BREF-22, BREF-23, BREF-29 to BREF-31, BREF-33 | ServiceRequest |
+| [PH eReferral Back Referral Encounter](StructureDefinition-ereferral-back-referral-encounter.html) | BREF-01, BREF-02, BREF-04, BREF-08, BREF-10 | Encounter |
+| [PH eReferral MedicationRequest](StructureDefinition-ereferral-medication-request.html) | BREF-24, BREF-25 | MedicationRequest |
+| [PH eReferral MedicationStatement](StructureDefinition-ereferral-medication-statement.html) | BREF-26 to BREF-28 | MedicationStatement |
+| [PH eReferral Patient](StructureDefinition-ereferral-patient.html) | REF-21 to REF-30, BREF-15 | Patient |
+| [PH eReferral Task](StructureDefinition-ereferral-task.html) | REF-9, REF-15, REF-17, REF-18, BREF-34 | Task |
+| [PH eReferral Provenance](StructureDefinition-ereferral-provenance.html) | REF-3, REF-4 | Provenance |
+| [PH eReferral Encounter](StructureDefinition-ereferral-encounter.html) | (linking resource) | Encounter |
 | [ERefObservation](StructureDefinition-ereferral-observation.html) | REF-33 to REF-38, BREF-16 | Observation |
 | PHCorePractitioner (from fhir.ph.core) | REF-1, REF-9 | Practitioner |
 | [ERefPractitionerRole](StructureDefinition-ereferral-practitioner-role.html) | REF-1, REF-2, REF-5 to REF-11 | PractitionerRole |
 | PHCoreOrganization (from fhir.ph.core) | REF-5 to REF-8, REF-10 to REF-12, BREF-08, BREF-10, BREF-12 | Organization |
 | [ERefProcedure](StructureDefinition-ereferral-procedure.html) | REF-39, BREF-19 | Procedure |
-| [EReferral Condition](StructureDefinition-ereferral-condition.html) | REF-31, REF-32, REF-41, BREF-17, BREF-18 | Condition |
-| [EReferral DiagnosticReport](StructureDefinition-ereferral-diagnostic-report.html) | REF-40, BREF-20, BREF-21 | DiagnosticReport |
+| [PH eReferral Condition](StructureDefinition-ereferral-condition.html) | REF-31, REF-32, REF-41, BREF-17, BREF-18 | Condition |
+| [PH eReferral DiagnosticReport](StructureDefinition-ereferral-diagnostic-report.html) | REF-40, BREF-20, BREF-21 | DiagnosticReport |
 
 </div>
 
@@ -105,9 +105,9 @@ For questions or corrections please open an issue in the [PH eReferral repositor
 
 ## See Also
 
-- [EReferral ServiceRequest Profile](StructureDefinition-ereferral-service-request.html)
+- [PH eReferral ServiceRequest Profile](StructureDefinition-ereferral-service-request.html)
 - [ERefPatient Profile](StructureDefinition-ereferral-patient.html)
-- [EReferral Task Profile](StructureDefinition-ereferral-task.html)
+- [PH eReferral Task Profile](StructureDefinition-ereferral-task.html)
 - [Sample Case: Ana Reyes eReferral](sample-case-ana-reyes.html)
 - [Scope and Release Notes](v01-scope.html)
 - [Sample Case: Ana Reyes Back Referral](sample-case-ana-reyes-back-referral.html)
