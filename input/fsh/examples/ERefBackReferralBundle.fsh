@@ -59,6 +59,10 @@ Description: "Links Dr. Teresa Santos to Dr. Rafael S. Tumbokon Memorial Hospita
 // Facility-scoped role identifier: <NHFR code>-<PRC number> (see the submission Bundle notes)
 * identifier.system = "https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role"
 * identifier.value = "513-6123457"
+// Proposed (pending team decision): facility-issued role identifier with assigner, per AU Base (https://build.fhir.org/ig/hl7au/au-fhir-base/StructureDefinition-au-localorderidentifier-definitions.html)
+// * identifier.system = "https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/513/practitioner-role"
+// * identifier.value = "ROLE-000103"
+// * identifier.assigner.reference = "urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126"
 
 
 // --- ENCOUNTER — BREF-01 Admission, BREF-02 Discharge -------------------------
@@ -241,7 +245,13 @@ InstanceOf: ERefBackReferralServiceRequest
 Usage: #example
 Title: "Example Back Referral — Ana Reyes DRSTMH to Kalibo Health Center"
 Description: "Back referral from Dr. Rafael S. Tumbokon Memorial Hospital to Kalibo Health Center after Ana Reyes' discharge, based on the forward referral ExampleERefServiceRequest."
+// AU eRequesting order identifiers: https://build.fhir.org/ig/hl7au/au-fhir-erequesting/general-guidance.html
 
+* identifier.system = "https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/513/service-request"
+* identifier.value = "REF-2026-000124"
+// Proposed (pending team decision): placer type and issuing facility, per HL7 AU eRequesting (https://build.fhir.org/ig/hl7au/au-fhir-erequesting/general-guidance.html) and AU Base (https://build.fhir.org/ig/hl7au/au-fhir-base/StructureDefinition-au-localorderidentifier-definitions.html)
+// * identifier.type = http://terminology.hl7.org/CodeSystem/v2-0203#PLAC
+// * identifier.assigner.reference = "urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126"
 * status = #active
 * intent = #order
 * code = EReferralWorkflowCS#back-referral "Back referral"
@@ -293,6 +303,12 @@ Usage: #example
 Title: "Example Back Referral Task — Requested"
 Description: "Task tracking the back referral from DRSTMH to Kalibo Health Center in 'requested' status."
 
+// Facility-issued identifier with assigner, per AU Base (https://build.fhir.org/ig/hl7au/au-fhir-base/StructureDefinition-au-localorderidentifier-definitions.html).
+// PGN on Task.groupIdentifier: https://build.fhir.org/ig/hl7au/au-fhir-erequesting/Bundle-bundle-pathology-multitest-1.html
+// Proposed: * groupIdentifier.type = http://terminology.hl7.org/CodeSystem/v2-0203#PGN
+// Proposed: * groupIdentifier.system = "https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/513/task"
+// Proposed: * groupIdentifier.value = "REF-2026-000124"
+// Proposed: * groupIdentifier.assigner.reference = "urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126"
 * status = #requested
 * intent = #order
 * code = EReferralWorkflowCS#back-referral "Back referral"
@@ -387,8 +403,9 @@ Description: "Forward referral Task closed by DRSTMH at discharge. Task.output p
 // BACK REFERRAL BUNDLE: Receiving facility (DRSTMH → KHC)
 //
 // Same pattern as the initiating bundle:
+// eReferral design choice (no external precedent): conditional create on ServiceRequest; semantics per PH Core client-server conformance https://build.fhir.org/ig/UPM-NTHC/ph-core/branches/0.2.1/en/client-server-conformance.html
 //   PUT  + identifier → master/reference data (upsert)
-//   POST             → clinical/business data (always new)
+//   POST             → clinical/business data; ServiceRequest uses conditional create
 //
 // The forward referral already exists on the server, so basedOn uses a
 // literal reference (ServiceRequest/ExampleERefServiceRequest) rather than a
@@ -429,6 +446,7 @@ Description: "Transaction bundle for Ana Reyes' back referral from Dr. Rafael S.
 * entry[=].resource = ExampleERefPractitionerRoleAttending
 * entry[=].request.method = #PUT
 * entry[=].request.url = "PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role|513-6123457"
+// Proposed: * entry[=].request.url = "PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/513/practitioner-role|ROLE-000103"
 
 // ---- Clinical / business data: POST -----------------------------------------
 * entry[+].fullUrl = "urn:uuid:51f71c33-07d3-4f96-98cb-8ad15703ad8a"
@@ -485,11 +503,15 @@ Description: "Transaction bundle for Ana Reyes' back referral from Dr. Rafael S.
 * entry[=].resource = ExampleERefBackReferralServiceRequest
 * entry[=].request.method = #POST
 * entry[=].request.url = "ServiceRequest"
+// eReferral design choice (no external precedent): conditional create per PH Core conformance (https://build.fhir.org/ig/UPM-NTHC/ph-core/branches/0.2.1/en/client-server-conformance.html).
+// Matching facility-issued identifier follows AU eRequesting (https://build.fhir.org/ig/hl7au/au-fhir-erequesting/general-guidance.html) and AU Base (https://build.fhir.org/ig/hl7au/au-fhir-base/StructureDefinition-au-localorderidentifier-definitions.html).
+* entry[=].request.ifNoneExist = "identifier=https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/513/service-request|REF-2026-000124"
 
 * entry[+].fullUrl = "urn:uuid:87bedcd1-2528-43c5-aa14-fb82802574dd"
 * entry[=].resource = ExampleERefBackReferralTaskRequested
 * entry[=].request.method = #POST
 * entry[=].request.url = "Task"
+// Proposed: * entry[=].request.ifNoneExist = "group-identifier=https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/513/task|REF-2026-000124"
 
 * entry[+].fullUrl = "urn:uuid:db836657-f2d5-4123-bb33-b42b563143f3"
 * entry[=].resource = ExampleERefBackReferralProvenance

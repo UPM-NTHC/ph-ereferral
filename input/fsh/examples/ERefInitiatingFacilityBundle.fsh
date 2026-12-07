@@ -242,6 +242,10 @@ Description: "Links Dr. Maria Villanueva to Kalibo Health Center as a primary ca
 // Illustrative system: no national PractitionerRole identifier exists yet.
 * identifier.system = "https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role"
 * identifier.value = "3056-5466863"
+// Proposed (pending team decision): facility-issued role identifier with assigner, per AU Base (https://build.fhir.org/ig/hl7au/au-fhir-base/StructureDefinition-au-localorderidentifier-definitions.html)
+// * identifier.system = "https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/3056/practitioner-role"
+// * identifier.value = "ROLE-000101"
+// * identifier.assigner.reference = "urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b"
 
 
 // --- PRACTITIONERROLE (Receiving) — REF-9/10/11 Care Navigator + Facility -----
@@ -258,6 +262,10 @@ Description: "PractitionerRole linking Dr. Carlos Lim (care navigator) to Dr. Ra
 // Facility-scoped role identifier: <NHFR code>-<PRC number>
 * identifier.system = "https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role"
 * identifier.value = "513-7890123"
+// Proposed (pending team decision): facility-issued role identifier with assigner, per AU Base (https://build.fhir.org/ig/hl7au/au-fhir-base/StructureDefinition-au-localorderidentifier-definitions.html)
+// * identifier.system = "https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/513/practitioner-role"
+// * identifier.value = "ROLE-000102"
+// * identifier.assigner.reference = "urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126"
 
 
 // --- ORGANIZATION (Receiving) — REF-10 Name (Yes), REF-11 NHFR (Yes) ---------
@@ -508,6 +516,12 @@ Title: "Example eReferral — Ana Reyes to DRSTMH"
 Description: "Referral request from Kalibo Health Center to Dr. Rafael S. Tumbokon Memorial Hospital for severe pre-eclampsia management."
 
 // Status and intent
+// AU eRequesting order identifiers: https://build.fhir.org/ig/hl7au/au-fhir-erequesting/general-guidance.html
+* identifier.system = "https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/3056/service-request"
+* identifier.value = "REF-2026-000123"
+// Proposed (pending team decision): placer type and issuing facility, per HL7 AU eRequesting (https://build.fhir.org/ig/hl7au/au-fhir-erequesting/general-guidance.html) and AU Base (https://build.fhir.org/ig/hl7au/au-fhir-base/StructureDefinition-au-localorderidentifier-definitions.html)
+// * identifier.type = http://terminology.hl7.org/CodeSystem/v2-0203#PLAC
+// * identifier.assigner.reference = "urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b"
 * status = #active
 * intent = #order
 
@@ -561,6 +575,12 @@ Title: "Example eReferral Task — Requested"
 Description: "Task representing the referral for Ana Reyes in 'requested' status."
 
 // REF-17: Action Point — requested
+// Facility-issued identifier with assigner, per AU Base (https://build.fhir.org/ig/hl7au/au-fhir-base/StructureDefinition-au-localorderidentifier-definitions.html).
+// PGN on Task.groupIdentifier: https://build.fhir.org/ig/hl7au/au-fhir-erequesting/Bundle-bundle-pathology-multitest-1.html
+// Proposed: * groupIdentifier.type = http://terminology.hl7.org/CodeSystem/v2-0203#PGN
+// Proposed: * groupIdentifier.system = "https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/3056/task"
+// Proposed: * groupIdentifier.value = "REF-2026-000123"
+// Proposed: * groupIdentifier.assigner.reference = "urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b"
 * status = #requested
 * intent = #order
 
@@ -619,8 +639,9 @@ Description: "Provenance record with professional signature for Ana Reyes' refer
 // SUBMISSION BUNDLE: Initiating Facility (KHC → DRSTMH)
 //
 // Transaction entry pattern:
+// eReferral design choice (no external precedent): conditional create on ServiceRequest; semantics per PH Core client-server conformance https://build.fhir.org/ig/UPM-NTHC/ph-core/branches/0.2.1/en/client-server-conformance.html
 //   PUT  + identifier → master/reference data (upsert: create or update)
-//   POST             → clinical/business data (always create new)
+//   POST             → clinical data; conditional create for ServiceRequest
 //
 // Why PUT for master data?
 //   Repeated submission of the same Patient, Practitioner, Organization, or
@@ -638,8 +659,8 @@ Description: "Provenance record with professional signature for Ana Reyes' refer
 //
 // Why POST for clinical/business data?
 //   Each referral represents a new clinical event. Observations, Conditions,
-//   the ServiceRequest, Task, and Provenance are always new resources that
-//   represent this specific referral instance.
+//   and Provenance represent this referral instance. ServiceRequest uses
+//   conditional create to avoid duplicates when the bundle is resent.
 //
 // Intra-bundle references use urn:uuid: fullUrls. In a transaction the server
 // resolves them across the whole Bundle, so entry order does not matter; entries
@@ -695,20 +716,25 @@ Description: "Transaction bundle for the initial referral submission from Kalibo
 * entry[=].resource = ExampleERefPractitionerRoleSubmission
 * entry[=].request.method = #PUT
 * entry[=].request.url = "PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role|3056-5466863"
+// Proposed: * entry[=].request.url = "PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/3056/practitioner-role|ROLE-000101"
 
 // PR DRSTMH — Dr. Carlos Lim (care navigator) at DRSTMH
 * entry[+].fullUrl = "urn:uuid:6ce0a17b-7fb3-4075-a524-3afd390731de"
 * entry[=].resource = ExampleERefPractitionerRoleReceiving
 * entry[=].request.method = #PUT
 * entry[=].request.url = "PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role|513-7890123"
+// Proposed: * entry[=].request.url = "PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/513/practitioner-role|ROLE-000102"
 
-// ---- Clinical / Business Data: Always POST (new resources per referral) ------
+// ---- Clinical / Business Data: POST; ServiceRequest uses conditional create ------
 
 // ServiceRequest — the referral itself
 * entry[+].fullUrl = "urn:uuid:2da5e918-42d1-4d2c-b5dd-570b0b172759"
 * entry[=].resource = ExampleERefServiceRequest
 * entry[=].request.method = #POST
 * entry[=].request.url = "ServiceRequest"
+// eReferral design choice (no external precedent): conditional create per PH Core conformance (https://build.fhir.org/ig/UPM-NTHC/ph-core/branches/0.2.1/en/client-server-conformance.html).
+// Matching facility-issued identifier follows AU eRequesting (https://build.fhir.org/ig/hl7au/au-fhir-erequesting/general-guidance.html) and AU Base (https://build.fhir.org/ig/hl7au/au-fhir-base/StructureDefinition-au-localorderidentifier-definitions.html).
+* entry[=].request.ifNoneExist = "identifier=https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/3056/service-request|REF-2026-000123"
 
 // Encounter — the clinical visit context
 * entry[+].fullUrl = "urn:uuid:a86d5b74-f8b5-42c2-b27a-5faff8d84cce"
@@ -781,6 +807,7 @@ Description: "Transaction bundle for the initial referral submission from Kalibo
 * entry[=].resource = ExampleERefTaskRequested
 * entry[=].request.method = #POST
 * entry[=].request.url = "Task"
+// Proposed: * entry[=].request.ifNoneExist = "group-identifier=https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/3056/task|REF-2026-000123"
 
 // Provenance — references ServiceRequest via target
 * entry[+].fullUrl = "urn:uuid:6760bfb4-3596-4568-b8ff-b487736a70f5"

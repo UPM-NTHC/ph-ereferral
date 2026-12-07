@@ -3,6 +3,8 @@ Parent: PHCoreServiceRequest
 Id: ereferral-service-request
 Title: "PH eReferral ServiceRequest"
 Description: "Profile for ServiceRequest resource in the Philippine eReferral context. This profile defines the core referral request structure for referring patients between healthcare facilities."
+// Proposed for consensus: * identifier MS
+// Proposed for consensus: * identifier ^short = "Facility-issued referral identifier"
 // Must Support Elements - arranged by TDG Row sequence (REF-1 to REF-21)
 
 // TDG Row REF-1: "Name of Referring Practitioner" -> ServiceRequest.requester via PractitionerRole -> Practitioner
