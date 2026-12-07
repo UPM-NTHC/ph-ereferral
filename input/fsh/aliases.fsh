@@ -10,6 +10,7 @@ Alias: $PSGC = https://psa.gov.ph/classification/psgc
 Alias: $PSOC = https://psa.gov.ph/classification/psoc/unit
 Alias: $phcore-psoc = https://fhir.doh.gov.ph/phcore/CodeSystem/PSOC
 Alias: $phcore-phcw = https://fhir.doh.gov.ph/phcore/CodeSystem/PHCW
+Alias: $phcore-prc = https://fhir.doh.gov.ph/phcore/CodeSystem/prc
 Alias: $v2-0203 = http://terminology.hl7.org/CodeSystem/v2-0203
 Alias: $v3-ActCode = http://terminology.hl7.org/CodeSystem/v3-ActCode
 Alias: $condition-clinical = http://terminology.hl7.org/CodeSystem/condition-clinical

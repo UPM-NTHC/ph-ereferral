@@ -17,6 +17,7 @@ Description: "Local workflow codes for Philippine eReferral receiving-facility r
 * #capacity-full "Capacity full" "The receiving facility reports that capacity is full."
 * #onward-referral-request "Onward referral request" "A ServiceRequest created or identified as the next referral request after the initial receiving facility refers the case onward."
 * #consultation-summary "Consultation summary" "A summary of the referral service outcome."
+* #back-referral "Back referral" "A back referral (return referral) sent by the receiving facility to the referring or destination facility after discharge, carrying the discharge summary and follow-up instructions."
 
 ValueSet: EReferralReceivingResponse
 Id: ereferral-receiving-response
