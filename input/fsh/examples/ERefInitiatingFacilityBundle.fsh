@@ -122,6 +122,9 @@ Description: "Ana Luisa Reyes, 38-year-old female, G2P1, 32 weeks AOG, from Bara
 * address.extension[cityMunicipality].valueCoding = $PSGC#0600407000 "Kalibo"
 * address.extension[barangay].valueCoding = $PSGC#0600407013 "Poblacion"
 
+// Civil status (BREF-15, shown on the back referral form)
+* maritalStatus = http://terminology.hl7.org/CodeSystem/v3-MaritalStatus#M "Married"
+
 // Next of Kin — Husband (REF-29, profile requires contact.relationship + contact.name)
 * contact.relationship[0] = http://terminology.hl7.org/CodeSystem/v3-RoleCode#HUSB "Husband"
 * contact.name.use = #official
@@ -139,6 +142,11 @@ Description: "Ambulatory encounter at Kalibo Health Center where Ana Reyes was a
 * status = #finished
 * class = $v3-ActCode#AMB "ambulatory"
 * subject.reference = "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542"
+* period.start = "2026-06-18T08:00:00+08:00"
+* period.end = "2026-06-18T08:30:00+08:00"
+* participant[0].type = http://terminology.hl7.org/CodeSystem/v3-ParticipationType#ATND "attender"
+* participant[=].individual.reference = "urn:uuid:06924c91-7363-40ab-932b-6f64d0a102b9"
+* serviceProvider.reference = "urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b"
 
 
 // --- PRACTITIONER — REF-1 Name of Referring Practitioner (Required=Yes) ------
@@ -153,9 +161,14 @@ Description: "Dr. Maria Villanueva, primary care physician at Kalibo Health Cent
 * name.given[0] = "Maria"
 * name.prefix = "Dr."
 
-// PRC License identifier — used for conditional PUT in submission Bundle
-// so that repeated submissions update the same Practitioner instead of creating duplicates.
-* identifier.system = "https://prc.gov.ph/"
+// PH Core 0.2.1: the PRC license is a qualification (slice PRCLicense, invariant ph-prc-001).
+* qualification[PRCLicense].code = $phcore-prc#2200 "Physician"
+* qualification[PRCLicense].identifier.system = "https://www.prc.gov.ph"
+* qualification[PRCLicense].identifier.value = "5466863"
+
+// The same PRC number is repeated in Practitioner.identifier because the conditional PUT
+// in the submission Bundle needs a searchable identifier (qualification is not searchable).
+* identifier.system = "https://www.prc.gov.ph"
 * identifier.value = "5466863"
 
 
@@ -171,8 +184,13 @@ Description: "Dr. Carlos Lim, receiving physician and care navigator at Dr. Rafa
 * name.given[0] = "Carlos"
 * name.prefix = "Dr."
 
-// PRC License identifier — used for conditional PUT in submission Bundle
-* identifier.system = "https://prc.gov.ph/"
+// PH Core 0.2.1: the PRC license is a qualification (slice PRCLicense, invariant ph-prc-001).
+* qualification[PRCLicense].code = $phcore-prc#2200 "Physician"
+* qualification[PRCLicense].identifier.system = "https://www.prc.gov.ph"
+* qualification[PRCLicense].identifier.value = "7890123"
+
+// Searchable copy of the PRC number for the conditional PUT
+* identifier.system = "https://www.prc.gov.ph"
 * identifier.value = "7890123"
 
 
@@ -184,10 +202,14 @@ Title: "Example Referring Facility — Kalibo Health Center"
 Description: "Kalibo Health Center, the initiating/referring facility for Ana Reyes."
 
 * name = "Kalibo Health Center"
-* identifier[0].system = "https://fhir.doh.gov.ph/phcore/Identifier/doh-nhfr-code"
-* identifier[0].value = "3056"
-* identifier[+].system = "https://fhir.doh.gov.ph/phcore/Identifier/hcpn-code"
-* identifier[=].value = "Aklan HCPN"
+// REF-6: NHFR facility code (PH Core 0.2.1 slice NhfrCode)
+* identifier[NhfrCode].system = "https://nhfr.doh.gov.ph/"
+* identifier[NhfrCode].value = "3056"
+* identifier[HcpnSite].system = "https://fhir.doh.gov.ph/phcore/Identifier/hcpn-code"
+* identifier[HcpnSite].value = "Aklan HCPN"
+// BREF-12: Destination Facility PhilHealth Accreditation Number (PAN)
+* identifier[PAN].system = "http://nhdr.gov.ph/fhir/Identifier/philhealthaccreditationnumber"
+* identifier[PAN].value = "P06003056"
 
 // REF-8: Initiating Facility Contact Number
 * telecom.system = #phone
@@ -215,9 +237,15 @@ Description: "Links Dr. Maria Villanueva to Kalibo Health Center as a primary ca
 * organization.reference = "urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b"
 * code = $sct#158965000 "Medical practitioner"
 
-// Inherited identifier from Practitioner (PRC) for conditional PUT
-* identifier.system = "https://prc.gov.ph/"
-* identifier.value = "5466863"
+// Role identifier for the conditional PUT, scoped to the facility: <NHFR code>-<PRC number>.
+// A PRC number identifies the person, not the role, so it is not reused here.
+// Illustrative system: no national PractitionerRole identifier exists yet.
+* identifier.system = "https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role"
+* identifier.value = "3056-5466863"
+// Proposed (pending team decision): facility-issued role identifier with assigner, per AU Base (https://build.fhir.org/ig/hl7au/au-fhir-base/StructureDefinition-au-localorderidentifier-definitions.html)
+// * identifier.system = "https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/3056/practitioner-role"
+// * identifier.value = "ROLE-000101"
+// * identifier.assigner.reference = "urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b"
 
 
 // --- PRACTITIONERROLE (Receiving) — REF-9/10/11 Care Navigator + Facility -----
@@ -231,9 +259,13 @@ Description: "PractitionerRole linking Dr. Carlos Lim (care navigator) to Dr. Ra
 * organization.reference = "urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126"
 * code = $sct#158965000 "Medical practitioner"
 
-// Inherited identifier from Practitioner (PRC) for conditional PUT
-* identifier.system = "https://prc.gov.ph/"
-* identifier.value = "7890123"
+// Facility-scoped role identifier: <NHFR code>-<PRC number>
+* identifier.system = "https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role"
+* identifier.value = "513-7890123"
+// Proposed (pending team decision): facility-issued role identifier with assigner, per AU Base (https://build.fhir.org/ig/hl7au/au-fhir-base/StructureDefinition-au-localorderidentifier-definitions.html)
+// * identifier.system = "https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/513/practitioner-role"
+// * identifier.value = "ROLE-000102"
+// * identifier.assigner.reference = "urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126"
 
 
 // --- ORGANIZATION (Receiving) — REF-10 Name (Yes), REF-11 NHFR (Yes) ---------
@@ -244,10 +276,14 @@ Title: "Example Receiving Facility — Dr. Rafael S. Tumbokon Memorial Hospital"
 Description: "Dr. Rafael S. Tumbokon Memorial Hospital (DRSTMH), the receiving facility for Ana Reyes' referral."
 
 * name = "Dr. Rafael S. Tumbokon Memorial Hospital"
-* identifier[0].system = "https://fhir.doh.gov.ph/phcore/Identifier/doh-nhfr-code"
-* identifier[0].value = "513"
-* identifier[+].system = "https://fhir.doh.gov.ph/phcore/Identifier/hcpn-code"
-* identifier[=].value = "Aklan HCPN"
+// REF-11: NHFR facility code (PH Core 0.2.1 slice NhfrCode)
+* identifier[NhfrCode].system = "https://nhfr.doh.gov.ph/"
+* identifier[NhfrCode].value = "513"
+* identifier[HcpnSite].system = "https://fhir.doh.gov.ph/phcore/Identifier/hcpn-code"
+* identifier[HcpnSite].value = "Aklan HCPN"
+// BREF-10: Receiving Facility PhilHealth Accreditation Number (PAN)
+* identifier[PAN].system = "http://nhdr.gov.ph/fhir/Identifier/philhealthaccreditationnumber"
+* identifier[PAN].value = "H06000513"
 
 * telecom.system = #phone
 * telecom.value = "(043) 756-3124"
@@ -317,12 +353,14 @@ Description: "Blood pressure taken at Kalibo Health Center: 180/110 mmHg."
 * code.coding[+] = $sct#75367002 "Blood pressure"
 * subject.reference = "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542"
 * effectiveDateTime = "2026-06-18T08:15:00+08:00"
+* performer.reference = "urn:uuid:06924c91-7363-40ab-932b-6f64d0a102b9"
 
 // Linked By: Observation.encounter Reference(PHeRefEncounter)
 * encounter.reference = "urn:uuid:a86d5b74-f8b5-42c2-b27a-5faff8d84cce"
 
-// BP profile requires LOINC component codes for SystolicBP (8480-6) and DiastolicBP (8462-4) slices.
-// SNOMED component codes are co-coded per TDG REF-33.
+// The bp profile slices component.code.coding on (system, code), so the LOINC slice code comes first
+// and the SNOMED co-coding (TDG REF-33) follows. The second coding cannot match a slice; the validator
+// files that as an information-level unnamed-slice note, which input/ignoreWarnings.txt records.
 * component[0].code.coding[0] = $loinc#8480-6 "Systolic blood pressure"
 * component[=].code.coding[+] = $sct#271649006 "Systolic blood pressure"
 * component[=].valueQuantity = 180 'mm[Hg]' "mmHg"
@@ -346,6 +384,7 @@ Description: "Heart rate taken at Kalibo Health Center: 112 bpm."
 * code.coding[+] = $sct#78564009 "Pulse rate"
 * subject.reference = "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542"
 * effectiveDateTime = "2026-06-18T08:15:00+08:00"
+* performer.reference = "urn:uuid:06924c91-7363-40ab-932b-6f64d0a102b9"
 * encounter.reference = "urn:uuid:a86d5b74-f8b5-42c2-b27a-5faff8d84cce"
 * valueQuantity = 112 '/min' "beats/minute"
 
@@ -365,6 +404,7 @@ Description: "Respiratory rate taken at Kalibo Health Center: 24/min."
 * code.coding[+] = $sct#86290005 "Respiratory rate"
 * subject.reference = "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542"
 * effectiveDateTime = "2026-06-18T08:15:00+08:00"
+* performer.reference = "urn:uuid:06924c91-7363-40ab-932b-6f64d0a102b9"
 * encounter.reference = "urn:uuid:a86d5b74-f8b5-42c2-b27a-5faff8d84cce"
 * valueQuantity = 24 '/min' "breaths/minute"
 
@@ -384,6 +424,7 @@ Description: "Oxygen saturation taken at Kalibo Health Center: 96%."
 * code.coding[+] = $sct#103228002 "Hemoglobin saturation with oxygen"
 * subject.reference = "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542"
 * effectiveDateTime = "2026-06-18T08:15:00+08:00"
+* performer.reference = "urn:uuid:06924c91-7363-40ab-932b-6f64d0a102b9"
 * encounter.reference = "urn:uuid:a86d5b74-f8b5-42c2-b27a-5faff8d84cce"
 * valueQuantity = 96 '%' "%"
 
@@ -403,6 +444,7 @@ Description: "Body temperature taken at Kalibo Health Center: 36.8 C."
 * code.coding[+] = $sct#386725007 "Body temperature"
 * subject.reference = "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542"
 * effectiveDateTime = "2026-06-18T08:15:00+08:00"
+* performer.reference = "urn:uuid:06924c91-7363-40ab-932b-6f64d0a102b9"
 * encounter.reference = "urn:uuid:a86d5b74-f8b5-42c2-b27a-5faff8d84cce"
 * valueQuantity = 36.8 'Cel' "Celsius"
 
@@ -422,6 +464,7 @@ Description: "Body weight taken at Kalibo Health Center: 72 kg."
 * code.coding[+] = $sct#27113001 "Body weight"
 * subject.reference = "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542"
 * effectiveDateTime = "2026-06-18T08:15:00+08:00"
+* performer.reference = "urn:uuid:06924c91-7363-40ab-932b-6f64d0a102b9"
 * encounter.reference = "urn:uuid:a86d5b74-f8b5-42c2-b27a-5faff8d84cce"
 * valueQuantity = 72 'kg' "kg"
 
@@ -448,7 +491,7 @@ Description: "Medications administered at Kalibo Health Center prior to referral
 
 // --- DIAGNOSTIC REPORT — REF-40 Laboratory Results ----------------------------
 Instance: ExampleERefDiagnosticReport
-InstanceOf: DiagnosticReport
+InstanceOf: ERefDiagnosticReport
 Usage: #example
 Title: "Example Diagnostic Report — Urinalysis"
 Description: "Urinalysis results showing proteinuria 3+, supporting the pre-eclampsia diagnosis."
@@ -457,8 +500,12 @@ Description: "Urinalysis results showing proteinuria 3+, supporting the pre-ecla
 * code = $loinc#24356-8 "Urinalysis complete panel - Urine"
 * subject.reference = "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542"
 * encounter.reference = "urn:uuid:a86d5b74-f8b5-42c2-b27a-5faff8d84cce"
+* effectiveDateTime = "2026-06-18T08:10:00+08:00"
 * conclusion = "Proteinuria 3+. Findings consistent with severe pre-eclampsia."
+// REF-40: result as an attachment (ERefDiagnosticReport requires contentType)
+* presentedForm.contentType = #application/pdf
 * presentedForm.title = "Urinalysis Results — Kalibo Health Center"
+* presentedForm.data = "JVBERi0xLjQKJSBFeGFtcGxlIHVyaW5hbHlzaXMgcmVwb3J0Cg=="
 
 
 // --- SERVICE REQUEST — REF-1 through REF-16 -----------------------------------
@@ -469,6 +516,12 @@ Title: "Example eReferral — Ana Reyes to DRSTMH"
 Description: "Referral request from Kalibo Health Center to Dr. Rafael S. Tumbokon Memorial Hospital for severe pre-eclampsia management."
 
 // Status and intent
+// AU eRequesting order identifiers: https://build.fhir.org/ig/hl7au/au-fhir-erequesting/general-guidance.html
+* identifier.system = "https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/3056/service-request"
+* identifier.value = "REF-2026-000123"
+// Proposed (pending team decision): placer type and issuing facility, per HL7 AU eRequesting (https://build.fhir.org/ig/hl7au/au-fhir-erequesting/general-guidance.html) and AU Base (https://build.fhir.org/ig/hl7au/au-fhir-base/StructureDefinition-au-localorderidentifier-definitions.html)
+// * identifier.type = http://terminology.hl7.org/CodeSystem/v2-0203#PLAC
+// * identifier.assigner.reference = "urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b"
 * status = #active
 * intent = #order
 
@@ -522,6 +575,12 @@ Title: "Example eReferral Task — Requested"
 Description: "Task representing the referral for Ana Reyes in 'requested' status."
 
 // REF-17: Action Point — requested
+// Facility-issued identifier with assigner, per AU Base (https://build.fhir.org/ig/hl7au/au-fhir-base/StructureDefinition-au-localorderidentifier-definitions.html).
+// PGN on Task.groupIdentifier: https://build.fhir.org/ig/hl7au/au-fhir-erequesting/Bundle-bundle-pathology-multitest-1.html
+// Proposed: * groupIdentifier.type = http://terminology.hl7.org/CodeSystem/v2-0203#PGN
+// Proposed: * groupIdentifier.system = "https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/3056/task"
+// Proposed: * groupIdentifier.value = "REF-2026-000123"
+// Proposed: * groupIdentifier.assigner.reference = "urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b"
 * status = #requested
 * intent = #order
 
@@ -544,7 +603,7 @@ Description: "Task representing the referral for Ana Reyes in 'requested' status
 * note.text = "New referral for Ana Reyes with severe pre-eclampsia. Awaiting DRSTMH response."
 
 // Task.status = #requested captures the initial state.
-// businessStatus is populated by the receiving facility on response."
+// businessStatus is populated by the receiving facility on response.
 
 
 // --- PROVENANCE — REF-3 Date & Time of Signature ------------------------------
@@ -580,27 +639,32 @@ Description: "Provenance record with professional signature for Ana Reyes' refer
 // SUBMISSION BUNDLE: Initiating Facility (KHC → DRSTMH)
 //
 // Transaction entry pattern:
+// eReferral design choice (no external precedent): conditional create on ServiceRequest; semantics per PH Core client-server conformance https://build.fhir.org/ig/UPM-NTHC/ph-core/branches/0.2.1/en/client-server-conformance.html
 //   PUT  + identifier → master/reference data (upsert: create or update)
-//   POST             → clinical/business data (always create new)
+//   POST             → clinical data; conditional create for ServiceRequest
 //
 // Why PUT for master data?
 //   Repeated submission of the same Patient, Practitioner, Organization, or
 //   PractitionerRole should update the existing record, not create duplicates.
 //   Conditional PUT with an identifier achieves idempotent upsert semantics.
 //
-// Why inherited identifiers for PractitionerRole?
-//   PractitionerRole referring (KHC) inherits the Practitioner's PRC identifier.
-//   PractitionerRole receiving (DRSTMH) inherits the Care Navigator Practitioner's PRC identifier.
-//   A direct identifier match on PractitionerRole is simpler and more reliable than chained search.
+// Which identifiers are used for the conditional PUT? (PH Core 0.2.1)
+//   Patient          PhilSys ID         http://philsys.gov.ph/fhir/Identifier/philsys-id
+//   Practitioner     PRC license number https://www.prc.gov.ph
+//   Organization     NHFR facility code https://nhfr.doh.gov.ph/
+//   PractitionerRole facility-scoped role identifier <NHFR>-<PRC>. A PRC number
+//                    identifies the person, so a practitioner with roles at two
+//                    facilities would otherwise overwrite one role with the other.
+//                    A direct identifier match is simpler than a chained search.
 //
 // Why POST for clinical/business data?
 //   Each referral represents a new clinical event. Observations, Conditions,
-//   the ServiceRequest, Task, and Provenance are always new resources that
-//   represent this specific referral instance.
+//   and Provenance represent this referral instance. ServiceRequest uses
+//   conditional create to avoid duplicates when the bundle is resent.
 //
-// Intra-bundle references use urn:uuid: fullUrls. The FHIR transaction processor
-// resolves them sequentially, so entries referenced by later entries must appear
-// earlier in the bundle.
+// Intra-bundle references use urn:uuid: fullUrls. In a transaction the server
+// resolves them across the whole Bundle, so entry order does not matter; entries
+// are grouped below for readability (master data first, then clinical data).
 // =============================================================================
 
 // --- SUBMISSION BUNDLE: Story 1 (KHC → DRSTMH) ----------------------------------
@@ -625,51 +689,52 @@ Description: "Transaction bundle for the initial referral submission from Kalibo
 * entry[+].fullUrl = "urn:uuid:309021d0-7abe-4b54-b2e9-23a056851d0e"
 * entry[=].resource = ExampleERefPractitionerSubmission
 * entry[=].request.method = #PUT
-* entry[=].request.url = "Practitioner?identifier=https://prc.gov.ph/|5466863"
+* entry[=].request.url = "Practitioner?identifier=https://www.prc.gov.ph|5466863"
 
 // Practitioner (Receiving: DRSTMH Care Navigator) — conditional PUT by PRC license number
 * entry[+].fullUrl = "urn:uuid:4f8b2c1d-9a3e-4b7c-8d1f-2e6a5b3c0d9e"
 * entry[=].resource = ExampleERefPractitionerReceiving
 * entry[=].request.method = #PUT
-* entry[=].request.url = "Practitioner?identifier=https://prc.gov.ph/|7890123"
+* entry[=].request.url = "Practitioner?identifier=https://www.prc.gov.ph|7890123"
 
 // Organization (Referring: KHC) — conditional PUT by NHFR facility code
 * entry[+].fullUrl = "urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b"
 * entry[=].resource = ExampleERefOrganizationKaliboHC
 * entry[=].request.method = #PUT
-* entry[=].request.url = "Organization?identifier=https://fhir.doh.gov.ph/phcore/Identifier/doh-nhfr-code|3056"
+* entry[=].request.url = "Organization?identifier=https://nhfr.doh.gov.ph/|3056"
 
 // Organization (Receiving: DRSTMH) — conditional PUT by NHFR facility code
 * entry[+].fullUrl = "urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126"
 * entry[=].resource = ExampleERefOrganizationDRSTMH
 * entry[=].request.method = #PUT
-* entry[=].request.url = "Organization?identifier=https://fhir.doh.gov.ph/phcore/Identifier/doh-nhfr-code|513"
+* entry[=].request.url = "Organization?identifier=https://nhfr.doh.gov.ph/|513"
 
-// ---- PractitionerRole: Conditional PUT with inherited identifiers -----------------
-//
-//   PR KHC inherits the Practitioner's PRC identifier (Dr. Villanueva).
-//   PR DRSTMH inherits the Care Navigator Practitioner's PRC identifier (Dr. Carlos Lim).
-//   A direct identifier match is simpler and more reliable than chained search.
+// ---- PractitionerRole: Conditional PUT by facility-scoped role identifier ------
 
-// PR KHC — resubmission matches by PRC ID (inherited from Practitioner)
+// PR KHC — Dr. Villanueva at Kalibo Health Center
 * entry[+].fullUrl = "urn:uuid:06924c91-7363-40ab-932b-6f64d0a102b9"
 * entry[=].resource = ExampleERefPractitionerRoleSubmission
 * entry[=].request.method = #PUT
-* entry[=].request.url = "PractitionerRole?identifier=https://prc.gov.ph/|5466863"
+* entry[=].request.url = "PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role|3056-5466863"
+// Proposed: * entry[=].request.url = "PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/3056/practitioner-role|ROLE-000101"
 
-// PR DRSTMH — resubmission matches by PRC ID (inherited from Care Navigator Practitioner)
+// PR DRSTMH — Dr. Carlos Lim (care navigator) at DRSTMH
 * entry[+].fullUrl = "urn:uuid:6ce0a17b-7fb3-4075-a524-3afd390731de"
 * entry[=].resource = ExampleERefPractitionerRoleReceiving
 * entry[=].request.method = #PUT
-* entry[=].request.url = "PractitionerRole?identifier=https://prc.gov.ph/|7890123"
+* entry[=].request.url = "PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role|513-7890123"
+// Proposed: * entry[=].request.url = "PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/513/practitioner-role|ROLE-000102"
 
-// ---- Clinical / Business Data: Always POST (new resources per referral) ------
+// ---- Clinical / Business Data: POST; ServiceRequest uses conditional create ------
 
-// ServiceRequest — MUST come before Encounter, Task, Provenance (they reference it)
+// ServiceRequest — the referral itself
 * entry[+].fullUrl = "urn:uuid:2da5e918-42d1-4d2c-b5dd-570b0b172759"
 * entry[=].resource = ExampleERefServiceRequest
 * entry[=].request.method = #POST
 * entry[=].request.url = "ServiceRequest"
+// eReferral design choice (no external precedent): conditional create per PH Core conformance (https://build.fhir.org/ig/UPM-NTHC/ph-core/branches/0.2.1/en/client-server-conformance.html).
+// Matching facility-issued identifier follows AU eRequesting (https://build.fhir.org/ig/hl7au/au-fhir-erequesting/general-guidance.html) and AU Base (https://build.fhir.org/ig/hl7au/au-fhir-base/StructureDefinition-au-localorderidentifier-definitions.html).
+* entry[=].request.ifNoneExist = "identifier=https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/3056/service-request|REF-2026-000123"
 
 // Encounter — the clinical visit context
 * entry[+].fullUrl = "urn:uuid:a86d5b74-f8b5-42c2-b27a-5faff8d84cce"
@@ -742,6 +807,7 @@ Description: "Transaction bundle for the initial referral submission from Kalibo
 * entry[=].resource = ExampleERefTaskRequested
 * entry[=].request.method = #POST
 * entry[=].request.url = "Task"
+// Proposed: * entry[=].request.ifNoneExist = "group-identifier=https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/3056/task|REF-2026-000123"
 
 // Provenance — references ServiceRequest via target
 * entry[+].fullUrl = "urn:uuid:6760bfb4-3596-4568-b8ff-b487736a70f5"

@@ -1,17 +1,17 @@
-# v0.1 Connectathon Quick-Start, Test Pack, and Release Readiness
+# Connectathon Quick-Start, Test Pack, and Release Readiness
 
-This page gives implementers and reviewers a minimum, repeatable path for testing the draft PH eReferral IG v0.1 content from a clean checkout. It separates the testable minimum path from background reference material so connectathon participants can tell the difference between an IG defect, a fixture defect, and a missing instruction.
+This page gives implementers and reviewers a minimum, repeatable path for testing the draft PH eReferral IG v0.2 content, forward and back referral, from a clean checkout. It separates the testable minimum path from background reference material so connectathon participants can tell the difference between an IG defect, a fixture defect, and a missing instruction.
 
-## v0.1 Quick-Start
+## v0.2 Quick-Start
 
 <div class="ph-table" markdown="1">
 
-| Item | v0.1 expectation |
+| Item | v0.2 expectation |
 |------|------------------|
-| Purpose | Validate the minimum PH eReferral workflow using the IG profiles and examples. |
+| Purpose | Validate the complete PH eReferral loop (forward referral and back referral) using the IG profiles and examples. |
 | Intended users | IG authors, implementers, vendors, validators, and connectathon testers. |
 | FHIR version | FHIR R4, version `4.0.1`. |
-| IG version | `0.1.0`, release label `ci-build`. |
+| IG version | `0.2.0`, release label `ci-build`. |
 | Required dependency | PH Core package `fhir.ph.core` as configured in `sushi-config.yaml`. |
 | Current continuous build | [PH eReferral continuous build](https://build.fhir.org/ig/UPM-NTHC/ph-ereferral/). Treat this as a CI build, not a versioned IG publication. |
 | Source release tag | [Release `0.1.0`](https://github.com/UPM-NTHC/ph-ereferral/releases/tag/0.1.0). Issue [#73](https://github.com/UPM-NTHC/ph-ereferral/issues/73) tracks versioned IG deployment paths. |
@@ -79,7 +79,7 @@ Known build limitations:
 
 ## Minimum By-Hand Test
 
-Use this as the connectathon smoke test from a clean checkout with the listed fixtures. The expected result is a traceable referral request that moves from creation, to receiving-facility response, to closure.
+Use this as the connectathon smoke test from a clean checkout with the listed fixtures. The expected result is a traceable referral request that moves from creation, to receiving-facility response, to closure by a back referral that the referring facility receives.
 
 <div class="ph-table" markdown="1">
 
@@ -88,23 +88,29 @@ Use this as the connectathon smoke test from a clean checkout with the listed fi
 | 1 | Create referral | [Example eReferral ServiceRequest](ServiceRequest-ExampleERefServiceRequest.html) | A referral request exists with `status = active`, `intent = order`, a patient subject, a requester, a receiving facility, and a clinical reason. |
 | 2 | Send referral | [Example eReferral Task - Requested State](Task-ExampleERefTaskRequested.html) | A workflow Task exists with `status = requested`, focused on the ServiceRequest. The requester is populated and the receiving owner is not yet assigned. |
 | 3 | Receive referral | [Example eReferral Task - Received State](Task-ExampleERefTaskReceived.html) | The receiving facility has acknowledged the referral Task and `owner` is populated. |
-| 4 | Respond with receiving-facility outcome | [Example eReferral Task - Rejected State](Task-ExampleERefTaskRejected.html) and [Example eReferral Task - Referred Onward](Task-ExampleERefTaskReferredOnward.html) | The receiving facility closes the Task with a response: `status = rejected` with `statusReason` for a declined referral, or `status = rejected` plus `businessStatus = referred-onward` when the case is redirected. The positive `accepted` response was defined in issue [#47](https://github.com/UPM-NTHC/ph-ereferral/issues/47) and PR [#84](https://github.com/UPM-NTHC/ph-ereferral/pull/84), but no accepted-state fixture is present in this checkout. |
-| 5 | Close referral | No completed-state fixture exists yet | The Task is closed with `status = completed` and completion output present in `Task.output`; a receiving-side Encounter fixture is not yet available. |
+| 4 | Respond with receiving-facility outcome | [Example eReferral Task - Accepted](Task-ExampleERefTaskAccepted.html), [Rejected](Task-ExampleERefTaskRejected.html), and [Referred Onward](Task-ExampleERefTaskReferredOnward.html) | `status = accepted` when the receiving facility takes the case; `status = rejected` with `statusReason` for a declined referral; or `status = rejected` plus `businessStatus = referred-onward` when the case is redirected. |
+| 5 | Treat and discharge | [Example Back Referral Encounter](Encounter-ExampleERefBackReferralEncounter.html) | A new receiving-facility Encounter with `basedOn` = forward referral, admission and discharge dates (BREF-01, BREF-02), and the attending physician (BREF-04, BREF-05). |
+| 6 | Send back referral | [Example Back Referral Bundle](Bundle-ExampleERefBackReferralBundle.html) | The transaction creates the [back referral ServiceRequest](ServiceRequest-ExampleERefBackReferralServiceRequest.html) with `basedOn` = forward referral, the final diagnosis, discharge summary, discharge medications, follow-up instructions, and a [back referral Task](Task-ExampleERefBackReferralTaskRequested.html) with `status = requested`. |
+| 7 | Close forward referral | [Example eReferral Task - Completed with Back Referral](Task-ExampleERefTaskCompleted.html) | The forward referral Task has `status = completed` and `output.valueReference` = back referral ServiceRequest. |
+| 8 | Receive back referral | [Example Back Referral Task - Received](Task-ExampleERefBackReferralTaskReceived.html) | The destination facility sets the back referral Task to `status = received`; `lastModified` is the date received (BREF-34). |
 
 </div>
+
+See [Capturing Referral State](referral-state.html) for the update requests and polling queries.
 
 Pass criteria for the by-hand test:
 
 - Required examples render in the IG.
 - The ServiceRequest references the patient, requester, receiving facility, and clinical reason needed for the scenario.
-- The Task examples preserve a coherent state progression from requested to received to closed.
-- Closure requires the receiving facility to record `Task.status = completed` and completion output in `Task.output`. No completed-state Task fixture or receiving-side Encounter fixture is available yet.
+- The Task examples preserve a coherent state progression from requested to received, accepted, and completed.
+- The back referral ServiceRequest can be found from the forward referral with `ServiceRequest?based-on=ServiceRequest/{id}`, and from the completed forward Task through `Task.output`.
+- The back referral carries all BREF rows marked Required (BREF-01, 02, 04, 05, 11, 14, 18, 19, 22, 29 to 31, 34).
 
 Fail criteria:
 
 - A required fixture is missing from the rendered IG.
 - A required reference cannot be followed.
-- The state progression cannot be explained using the current v0.1 artifacts.
+- The state progression cannot be explained using the current v0.2 artifacts.
 - QA reports a broken link for a required profile, example, or page used in this test.
 
 ## Test Data Pack
@@ -126,6 +132,16 @@ Required fixtures for the minimum test:
 | Requested Task | [Example eReferral Task - Requested State](Task-ExampleERefTaskRequested.html) | Sent referral workflow state. |
 | Received Task | [Example eReferral Task - Received State](Task-ExampleERefTaskReceived.html) | Receiving-facility acknowledgement state. |
 | Encounter context | [Example eReferral Encounter - Initiated Facility Visit](Encounter-ExampleERefSubmissionEncounter.html) | Encounter context for the referral episode (initiating facility visit). |
+| Accepted Task | [Example eReferral Task - Accepted](Task-ExampleERefTaskAccepted.html) | Receiving facility takes the case. |
+| Completed Task | [Example eReferral Task - Completed with Back Referral](Task-ExampleERefTaskCompleted.html) | Forward referral closed by the back referral. |
+| Back referral encounter | [Example Back Referral Encounter](Encounter-ExampleERefBackReferralEncounter.html) | Admission and discharge at the receiving facility. |
+| Back referral request | [Example Back Referral ServiceRequest](ServiceRequest-ExampleERefBackReferralServiceRequest.html) | Back referral under test. |
+| Attending physician role | [Example PractitionerRole - Dr. Teresa Santos](PractitionerRole-ExampleERefPractitionerRoleAttending.html) | Back-referring attending physician. |
+| Final diagnosis | [Example Condition - Final Diagnosis](Condition-ExampleERefBackReferralFinalDiagnosis.html) | BREF-18. |
+| Discharge medication | [Example Discharge Medication - Methyldopa](MedicationRequest-ExampleERefDischargeMedicationMethyldopa.html) | BREF-24, BREF-25. |
+| Treatment regimen | [Example Treatment Regimen](MedicationStatement-ExampleERefTreatmentRegimenAntihypertensive.html) | BREF-26, BREF-27. |
+| Back referral Tasks | [Requested](Task-ExampleERefBackReferralTaskRequested.html) and [Received](Task-ExampleERefBackReferralTaskReceived.html) | Back referral delivery and receipt. |
+| Back referral bundle | [Example Back Referral Bundle](Bundle-ExampleERefBackReferralBundle.html) | Single transaction for the back referral. |
 
 </div>
 
@@ -156,7 +172,7 @@ Not yet available:
 - There is no executable connectathon workflow test script that automatically performs create/send/receive/respond/close assertions.
 - There is no multi-server exchange test harness in this repository.
 
-For v0.1, passing the automated build does not replace the by-hand test. It only proves that the IG artifacts can be generated and validated by the available build tooling.
+For v0.2, passing the automated build does not replace the by-hand test. It only proves that the IG artifacts can be generated and validated by the available build tooling.
 
 ## Test Evidence Summary
 
@@ -166,7 +182,7 @@ Record one row per connectathon run, release candidate, or reviewer verification
 
 | Evidence field | Value to record |
 |----------------|-----------------|
-| What was tested | Minimum create, send, receive, respond, and close referral path using the fixtures listed above. |
+| What was tested | Minimum create, send, receive, respond, close, back-refer, and receive-back-referral path using the fixtures listed above. |
 | Who tested it | Tester name, organization, and role. |
 | Date tested | Calendar date in `YYYY-MM-DD` format. |
 | Build or commit tested | Release tag, branch build URL, or commit SHA. |
@@ -176,31 +192,31 @@ Record one row per connectathon run, release candidate, or reviewer verification
 
 </div>
 
-Current v0.1 readiness status:
+Current v0.2 readiness status:
 
 - The minimum test path is documented.
 - The fixture set is identified.
 - Formal connectathon execution evidence has not yet been recorded in this repository.
 
-## Known Limitations for v0.1
+## Known Limitations for v0.2
 
-- Receiving-facility response terms were documented in issue [#47](https://github.com/UPM-NTHC/ph-ereferral/issues/47) and PR [#84](https://github.com/UPM-NTHC/ph-ereferral/pull/84). The current fixture set covers requested, received, rejected, and referred-onward Task states; accepted-state and completed-state Task fixtures are not available in this checkout.
+- The back referral signature (BREF-07) is under TDG review, so the back referral Provenance has no signature.
+- Follow-up date and facility (BREF-30, BREF-31) are text inside `ServiceRequest.patientInstruction`.
 - Non-response and SLA handling are deferred until timing and escalation rules are formally defined.
-- Facility and network identification examples use facility identifiers for testing, but operational registry lookup, HCPN membership, and routing rules are not fully specified in this v0.1 test pack.
+- Facility and network identification examples use facility identifiers for testing, but operational registry lookup, HCPN membership, and routing rules are not fully specified in this v0.2 test pack.
 - Attachment exchange, consent, authentication, authorization, transport security, and data-protection controls are outside the current by-hand test.
-- Back-referral is part of the broader policy basis, but it is not included in the minimum v0.1 connectathon path.
 - Multi-server testing has not yet been completed.
 - Versioned IG deployment paths are pending issue [#73](https://github.com/UPM-NTHC/ph-ereferral/issues/73); source release tag `0.1.0` is available.
 
 ## Release Readiness Documentation
 
-Use these linked pages when preparing or reviewing a v0.1 release candidate:
+Use these linked pages when preparing or reviewing a v0.2 release candidate:
 
-- [v0.1 Scope and Release Notes](v01-scope.html)
-- [v0.1 Coverage Map](coverage-map.html)
-- [v0.1 Decision Log and ADR Status](decision-log.html)
+- [Scope and Release Notes](v01-scope.html)
+- [Coverage Map](coverage-map.html)
+- [Decision Log and ADR Status](decision-log.html)
 
-Release-readiness checklist for v0.1:
+Release-readiness checklist for v0.2:
 
 - SUSHI completes with `0 Errors`.
 - The IG Publisher completes and `output/qa.html` is reviewed.
@@ -208,4 +224,4 @@ Release-readiness checklist for v0.1:
 - The by-hand test is executed and evidence is recorded.
 - Known limitations are accepted or converted into release blockers.
 - TDG technical review confirms the workflow and terminology interpretation.
-- Product owner review confirms the v0.1 release scope.
+- Product owner review confirms the v0.2 release scope.

@@ -1,7 +1,7 @@
 Profile: ERefProcedure
 Parent: PHCoreProcedure
 Id: ereferral-procedure
-Title: "EReferral Procedure"
+Title: "PH eReferral Procedure"
 Description: "Procedure profile for procedures performed or documented as part of the clinical context of a Philippine eReferral."
 
 * subject MS

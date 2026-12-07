@@ -3,7 +3,7 @@
 
 CodeSystem: EReferralWorkflowCS
 Id: ereferral-workflow
-Title: "eReferral Workflow Code System"
+Title: "PH eReferral Workflow Code System"
 Description: "Local workflow codes for Philippine eReferral receiving-facility responses and related referral coordination events."
 * ^status = #draft
 * ^experimental = false
@@ -17,10 +17,11 @@ Description: "Local workflow codes for Philippine eReferral receiving-facility r
 * #capacity-full "Capacity full" "The receiving facility reports that capacity is full."
 * #onward-referral-request "Onward referral request" "A ServiceRequest created or identified as the next referral request after the initial receiving facility refers the case onward."
 * #consultation-summary "Consultation summary" "A summary of the referral service outcome."
+* #back-referral "Back referral" "A back referral (return referral) sent by the receiving facility to the referring or destination facility after discharge, carrying the discharge summary and follow-up instructions."
 
 ValueSet: EReferralReceivingResponse
 Id: ereferral-receiving-response
-Title: "eReferral Receiving Facility Response"
+Title: "PH eReferral Receiving Facility Response Value Set"
 Description: "Response states used by a receiving facility after referral receipt in the PH eReferral workflow."
 * ^status = #draft
 * ^experimental = false

@@ -4,7 +4,7 @@
 Profile: ERefPatient
 Parent: PHCorePatient
 Id: ereferral-patient
-Title: "ERefPatient"
+Title: "PH eReferral Patient"
 Description: "Patient profile for the Philippine eReferral system. Extends PHCorePatient with additional elements specific to referral workflows. This profile supports the patient demographic requirements defined in the eReferral TDG (Technical Development Group) mapping, elements REF-21 through REF-30."
 
 // Inherited from PHCorePatient:
@@ -60,6 +60,12 @@ Description: "Patient profile for the Philippine eReferral system. Extends PHCor
 
 * birthDate 1.. MS
 * birthDate insert ObligationRequired
+
+
+// Civil status (BREF-15, back referral form)
+* maritalStatus MS
+* maritalStatus insert ObligationOptional
+* maritalStatus ^short = "Civil status (BREF-15)"
 
 
 // Invariant: If contact is provided, relationship should indicate the nature of the relationship

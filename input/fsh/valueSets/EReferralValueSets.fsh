@@ -1,8 +1,8 @@
 ValueSet: EReferralPractitionerRoleCode
 Id: vs-practitioner-role
-Title: "Practitioner Role VS"
+Title: "PH eReferral Practitioner Role Value Set"
 Description: "Designation of referring individual"
-* ^url = "https://www.fhir.doh.gov.ph/pheref/ValueSet/practitioner-role"
+* ^url = "https://fhir.doh.gov.ph/pheref/ValueSet/practitioner-role"
 * ^status = #active
 * $sct#158965000 "Doctor"
 * $sct#265937000 "Nurse"
@@ -18,18 +18,18 @@ Description: "Designation of referring individual"
 
 ValueSet: EReferralServiceCategory
 Id: vs-referral-category
-Title: "Referral Category VS"
+Title: "PH eReferral Referral Category Value Set"
 Description: "Referral category (Emergency or Outpatient)"
-* ^url = "https://www.fhir.doh.gov.ph/pheref/ValueSet/referral-category"
+* ^url = "https://fhir.doh.gov.ph/pheref/ValueSet/referral-category"
 * ^status = #active
 * $sct#73770003 "Emergency"
 * $sct#440655000 "Outpatient"
 
 ValueSet: EReferralReason
 Id: vs-reason-for-referral-service-type
-Title: "Reason for Referral (Service Type) VS"
+Title: "PH eReferral Reason for Referral (Service Type) Value Set"
 Description: "Reason for referral (Service type)"
-* ^url = "https://www.fhir.doh.gov.ph/pheref/ValueSet/reason-for-referral-service-type"
+* ^url = "https://fhir.doh.gov.ph/pheref/ValueSet/reason-for-referral-service-type"
 * ^status = #active
 * $sct#11429006 "Consultation"
 * $sct#165197003 "Diagnostics"
@@ -38,7 +38,7 @@ Description: "Reason for referral (Service type)"
 
 ValueSet: EReferralRelationshipType
 Id: ereferral-relationship-type
-Title: "eReferral Relationship Type"
+Title: "PH eReferral Relationship Type Value Set"
 Description: "Relationship roles used for patient contacts, next of kin, emergency contacts, guardians, and accompanying persons in Philippine eReferral."
 * ^experimental = true
 * ^status = #draft

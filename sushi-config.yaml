@@ -9,7 +9,7 @@ name: PHeReferralImplementationGuide
 title: PH eReferral Implementation Guide
 description: This implementation guide is provided to support the use of FHIR®© in an Philippines context, and defines the minimum set of constraints on the FHIR resources to create the PH eReferral profiles. This implementation guide forms the foundation to build future PH Realm FHIR implementation guides and its content will continue to grow to meet the needs of PH implementers.
 status: draft # draft | active | retired | unknown
-version: 0.1.0
+version: 0.2.0
 fhirVersion: 4.0.1 # https://www.hl7.org/fhir/valueset-FHIR-version.html
 copyrightYear: 2025+
 releaseLabel: ci-build
@@ -25,7 +25,8 @@ publisher:
 # use cases, the value can be an object with keys for id, uri, and version.
 #
 dependencies:
-  fhir.ph.core: dev
+  fhir.ph.core: current
+# REMINDER: revert back fhir.ph.core to 0.2.1 once fhir.doh.gov endpoint is restored  
 #   hl7.fhir.us.core: 3.1.0
 #   hl7.fhir.us.mcode:
 #     id: mcode
@@ -77,20 +78,25 @@ dependencies:
 # ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
 menu:
   Home: index.html
+  Implementation:
+    Submit a Forward Referral (Ana Reyes): sample-case-ana-reyes.html
+    Submit a Back Referral (Ana Reyes): sample-case-ana-reyes-back-referral.html
+    Capturing Referral State: referral-state.html
+    Connectathon Readiness: connectathon-readiness.html
   Guidance:
     WHO SMART L1 Basis: who-smart-l1.html
     Referral Workflow: referral-workflow.html
     Logical Information Model: logical-information-model.html
-    Connectathon Readiness: connectathon-readiness.html
+  Artifacts:
+    Artifacts Summary: artifacts.html
+    Table of Contents: toc.html
+  References:
+    Data Dictionary: data-dictionary.html
+    Source Documents: references.html
+  Release and Review:
     Scope and Release Notes: v01-scope.html
     Coverage Map: coverage-map.html
     Decision Log: decision-log.html
-  Artifacts: artifacts.html
-  Sample Cases:
-    Ana Reyes Referral: sample-case-ana-reyes.html
-  References:
-    Documents: references.html
-    Data Dictionary: data-dictionary.html
 
 # ╭───────────────────────────Less Common Implementation Guide Properties──────────────────────────╮
 # │  Uncomment the properties below to configure additional properties on the ImplementationGuide  │
@@ -203,9 +209,9 @@ parameters:
   special-url:
     - https://fhir.doh.gov.ph/phcore/CodeSystem/PHCW
     - https://fhir.doh.gov.ph/phcore/CodeSystem/PSOC
-    - https://www.fhir.doh.gov.ph/pheref/ValueSet/practitioner-role
-    - https://www.fhir.doh.gov.ph/pheref/ValueSet/referral-category
-    - https://www.fhir.doh.gov.ph/pheref/ValueSet/reason-for-referral-service-type
+    - https://fhir.doh.gov.ph/pheref/ValueSet/practitioner-role
+    - https://fhir.doh.gov.ph/pheref/ValueSet/referral-category
+    - https://fhir.doh.gov.ph/pheref/ValueSet/reason-for-referral-service-type
 #
 # ╭──────────────────────────────────────────SUSHI flags───────────────────────────────────────────╮
 # │  The flags below configure aspects of how SUSHI processes FSH.                                 │

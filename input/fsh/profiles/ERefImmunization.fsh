@@ -1,7 +1,7 @@
 Profile: ERefImmunization
 Parent: PHCoreImmunization
 Id: ereferral-immunization
-Title: "ERefImmunization"
+Title: "PH eReferral Immunization"
 Description: "Immunization profile for the Philippine eReferral system. Extends PHCoreImmunization to define must-support elements for referral clinical context. Immunization records are linked to the encounter via Immunization.encounter to provide supporting clinical information about a patient's vaccination history."
 
 * status MS

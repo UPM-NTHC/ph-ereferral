@@ -1,6 +1,6 @@
-### EReferral ServiceRequest Profile
+### PH eReferral ServiceRequest Profile
 
-The **EReferral ServiceRequest** profile defines the core structure for electronic referral requests in the Philippine healthcare context. It is based on the FHIR [ServiceRequest](http://hl7.org/fhir/R4/servicerequest.html) resource and establishes the minimum expectations for systems implementing patient referrals between healthcare facilities.
+The **PH eReferral ServiceRequest** profile defines the core structure for electronic referral requests in the Philippine healthcare context. It is based on the FHIR [ServiceRequest](http://hl7.org/fhir/R4/servicerequest.html) resource and establishes the minimum expectations for systems implementing patient referrals between healthcare facilities.
 
 ---
 
@@ -165,7 +165,7 @@ The profile includes the following validation rule:
 
 #### Referral Lifecycle
 
-The `ServiceRequest.status` element tracks the request lifecycle. Receiving-facility response states such as received, accepted, rejected, and referred onward are tracked on [EReferral Task](StructureDefinition-ereferral-task.html), using standard `Task.status` plus `Task.businessStatus` for the eReferral response term.
+The `ServiceRequest.status` element tracks the request lifecycle. Receiving-facility response states such as received, accepted, rejected, and referred onward are tracked on [PH eReferral Task](StructureDefinition-ereferral-task.html), using standard `Task.status` plus `Task.businessStatus` for the eReferral response term.
 
 | Status | Description |
 |--------|-------------|
@@ -228,7 +228,7 @@ InstanceOf: ERefServiceRequest
 
 #### Integration with Other Resources
 
-The EReferral ServiceRequest typically works with:
+The PH eReferral ServiceRequest typically works with:
 
 | Resource | Relationship | Purpose |
 |----------|--------------|---------|
@@ -281,7 +281,7 @@ This profile uses the following value sets defined for eReferral:
 
 #### See Also
 
-- [EReferral ServiceRequest Profile](StructureDefinition-ereferral-service-request.html)
-- [Example EReferral ServiceRequest](ServiceRequest-ExampleERefServiceRequest.html)
+- [PH eReferral ServiceRequest Profile](StructureDefinition-ereferral-service-request.html)
+- [Example PH eReferral ServiceRequest](ServiceRequest-ExampleERefServiceRequest.html)
 - [FHIR ServiceRequest Resource](http://hl7.org/fhir/R4/servicerequest.html)
 - [DOH-PHIC JAO No. 2021-0002](https://drive.google.com/file/d/11NC-aCypDLvSx667zXz1NFII3MstveFI/view)

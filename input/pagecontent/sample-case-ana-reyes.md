@@ -4,10 +4,17 @@
 >
 > **Prerequisite:** Familiarity with basic FHIR concepts (resources, references, Bundles). If you are new to FHIR, read [What is FHIR?](https://www.hl7.org/fhir/overview.html) first.
 
+<div style="border:2px solid #2f5f8f;border-left:8px solid #2f5f8f;background:#eef4fb;border-radius:8px;padding:14px 18px;margin:18px 0;">
+<p style="margin:0 0 6px;font-weight:700;font-size:1.1em;color:#2f5f8f;">&#10148; Next: update and track the referral</p>
+<p style="margin:0;">After submitting, all Task status changes (received, accepted, rejected, completed) and the queries to follow them are on <a href="referral-state.html"><b>Capturing Referral State</b></a>. Read it before updating any Task.</p>
+</div>
+
 **Test Server (REST API):** `https://cdr.fhirlab.net/fhir`  
 **Terminology Server (Code Lookup):** `https://tx.fhirlab.net/fhir`
 
 This tutorial walks you through the complete eReferral initiation workflow using a **FHIR transaction Bundle**. You will learn how to submit a referral with conditional PUT for master data and POST for clinical data, and how to trace the referral through task state progression.
+
+> **Next:** After this tutorial, continue with [Ana Reyes Back Referral](sample-case-ana-reyes-back-referral.html) to close the referral loop when DRSTMH discharges the patient.
 
 ---
 
@@ -57,7 +64,7 @@ This tutorial walks you through the complete eReferral initiation workflow using
 
 ### What This Referral Models
 
-This is a **referral initiation** — the moment Kalibo Health Center determines Ana needs higher-level care and sends the referral to DRSTMH. It is modeled as a **FHIR transaction Bundle** containing 20 entries that together form a complete, self-contained referral payload.
+This is a **referral initiation** — the moment Kalibo Health Center determines Ana needs higher-level care and sends the referral to DRSTMH. It is modeled as a **FHIR transaction Bundle** containing 21 entries that together form a complete, self-contained referral payload.
 
 ---
 
@@ -189,9 +196,15 @@ Master data entries use FHIR's [conditional update](https://www.hl7.org/fhir/htt
 
 This makes repeated submissions **idempotent** — posting the same referral twice won't create duplicate Patient, Practitioner, Organization, or PractitionerRole records.
 
+### Resending a referral
+
+Senders SHOULD search `ServiceRequest?identifier=<system>|<value>` before resending.
+ServiceRequest uses conditional create as an eReferral design choice: 201 means created, 200 already exists, and 412 more than one match ([PH Core conformance](https://build.fhir.org/ig/UPM-NTHC/ph-core/branches/0.2.1/en/client-server-conformance.html)).
+Supporting clinical records use plain POST; check the referral with `ServiceRequest?identifier=` first ([Capturing Referral State](referral-state.html) lists the searches).
+
 ### The 7 Conditional PUT Entries
 
-The full bundle contains 20 entries. The 7 master data entries below use conditional PUT. The remaining 13 clinical entries (ServiceRequest, Encounter, Conditions, Observations, Procedure, DiagnosticReport, Task, Provenance) use plain POST.
+The full bundle contains 21 entries. The 7 master data entries below use conditional PUT. The remaining 14 clinical entries use POST: ServiceRequest uses conditional create, while the other clinical entries use plain POST.
 
 #### Request
 
@@ -207,7 +220,7 @@ Accept: application/fhir+json
 // Target server: https://cdr.fhirlab.net/fhir
 // Bundle type: transaction (atomic — all-or-nothing)
 // Entry strategy: PUT + identifier → upsert master data
-//                 POST          → always-create clinical data
+//                 POST          → conditional create for ServiceRequest; plain POST for other clinical data
 {
   "resourceType": "Bundle",
   "type": "transaction",
@@ -217,7 +230,7 @@ Accept: application/fhir+json
       "fullUrl": "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542",
       "resource": {
         "resourceType": "Patient",
-        "meta": {"profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ERefPatient"]},
+        "meta": {"profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-patient"]},
         "name": [{"use": "official", "family": "Reyes", "given": ["Ana", "Luisa"]}],
         "gender": "female",
         "birthDate": "1988-03-12",
@@ -247,22 +260,31 @@ Accept: application/fhir+json
       "resource": {
         "resourceType": "Practitioner",
         "meta": {"profile": ["https://fhir.doh.gov.ph/phcore/StructureDefinition/ph-core-practitioner"]},
-        "identifier": [{"system": "https://prc.gov.ph/", "value": "5466863"}],
-        "name": [{"use": "official", "family": "Villanueva", "given": ["Maria"], "prefix": ["Dr."]}]
+        "identifier": [{"system": "https://www.prc.gov.ph", "value": "5466863"}],
+        "name": [{"use": "official", "family": "Villanueva", "given": ["Maria"], "prefix": ["Dr."]}],
+        // PH Core 0.2.1: PRC license as qualification[PRCLicense]
+        "qualification": [{
+          "identifier": [{"system": "https://www.prc.gov.ph", "value": "5466863"}],
+          "code": {"coding": [{"system": "https://fhir.doh.gov.ph/phcore/CodeSystem/prc", "code": "2200", "display": "Physician"}]}
+        }]
       },
       // PUT by PRC license number → upsert Practitioner (referring: Dr. Villanueva)
-      "request": {"method": "PUT", "url": "Practitioner?identifier=https://prc.gov.ph/|5466863"}
+      "request": {"method": "PUT", "url": "Practitioner?identifier=https://www.prc.gov.ph|5466863"}
     },
     {
       "fullUrl": "urn:uuid:4f8b2c1d-9a3e-4b7c-8d1f-2e6a5b3c0d9e",
       "resource": {
         "resourceType": "Practitioner",
         "meta": {"profile": ["https://fhir.doh.gov.ph/phcore/StructureDefinition/ph-core-practitioner"]},
-        "identifier": [{"system": "https://prc.gov.ph/", "value": "7890123"}],
-        "name": [{"use": "official", "family": "Lim", "given": ["Carlos"], "prefix": ["Dr."]}]
+        "identifier": [{"system": "https://www.prc.gov.ph", "value": "7890123"}],
+        "name": [{"use": "official", "family": "Lim", "given": ["Carlos"], "prefix": ["Dr."]}],
+        "qualification": [{
+          "identifier": [{"system": "https://www.prc.gov.ph", "value": "7890123"}],
+          "code": {"coding": [{"system": "https://fhir.doh.gov.ph/phcore/CodeSystem/prc", "code": "2200", "display": "Physician"}]}
+        }]
       },
       // PUT by PRC license number → upsert Practitioner (receiving: Dr. Carlos Lim)
-      "request": {"method": "PUT", "url": "Practitioner?identifier=https://prc.gov.ph/|7890123"}
+      "request": {"method": "PUT", "url": "Practitioner?identifier=https://www.prc.gov.ph|7890123"}
     },
     {
       "fullUrl": "urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b",
@@ -271,8 +293,9 @@ Accept: application/fhir+json
         "meta": {"profile": ["https://fhir.doh.gov.ph/phcore/StructureDefinition/ph-core-organization"]},
         "name": "Kalibo Health Center",
         "identifier": [
-          {"system": "https://fhir.doh.gov.ph/phcore/Identifier/doh-nhfr-code", "value": "3056"},
-          {"system": "https://fhir.doh.gov.ph/phcore/Identifier/hcpn-code", "value": "Aklan HCPN"}
+          {"system": "https://nhfr.doh.gov.ph/", "value": "3056"},
+          {"system": "https://fhir.doh.gov.ph/phcore/Identifier/hcpn-code", "value": "Aklan HCPN"},
+          {"system": "http://nhdr.gov.ph/fhir/Identifier/philhealthaccreditationnumber", "value": "P06003056"}
         ],
         "telecom": [{"system": "phone", "value": "(043) 756-2233", "use": "work"}],
         "address": [{
@@ -286,19 +309,20 @@ Accept: application/fhir+json
         }]
       },
       // PUT by NHFR code → upsert Organization (referring: KHC)
-      "request": {"method": "PUT", "url": "Organization?identifier=https://fhir.doh.gov.ph/phcore/Identifier/doh-nhfr-code|3056"}
+      "request": {"method": "PUT", "url": "Organization?identifier=https://nhfr.doh.gov.ph/|3056"}
     },
     {
       "fullUrl": "urn:uuid:06924c91-7363-40ab-932b-6f64d0a102b9",
       "resource": {
         "resourceType": "PractitionerRole",
-        "meta": {"profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ERefPractitionerRole"]},
+        "meta": {"profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-practitioner-role"]},
+        "identifier": [{"system": "https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role", "value": "3056-5466863"}],
         "practitioner": {"reference": "urn:uuid:309021d0-7abe-4b54-b2e9-23a056851d0e"},
         "organization": {"reference": "urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b"},
         "code": [{"coding": [{"system": "http://snomed.info/sct", "code": "158965000", "display": "Medical practitioner"}]}]
       },
-      // PUT by PRC ID → upsert PractitionerRole (referring: KHC, inherits Practitioner's PRC)
-      "request": {"method": "PUT", "url": "PractitionerRole?identifier=https://prc.gov.ph/|5466863"}
+      // PUT by facility-scoped role ID (<NHFR>-<PRC>) → upsert PractitionerRole (referring: Dr. Villanueva at KHC)
+      "request": {"method": "PUT", "url": "PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role|3056-5466863"}
     },
     {
       "fullUrl": "urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126",
@@ -307,35 +331,37 @@ Accept: application/fhir+json
         "meta": {"profile": ["https://fhir.doh.gov.ph/phcore/StructureDefinition/ph-core-organization"]},
         "name": "Dr. Rafael S. Tumbokon Memorial Hospital",
         "identifier": [
-          {"system": "https://fhir.doh.gov.ph/phcore/Identifier/doh-nhfr-code", "value": "513"},
-          {"system": "https://fhir.doh.gov.ph/phcore/Identifier/hcpn-code", "value": "Aklan HCPN"}
+          {"system": "https://nhfr.doh.gov.ph/", "value": "513"},
+          {"system": "https://fhir.doh.gov.ph/phcore/Identifier/hcpn-code", "value": "Aklan HCPN"},
+          {"system": "http://nhdr.gov.ph/fhir/Identifier/philhealthaccreditationnumber", "value": "H06000513"}
         ],
         "telecom": [{"system": "phone", "value": "(043) 756-3124", "use": "work"}]
       },
       // PUT by NHFR code → upsert Organization (receiving: DRSTMH)
-      "request": {"method": "PUT", "url": "Organization?identifier=https://fhir.doh.gov.ph/phcore/Identifier/doh-nhfr-code|513"}
+      "request": {"method": "PUT", "url": "Organization?identifier=https://nhfr.doh.gov.ph/|513"}
     },
     {
       "fullUrl": "urn:uuid:6ce0a17b-7fb3-4075-a524-3afd390731de",
       "resource": {
         "resourceType": "PractitionerRole",
-        "meta": {"profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ERefPractitionerRole"]},
+        "meta": {"profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-practitioner-role"]},
+        "identifier": [{"system": "https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role", "value": "513-7890123"}],
         "practitioner": {"reference": "urn:uuid:4f8b2c1d-9a3e-4b7c-8d1f-2e6a5b3c0d9e"},
         "organization": {"reference": "urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126"},
         "code": [{"coding": [{"system": "http://snomed.info/sct", "code": "158965000", "display": "Medical practitioner"}]}]
       },
-      // PUT by PRC ID → upsert PractitionerRole (receiving: DRSTMH, inherits Dr. Carlos Lim's PRC)
-      "request": {"method": "PUT", "url": "PractitionerRole?identifier=https://prc.gov.ph/|7890123"}
+      // PUT by facility-scoped role ID (<NHFR>-<PRC>) → upsert PractitionerRole (receiving: Dr. Carlos Lim at DRSTMH)
+      "request": {"method": "PUT", "url": "PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role|513-7890123"}
     }
-    // ── Clinical / Business Data: POST entries (new resource per referral) ──
-    // Entries 8–20 (ServiceRequest, Encounter, Conditions, Observations,
-    // Procedure, DiagnosticReport, Task, Provenance) all use POST.
-    // See the full Bundle JSON download for all 20 entries.
+    // ── Clinical / Business Data: POST entries ──
+    // Entries 8–21 use POST; ServiceRequest uses conditional create
+    // by identifier, while the other entries use plain POST.
+    // See the full Bundle JSON download for all 21 entries.
   ]
 }
 ```
 
-> The remaining 14 clinical entries (ServiceRequest, Encounter, Conditions, Observations, Procedure, DiagnosticReport, Task, Provenance) all use `POST` — each referral generates new clinical records. Full bundle available below.
+> The remaining 14 clinical entries use `POST`. ServiceRequest uses conditional create by identifier (`ifNoneExist`); the other entries create new records. Full bundle available below.
 
 ### Full Bundle Downloads
 
@@ -488,213 +514,24 @@ curl -s "https://cdr.fhirlab.net/fhir/Condition?subject=Patient/{patient-id}" \
 
 ## Tracing the Workflow — Task State Progression
 
-The referral workflow is tracked through the **Task** resource's `status` field. This section shows how to update the Task as the referral moves through its lifecycle.
+The transaction creates a ServiceRequest and a Task with `status = requested`. Keep their server-assigned IDs from the transaction response.
 
-### Workflow States
+1. DRSTMH acknowledges the referral by updating the Task to `received`, then records `accepted` or `rejected`.
+2. If accepted, DRSTMH issues a back referral and completes the forward Task, linking its output to the back-referral ServiceRequest.
+3. KHC records receipt on the separate back-referral Task.
 
-The referral follows this state progression:
+<div style="border:2px solid #2f5f8f;border-left:8px solid #2f5f8f;background:#eef4fb;border-radius:8px;padding:14px 18px;margin:18px 0;">
+<p style="margin:0 0 6px;font-weight:700;font-size:1.1em;color:#2f5f8f;">&#10148; Next: update and track the referral</p>
+<p style="margin:0;">After submitting, all Task status changes (received, accepted, rejected, completed) and the queries to follow them are on <a href="referral-state.html"><b>Capturing Referral State</b></a>. Read it before updating any Task.</p>
+</div>
 
-1. **`requested`** — Referral sent (initiation Bundle)
-2. **`received`** — Receiving facility acknowledges
-3. **`accepted`** — Receiving facility accepts referral
-4. **`completed`** — Referral encounter complete
-5. **`rejected`** — Cannot accept referral
-
-### Step 1: Referral Created (`requested`)
-
-This is the state after the transaction Bundle POST. The Task is created with `status = "requested"`.
-
-```
-GET https://cdr.fhirlab.net/fhir/Task/{task-id}
-Accept: application/fhir+json
-```
-
-```bash
-# Read the Task to verify initial state
-curl -s "https://cdr.fhirlab.net/fhir/Task/{task-id}" \
-  -H "Accept: application/fhir+json" | jq '.status'
-# Expected: "requested"
-```
-
-### Step 2: Receiving Facility Acknowledges (`received`)
-
-The receiving facility updates the Task to indicate receipt:
-
-```
-PUT https://cdr.fhirlab.net/fhir/Task/{task-id}
-Content-Type: application/fhir+json
-Accept: application/fhir+json
-```
-
-```jsonc
-// Task update body — fields that change per state transition:
-//   status:       "requested" → "received" → "accepted" → "completed"
-//   lastModified: timestamp of state change
-//   note:         free-text reason for transition
-// All other fields must be kept from the original Task resource.
-{
-  "resourceType": "Task",
-  "id": "{task-id}",
-  "meta": {"profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-task"]},
-  "status": "received",                                              // ⬅ the target state
-  "intent": "order",
-  "code": {"coding": [{"system": "http://snomed.info/sct", "code": "3457005", "display": "Patient referral"}]},
-  "focus": {"reference": "ServiceRequest/{sr-id}"},
-  "for": {"reference": "Patient/{patient-id}"},
-  "requester": {"reference": "PractitionerRole/{pr-khc-id}"},
-  "owner": {"reference": "PractitionerRole/{pr-rstmh-id}"},
-  "authoredOn": "2026-06-18T08:30:00+08:00",
-  "lastModified": "2026-06-18T09:00:00+08:00",                     // ⬅ set to now
-  "note": [{"text": "Referral received by DRSTMH. Pending triage review."}]
-}
-```
-
-```bash
-curl -s -X PUT "https://cdr.fhirlab.net/fhir/Task/{task-id}" \
-  -H "Content-Type: application/fhir+json" \
-  -H "Accept: application/fhir+json" \
-  -d '{
-    "resourceType": "Task",
-    "id": "{task-id}",
-    "meta": {"profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-task"]},
-    "status": "received",
-    "intent": "order",
-    "code": {"coding": [{"system": "http://snomed.info/sct", "code": "3457005", "display": "Patient referral"}]},
-    "focus": {"reference": "ServiceRequest/{sr-id}"},
-    "for": {"reference": "Patient/{patient-id}"},
-    "requester": {"reference": "PractitionerRole/{pr-khc-id}"},
-    "owner": {"reference": "PractitionerRole/{pr-rstmh-id}"},
-    "authoredOn": "2026-06-18T08:30:00+08:00",
-    "lastModified": "2026-06-18T09:00:00+08:00",
-    "note": [{"text": "Referral received by DRSTMH. Pending triage review."}]
-  }'
-```
-
-### Step 3: Receiving Facility Accepts (`accepted`)
-
-After triage review, the receiving facility accepts the referral:
-
-```
-PUT https://cdr.fhirlab.net/fhir/Task/{task-id}
-Content-Type: application/fhir+json
-Accept: application/fhir+json
-```
-
-```jsonc
-// Same body structure as Step 2 — only status and note change:
-//   status:       "accepted"
-//   lastModified: updated timestamp
-//   note:         acceptance rationale
-{
-  // ... all immutable fields from Step 2, then:
-  "status": "accepted",
-  "lastModified": "2026-06-18T09:45:00+08:00",
-  "note": [{"text": "Referral accepted. Patient will be admitted for severe pre-eclampsia management."}]
-}
-```
-
-```bash
-curl -s -X PUT "https://cdr.fhirlab.net/fhir/Task/{task-id}" \
-  -H "Content-Type: application/fhir+json" \
-  -H "Accept: application/fhir+json" \
-  -d '{
-    "resourceType": "Task",
-    "id": "{task-id}",
-    "meta": {"profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-task"]},
-    "status": "accepted",
-    "intent": "order",
-    "code": {"coding": [{"system": "http://snomed.info/sct", "code": "3457005", "display": "Patient referral"}]},
-    "focus": {"reference": "ServiceRequest/{sr-id}"},
-    "for": {"reference": "Patient/{patient-id}"},
-    "requester": {"reference": "PractitionerRole/{pr-khc-id}"},
-    "owner": {"reference": "PractitionerRole/{pr-rstmh-id}"},
-    "authoredOn": "2026-06-18T08:30:00+08:00",
-    "lastModified": "2026-06-18T09:45:00+08:00",
-    "note": [{"text": "Referral accepted. Patient will be admitted for severe pre-eclampsia management."}]
-  }'
-```
-
-### Step 4: Referral Completed (`completed`)
-
-After the referral encounter is complete:
-
-```
-PUT https://cdr.fhirlab.net/fhir/Task/{task-id}
-Content-Type: application/fhir+json
-Accept: application/fhir+json
-```
-
-```jsonc
-// Same body structure as Step 2 — only status and note change:
-//   status:       "completed"
-//   lastModified: updated timestamp
-//   note:         completion summary
-{
-  // ... all immutable fields from Step 2, then:
-  "status": "completed",
-  "lastModified": "2026-06-18T14:00:00+08:00",
-  "note": [{"text": "Referral completed. Patient admitted and stabilized at DRSTMH."}]
-}
-```
-
-```bash
-curl -s -X PUT "https://cdr.fhirlab.net/fhir/Task/{task-id}" \
-  -H "Content-Type: application/fhir+json" \
-  -H "Accept: application/fhir+json" \
-  -d '{
-    "resourceType": "Task",
-    "id": "{task-id}",
-    "meta": {"profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-task"]},
-    "status": "completed",
-    "intent": "order",
-    "code": {"coding": [{"system": "http://snomed.info/sct", "code": "3457005", "display": "Patient referral"}]},
-    "focus": {"reference": "ServiceRequest/{sr-id}"},
-    "for": {"reference": "Patient/{patient-id}"},
-    "requester": {"reference": "PractitionerRole/{pr-khc-id}"},
-    "owner": {"reference": "PractitionerRole/{pr-rstmh-id}"},
-    "authoredOn": "2026-06-18T08:30:00+08:00",
-    "lastModified": "2026-06-18T14:00:00+08:00",
-    "note": [{"text": "Referral completed. Patient admitted and stabilized at DRSTMH."}]
-  }'
-```
-
-> **Important:** When using PUT to update the Task, you must send the **complete** resource, including all existing fields. PUT replaces the entire resource. If you omit a required field, the server may reject the update. Read the current Task first with GET, modify the fields you want to change, then PUT the complete resource back.
-
-### Using PATCH for Status Updates
-
-If your FHIR server supports PATCH, you can update only the `status` field:
-
-```
-PATCH https://cdr.fhirlab.net/fhir/Task/{task-id}
-Content-Type: application/json-patch+json
-Accept: application/fhir+json
-```
-
-```jsonc
-// JSON Patch body: only the fields that change
-// op:   "replace" — update an existing field's value
-// path: JSON Pointer to the field being changed
-[
-  {"op": "replace", "path": "/status", "value": "accepted"},
-  {"op": "replace", "path": "/lastModified", "value": "2026-06-18T09:45:00+08:00"}
-]
-```
-
-```bash
-curl -s -X PATCH "https://cdr.fhirlab.net/fhir/Task/{task-id}" \
-  -H "Content-Type: application/json-patch+json" \
-  -H "Accept: application/fhir+json" \
-  -d '[
-    {"op": "replace", "path": "/status", "value": "accepted"},
-    {"op": "replace", "path": "/lastModified", "value": "2026-06-18T09:45:00+08:00"}
-  ]'
-```
+The examples leave `ServiceRequest.status` active; the end-of-referral rule is still open.
 
 ---
 
 ## Complete cURL Commands
 
-This section provides the full sequence of commands ready to copy-paste for a connectathon test run. Replace `{id}` placeholders with the actual server-assigned IDs from previous responses.
+These commands submit and inspect the referral for a connectathon test run. Replace `{id}` placeholders with the actual server-assigned IDs from previous responses.
 
 ### 1. Verify Server is Available
 
@@ -717,9 +554,9 @@ Accept: application/fhir+json
 ```
 
 ```jsonc
-// Transaction Bundle — 20 entries, submit as a single file.
+// Transaction Bundle — 21 entries, submit as a single file.
   // Master data (entries 1–7): PUT  + identifier → upsert
-// Clinical data   (entries 7–20): POST             → new resource per referral
+// Clinical data   (entries 8–21): POST; ServiceRequest uses conditional create
 // Intra-bundle references use urn:uuid: matching each entry's fullUrl.
 // See "The Transaction Bundle" section above for the complete annotated JSON.
 {
@@ -727,7 +564,7 @@ Accept: application/fhir+json
   "type": "transaction",
   "entry": [
     // entries 1–7: Patient, 2× Practitioner, 2× Organization, 2× PractitionerRole (PUT)
-    // entries 8–20: ServiceRequest, Encounter, 2× Condition, 6× Observation,
+    // entries 8–21: ServiceRequest, Encounter, 2× Condition, 6× Observation,
     //              Procedure, DiagnosticReport, Task, Provenance (POST)
   ]
 }
@@ -772,62 +609,14 @@ curl -s "https://cdr.fhirlab.net/fhir/ServiceRequest?subject=Patient/{patient-id
 
 ### 5. Trace the Workflow
 
-```
-GET https://cdr.fhirlab.net/fhir/Task/{task-id}
-Accept: application/fhir+json
-
-PATCH https://cdr.fhirlab.net/fhir/Task/{task-id}
-Content-Type: application/json-patch+json
-Accept: application/fhir+json
-```
-
-```jsonc
-// JSON Patch body per state — change "status" to advance the workflow:
-//   "requested" → "received" → "accepted" → "completed"
-[
-  {"op": "replace", "path": "/status", "value": "received"},        // ⬅ the target state
-  {"op": "replace", "path": "/lastModified", "value": "2026-06-18T09:00:00+08:00"}
-]
-```
+Read the Task using the ID from the transaction response:
 
 ```bash
-# Step 1: Check initial Task status
-curl -s "https://cdr.fhirlab.net/fhir/Task/{task-id}" \
-  -H "Accept: application/fhir+json" | jq '.status'
-# Expected: "requested"
-
-# Step 2: Update Task to received
-curl -s -X PATCH "https://cdr.fhirlab.net/fhir/Task/{task-id}" \
-  -H "Content-Type: application/json-patch+json" \
-  -H "Accept: application/fhir+json" \
-  -d '[{"op": "replace", "path": "/status", "value": "received"}]'
-
-# Step 3: Update Task to accepted
-curl -s -X PATCH "https://cdr.fhirlab.net/fhir/Task/{task-id}" \
-  -H "Content-Type: application/json-patch+json" \
-  -H "Accept: application/fhir+json" \
-  -d '[{"op": "replace", "path": "/status", "value": "accepted"}]'
-
-# Step 4: Update Task to completed
-curl -s -X PATCH "https://cdr.fhirlab.net/fhir/Task/{task-id}" \
-  -H "Content-Type: application/json-patch+json" \
-  -H "Accept: application/fhir+json" \
-  -d '[{"op": "replace", "path": "/status", "value": "completed"}]'
-```
-
-### 6. Verify Final State
-
-```
-GET https://cdr.fhirlab.net/fhir/Task/{task-id}
-Accept: application/fhir+json
-```
-
-```bash
-# Verify Task is completed
 curl -s "https://cdr.fhirlab.net/fhir/Task/{task-id}" \
   -H "Accept: application/fhir+json" | jq '{id, status, lastModified}'
-# Expected: status = "completed"
 ```
+
+For updates, see [Capturing Referral State](referral-state.html). To issue the back referral and complete the forward Task, follow the [back-referral tutorial](sample-case-ana-reyes-back-referral.html).
 
 ---
 
@@ -836,8 +625,8 @@ curl -s "https://cdr.fhirlab.net/fhir/Task/{task-id}" \
 ### Bundle Structure
 
 - The eReferral initiation Bundle is a **`transaction`** type Bundle — all entries succeed or fail atomically
-- **Master data** (Patient, Practitioner ×2, Organization ×2, PractitionerRole ×2) uses conditional **PUT** — resubmitting the same identifiers updates existing records. PractitionerRole inherits identifiers from its linked Practitioner (PRC).
-- **Clinical data** (ServiceRequest, Encounter, Condition, Observation, Procedure, DiagnosticReport, Task, Provenance) uses **POST** — each referral generates new clinical records
+- **Master data** (Patient, Practitioner ×2, Organization ×2, PractitionerRole ×2) uses conditional **PUT** — resubmitting the same identifiers updates existing records. Each PractitionerRole has its own facility-scoped identifier.
+- **Clinical data** (ServiceRequest, Encounter, Condition, Observation, Procedure, DiagnosticReport, Task, Provenance) uses **POST** — ServiceRequest uses conditional create by identifier; other clinical entries create new records
 - Intra-Bundle references use **`urn:uuid:`** identifiers matching entry `fullUrl` values
 
 ### Codes and Terminology
@@ -855,9 +644,8 @@ curl -s "https://cdr.fhirlab.net/fhir/Task/{task-id}" \
 
 ### Workflow Tracing
 
-- The **Task** resource tracks referral lifecycle: `requested` → `received` → `accepted` → `completed`
-- Each state transition updates `Task.status` and `Task.lastModified`
-- Use **PUT** (full resource replacement) or **PATCH** (partial update) to advance the workflow state
+- The **Task** resource tracks the referral lifecycle: `requested` → `received` → `accepted` → `completed`; rejection is an alternative response
+- Update the existing Task as the referral progresses. See [Capturing Referral State](referral-state.html) for the affected fields and resources
 - The **Provenance** resource captures signature attestation and audit trail
 
 ### Server-Specific Notes

@@ -1,7 +1,7 @@
 Profile: ERefObservation
 Parent: PHCoreObservation
 Id: ereferral-observation
-Title: "EReferral Observation"
+Title: "PH eReferral Observation"
 Description: "Profile for clinical observations in the Philippine eReferral context. 
 Supports vital signs, laboratory results, and clinical measurements included in 
 referral clinical summaries. Linked to the encounter via Observation.encounter."

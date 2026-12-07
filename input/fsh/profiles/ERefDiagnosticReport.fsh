@@ -5,7 +5,7 @@
 Profile: ERefDiagnosticReport
 Parent: DiagnosticReport
 Id: ereferral-diagnostic-report
-Title: "EReferral DiagnosticReport"
+Title: "PH eReferral DiagnosticReport"
 Description: "Diagnostic report profile for laboratory, diagnostic imaging, pathology, and histopathology reports shared as supporting clinical information in a Philippine eReferral."
 
 * ^status = #draft
@@ -22,6 +22,15 @@ Description: "Diagnostic report profile for laboratory, diagnostic imaging, path
 * subject only Reference(ERefPatient)
 
 
+
+// BREF-20: date the test was performed at the receiving facility
+* effective[x] MS
+* effective[x] insert ObligationOptional
+* effective[x] ^short = "When the test was performed (BREF-20)"
+
+* encounter MS
+* encounter insert ObligationOptional
+* encounter only Reference(ERefEncounter)
 
 * performer only Reference(PHCorePractitioner or PHCoreOrganization)
 
