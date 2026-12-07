@@ -1,0 +1,278 @@
+{
+  "package": "fhir.ph.ereferral",
+  "version": "0.2.0",
+  "fhirVersion": "4.0.1",
+  "jurisdiction": "PH",
+  "extensions": [
+    {
+      "url": "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-pwd-disability",
+      "title": "PH eReferral PWD Disability Registration",
+      "types": [
+        "string",
+        "CodeableConcept",
+        "date",
+        "base64Binary",
+        "boolean",
+        "canonical",
+        "code",
+        "date",
+        "dateTime",
+        "decimal",
+        "id",
+        "instant",
+        "integer",
+        "markdown",
+        "oid",
+        "positiveInt",
+        "string",
+        "time",
+        "unsignedInt",
+        "uri",
+        "url",
+        "uuid",
+        "Address",
+        "Age",
+        "Annotation",
+        "Attachment",
+        "CodeableConcept",
+        "Coding",
+        "ContactPoint",
+        "Count",
+        "Distance",
+        "Duration",
+        "HumanName",
+        "Identifier",
+        "Money",
+        "Period",
+        "Quantity",
+        "Range",
+        "Ratio",
+        "Reference",
+        "SampledData",
+        "Signature",
+        "Timing",
+        "ContactDetail",
+        "Contributor",
+        "DataRequirement",
+        "Expression",
+        "ParameterDefinition",
+        "RelatedArtifact",
+        "TriggerDefinition",
+        "UsageContext",
+        "Dosage",
+        "Meta"
+      ]
+    }
+  ],
+  "profiles": {
+    "Encounter": [
+      {
+        "url": "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-encounter",
+        "title": "PH eReferral Encounter"
+      }
+    ],
+    "ServiceRequest": [
+      {
+        "url": "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-service-request",
+        "title": "PH eReferral ServiceRequest"
+      }
+    ],
+    "Condition": [
+      {
+        "url": "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-condition",
+        "title": "PH eReferral Condition"
+      }
+    ],
+    "DiagnosticReport": [
+      {
+        "url": "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-diagnostic-report",
+        "title": "PH eReferral DiagnosticReport"
+      }
+    ],
+    "Immunization": [
+      {
+        "url": "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-immunization",
+        "title": "PH eReferral Immunization"
+      }
+    ],
+    "MedicationAdministration": [
+      {
+        "url": "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-medication-administration",
+        "title": "PH eReferral MedicationAdministration"
+      }
+    ],
+    "MedicationRequest": [
+      {
+        "url": "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-medication-request",
+        "title": "PH eReferral MedicationRequest"
+      }
+    ],
+    "MedicationStatement": [
+      {
+        "url": "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-medication-statement",
+        "title": "PH eReferral MedicationStatement"
+      }
+    ],
+    "Observation": [
+      {
+        "url": "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-observation",
+        "title": "PH eReferral Observation"
+      }
+    ],
+    "Patient": [
+      {
+        "url": "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-patient",
+        "title": "PH eReferral Patient"
+      }
+    ],
+    "PractitionerRole": [
+      {
+        "url": "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-practitioner-role",
+        "title": "PH eReferral PractitionerRole"
+      }
+    ],
+    "Procedure": [
+      {
+        "url": "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-procedure",
+        "title": "PH eReferral Procedure"
+      }
+    ],
+    "Provenance": [
+      {
+        "url": "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-provenance",
+        "title": "PH eReferral Provenance"
+      }
+    ],
+    "RelatedPerson": [
+      {
+        "url": "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-related-person",
+        "title": "PH eReferral RelatedPerson"
+      }
+    ],
+    "Task": [
+      {
+        "url": "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-task",
+        "title": "PH eReferral Task"
+      }
+    ]
+  },
+  "usage": {
+    "http://hl7.org/fhir/StructureDefinition/data-absent-reason|5.3.0": [
+      "Patient.name"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice": [
+      "StructureDefinition.snapshot.element.constraint"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice-explanation": [
+      "StructureDefinition.snapshot.element.constraint"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName": [
+      "StructureDefinition.snapshot.element.binding"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/elementdefinition-maxValueSet": [
+      "StructureDefinition.snapshot.element.binding"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/elementdefinition-translatable": [
+      "StructureDefinition.snapshot.element"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/individual-genderIdentity|5.3.0": [
+      "Patient",
+      "RelatedPerson"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/individual-pronouns|5.3.0": [
+      "Patient",
+      "RelatedPerson"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/individual-recordedSexOrGender|5.3.0": [
+      "Patient",
+      "RelatedPerson"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/obligation": [
+      "StructureDefinition.differential.element",
+      "StructureDefinition.snapshot.element"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName|5.3.0": [
+      "Patient"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/patient-nationality|5.3.0": [
+      "Patient"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/patient-religion|5.3.0": [
+      "Patient"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/structuredefinition-display-hint": [
+      "StructureDefinition.snapshot.element"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/structuredefinition-fhir-type": [
+      "StructureDefinition.snapshot.element.type"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/structuredefinition-hierarchy": [
+      "StructureDefinition.snapshot.element.type"
+    ],
+    "http://hl7.org/fhir/tools/StructureDefinition/additional-binding": [
+      "StructureDefinition.snapshot.element.binding"
+    ],
+    "http://hl7.org/fhir/tools/StructureDefinition/ig-internal-dependency": [
+      "ImplementationGuide.definition"
+    ],
+    "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter": [
+      "ImplementationGuide.definition"
+    ],
+    "http://hl7.org/fhir/tools/StructureDefinition/implementationguide-dependency-comment": [
+      "ImplementationGuide.dependsOn"
+    ],
+    "http://hl7.org/fhir/tools/StructureDefinition/implied-type-slice": [
+      "StructureDefinition.snapshot.element"
+    ],
+    "http://hl7.org/fhir/tools/StructureDefinition/resource-information": [
+      "ImplementationGuide.definition.resource"
+    ],
+    "http://hl7.org/fhir/tools/StructureDefinition/snapshot-base-version": [
+      "StructureDefinition.snapshot"
+    ],
+    "http://hl7.org/fhir/tools/StructureDefinition/type-profile-constraints": [
+      "StructureDefinition.snapshot.element.type.profile"
+    ],
+    "https://fhir.doh.gov.ph/phcore/StructureDefinition/administered-product": [
+      "Immunization"
+    ],
+    "https://fhir.doh.gov.ph/phcore/StructureDefinition/barangay": [
+      "Bundle.entry.resource.address",
+      "Organization.address",
+      "Patient.address"
+    ],
+    "https://fhir.doh.gov.ph/phcore/StructureDefinition/batch-number": [
+      "Immunization"
+    ],
+    "https://fhir.doh.gov.ph/phcore/StructureDefinition/city-municipality": [
+      "Bundle.entry.resource.address",
+      "Organization.address",
+      "Patient.address"
+    ],
+    "https://fhir.doh.gov.ph/phcore/StructureDefinition/educational-attainment": [
+      "Patient"
+    ],
+    "https://fhir.doh.gov.ph/phcore/StructureDefinition/indigenous-status": [
+      "Patient"
+    ],
+    "https://fhir.doh.gov.ph/phcore/StructureDefinition/occupation": [
+      "Patient"
+    ],
+    "https://fhir.doh.gov.ph/phcore/StructureDefinition/ph-core-pwd-disability": [
+      "Patient"
+    ],
+    "https://fhir.doh.gov.ph/phcore/StructureDefinition/province": [
+      "Bundle.entry.resource.address",
+      "Organization.address",
+      "Patient.address"
+    ],
+    "https://fhir.doh.gov.ph/phcore/StructureDefinition/race": [
+      "Patient"
+    ],
+    "https://fhir.doh.gov.ph/phcore/StructureDefinition/region": [
+      "Bundle.entry.resource.address",
+      "Organization.address",
+      "Patient.address"
+    ]
+  }
+}

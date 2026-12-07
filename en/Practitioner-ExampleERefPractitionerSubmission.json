@@ -1,0 +1,35 @@
+{
+  "resourceType" : "Practitioner",
+  "id" : "ExampleERefPractitionerSubmission",
+  "meta" : {
+    "profile" : ["https://fhir.doh.gov.ph/phcore/StructureDefinition/ph-core-practitioner"]
+  },
+  "language" : "en",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: Practitioner ExampleERefPractitionerSubmission</b></p><a name=\"ExampleERefPractitionerSubmission\"> </a><a name=\"hcExampleERefPractitionerSubmission\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"https://build.fhir.org/ig/UPM-NTHC/ph-core/StructureDefinition-ph-core-practitioner.html\">PH Core Practitioner</a></p></div><p style=\"border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;\">Maria Villanueva (official) (https://www.prc.gov.ph#5466863)</p><hr/><table class=\"grid\"><tr><td style=\"background-color: #f3f5da\" title=\"Certification, licensure, or training pertaining to the provision of care\">Qualification:</td><td colspan=\"3\"><span title=\"Codes:{https://fhir.doh.gov.ph/phcore/CodeSystem/prc 2200}\">Physician</span><ul><li>Identifier: <code>https://www.prc.gov.ph</code>/5466863</li></ul></td></tr></table></div>"
+  },
+  "identifier" : [{
+    "system" : "https://www.prc.gov.ph",
+    "value" : "5466863"
+  }],
+  "name" : [{
+    "use" : "official",
+    "family" : "Villanueva",
+    "given" : ["Maria"],
+    "prefix" : ["Dr."]
+  }],
+  "qualification" : [{
+    "identifier" : [{
+      "system" : "https://www.prc.gov.ph",
+      "value" : "5466863"
+    }],
+    "code" : {
+      "coding" : [{
+        "system" : "https://fhir.doh.gov.ph/phcore/CodeSystem/prc",
+        "code" : "2200",
+        "display" : "Physician"
+      }]
+    }
+  }]
+}

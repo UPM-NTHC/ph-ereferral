@@ -1,0 +1,3805 @@
+{
+  "date" : "Mon, 07 Dec, 2026 08:44:39 +0000",
+  "doco" : "For each file: start is seconds after start activity occurred. Length = milliseconds activity took",
+  "files" : [{
+    "name" : "/fsh-generated/resources/ImplementationGuide-fhir.ph.ereferral.json",
+    "size" : 36135,
+    "processes" : [{
+      "activity" : "load",
+      "start" : 34,
+      "length" : 12
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 49,
+      "length" : 9
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 49,
+      "length" : 40
+    },
+    {
+      "activity" : "validate",
+      "start" : 56,
+      "length" : 1995
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 105
+    },
+    {
+      "activity" : "generate2",
+      "start" : 68,
+      "length" : 209
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 106,
+      "length" : 6
+    },
+    {
+      "activity" : "scanExamplesForR5",
+      "start" : 136,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Bundle-ExampleERefBackReferralBundle.json",
+    "size" : 31971,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 9
+    },
+    {
+      "activity" : "load",
+      "start" : 33,
+      "length" : 83
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 1
+    },
+    {
+      "activity" : "load-configure",
+      "start" : 48,
+      "length" : 3
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 49,
+      "length" : 4
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 49,
+      "length" : 566
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 58,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 58,
+      "length" : 1802
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 67
+    },
+    {
+      "activity" : "generate2",
+      "start" : 68,
+      "length" : 337
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Bundle-ExampleERefSubmissionBundle.json",
+    "size" : 38610,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 7
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 9
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 49,
+      "length" : 4
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 49,
+      "length" : 308
+    },
+    {
+      "activity" : "validate",
+      "start" : 59,
+      "length" : 3484
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 36
+    },
+    {
+      "activity" : "generate2",
+      "start" : 69,
+      "length" : 214
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/CodeSystem-PHCW.json",
+    "size" : 448,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 2
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 5
+    },
+    {
+      "activity" : "scan",
+      "start" : 49,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 49,
+      "length" : 6
+    },
+    {
+      "activity" : "validate",
+      "start" : 51,
+      "length" : 92
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 8
+    },
+    {
+      "activity" : "generate2",
+      "start" : 69,
+      "length" : 109
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/CodeSystem-PSOC.json",
+    "size" : 1634,
+    "processes" : [{
+      "activity" : "load",
+      "start" : 34,
+      "length" : 3
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 49,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 49,
+      "length" : 2
+    },
+    {
+      "activity" : "validate",
+      "start" : 51,
+      "length" : 11
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 8
+    },
+    {
+      "activity" : "generate2",
+      "start" : 69,
+      "length" : 80
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/CodeSystem-ereferral-workflow.json",
+    "size" : 2132,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 4
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 49,
+      "length" : 2
+    },
+    {
+      "activity" : "validate",
+      "start" : 51,
+      "length" : 11
+    },
+    {
+      "activity" : "checkConformanceResources",
+      "start" : 58,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 7
+    },
+    {
+      "activity" : "generate2",
+      "start" : 69,
+      "length" : 68
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 106,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/CodeSystem-pwd-disability-type-cs.json",
+    "size" : 2042,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 2
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 49,
+      "length" : 2
+    },
+    {
+      "activity" : "validate",
+      "start" : 51,
+      "length" : 10
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 6
+    },
+    {
+      "activity" : "generate2",
+      "start" : 69,
+      "length" : 58
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Condition-ExampleERefBackReferralFinalDiagnosis.json",
+    "size" : 1445,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 49,
+      "length" : 2
+    },
+    {
+      "activity" : "validate",
+      "start" : 63,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 7
+    },
+    {
+      "activity" : "generate2",
+      "start" : 69,
+      "length" : 13
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Condition-ExampleERefBackReferralInitialImpression.json",
+    "size" : 1267,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 49,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 63,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 6
+    },
+    {
+      "activity" : "generate2",
+      "start" : 69,
+      "length" : 11
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Condition-ExampleERefCondition.json",
+    "size" : 1301,
+    "processes" : [{
+      "activity" : "generateNarratives",
+      "start" : 49,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 63,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 8
+    },
+    {
+      "activity" : "generate2",
+      "start" : 69,
+      "length" : 11
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Condition-ExampleERefConditionChiefComplaint.json",
+    "size" : 1189,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 49,
+      "length" : 2
+    },
+    {
+      "activity" : "validate",
+      "start" : 63,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 6
+    },
+    {
+      "activity" : "generate2",
+      "start" : 69,
+      "length" : 11
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/DiagnosticReport-ExampleERefBackReferralDiagnosticReport.json",
+    "size" : 936,
+    "processes" : [{
+      "activity" : "generateNarratives",
+      "start" : 49,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 63,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 69,
+      "length" : 10
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/DiagnosticReport-ExampleERefDiagnosticReport.json",
+    "size" : 918,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 2
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 49,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 63,
+      "length" : 1
+    },
+    {
+      "activity" : "processProvenanceDetails",
+      "start" : 64,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 6
+    },
+    {
+      "activity" : "generate2",
+      "start" : 69,
+      "length" : 10
+    },
+    {
+      "activity" : "scanExamplesForR5",
+      "start" : 136,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/DiagnosticReport-ExampleERefDiagnosticReportPDF.json",
+    "size" : 852,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 49,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 63,
+      "length" : 59
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 6
+    },
+    {
+      "activity" : "generate2",
+      "start" : 69,
+      "length" : 10
+    },
+    {
+      "activity" : "generateExampleZip",
+      "start" : 105,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Encounter-ExampleERefBackReferralEncounter.json",
+    "size" : 1141,
+    "processes" : [{
+      "activity" : "generateNarratives",
+      "start" : 49,
+      "length" : 2
+    },
+    {
+      "activity" : "validate",
+      "start" : 63,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 7
+    },
+    {
+      "activity" : "generate2",
+      "start" : 69,
+      "length" : 12
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Encounter-ExampleERefSubmissionEncounter.json",
+    "size" : 1022,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 49,
+      "length" : 2
+    },
+    {
+      "activity" : "validate",
+      "start" : 63,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 8
+    },
+    {
+      "activity" : "generate2",
+      "start" : 69,
+      "length" : 11
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Immunization-ExampleERefImmunizationRoutine.json",
+    "size" : 3124,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 49,
+      "length" : 57
+    },
+    {
+      "activity" : "validate",
+      "start" : 63,
+      "length" : 441
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 9
+    },
+    {
+      "activity" : "generate2",
+      "start" : 69,
+      "length" : 24
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Medication-ExampleERefMedicationAntibiotic.json",
+    "size" : 425,
+    "processes" : [{
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 63,
+      "length" : 265
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 9
+    },
+    {
+      "activity" : "generate2",
+      "start" : 69,
+      "length" : 14
+    },
+    {
+      "activity" : "generateExampleZip",
+      "start" : 106,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Medication-ExampleERefMedicationTwinact.json",
+    "size" : 452,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 57
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 6
+    },
+    {
+      "activity" : "generate2",
+      "start" : 69,
+      "length" : 10
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/MedicationAdministration-ExampleERefMedicationAdministrationAntibiotic.json",
+    "size" : 1515,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 56
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 167
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 7
+    },
+    {
+      "activity" : "generate2",
+      "start" : 69,
+      "length" : 19
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/MedicationAdministration-ExampleERefMedicationAdministrationChronic.json",
+    "size" : 1262,
+    "processes" : [{
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 56
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 111
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 7
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 12
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/MedicationRequest-ExampleERefDischargeMedicationFerrousSulfate.json",
+    "size" : 832,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 2
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 2
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 6
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 11
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/MedicationRequest-ExampleERefDischargeMedicationMethyldopa.json",
+    "size" : 865,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 2
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 11
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/MedicationStatement-ExampleERefTreatmentNotGivenCalcium.json",
+    "size" : 681,
+    "processes" : [{
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 6
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 11
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/MedicationStatement-ExampleERefTreatmentRegimenAntihypertensive.json",
+    "size" : 601,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 10
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Observation-ExampleERefBackReferralPhysicalExam.json",
+    "size" : 1152,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 7
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 11
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Observation-ExampleERefObservationBP.json",
+    "size" : 2143,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 49,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 2
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 6
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 6
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 13
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Observation-ExampleERefObservationHR.json",
+    "size" : 1174,
+    "processes" : [{
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 5
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 6
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 11
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Observation-ExampleERefObservationRR.json",
+    "size" : 1187,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 2
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 58,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 6
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 6
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 11
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Observation-ExampleERefObservationSpO2.json",
+    "size" : 1210,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 6
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 12
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Observation-ExampleERefObservationTemp.json",
+    "size" : 1184,
+    "processes" : [{
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 4
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 11
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Observation-ExampleERefObservationWeight.json",
+    "size" : 1168,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 2
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 4
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 6
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 11
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Organization-ExampleERefOrganizationDRSTMH.json",
+    "size" : 1992,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 7
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 7
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 10
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Organization-ExampleERefOrganizationKaliboHC.json",
+    "size" : 1972,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 7
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 7
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 10
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Patient-ExampleERefPatient.json",
+    "size" : 2664,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 8
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 6
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 11
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Practitioner-ExampleERefPractitionerAttending.json",
+    "size" : 842,
+    "processes" : [{
+      "activity" : "checkR4R4B",
+      "start" : 49,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 6
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 9
+    },
+    {
+      "activity" : "generateExampleZip",
+      "start" : 106,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Practitioner-ExampleERefPractitionerReceiving.json",
+    "size" : 839,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 9
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Practitioner-ExampleERefPractitionerSubmission.json",
+    "size" : 846,
+    "processes" : [{
+      "activity" : "load-configure",
+      "start" : 49,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 4
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 9
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/PractitionerRole-ExampleERefPractitionerRoleAttending.json",
+    "size" : 735,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 9
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/PractitionerRole-ExampleERefPractitionerRoleReceiving.json",
+    "size" : 735,
+    "processes" : [{
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 9
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/PractitionerRole-ExampleERefPractitionerRoleSubmission.json",
+    "size" : 737,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 9
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Procedure-ExampleERefBackReferralProcedure.json",
+    "size" : 930,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 4
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 10
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Procedure-ExampleERefProcedureTreatment.json",
+    "size" : 754,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 12
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Provenance-ExampleERefBackReferralProvenance.json",
+    "size" : 984,
+    "processes" : [{
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 12
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Provenance-ExampleERefProvenanceSubmission.json",
+    "size" : 1382,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 3
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 12
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/RelatedPerson-ExampleERefRelatedPersonAccompanying.json",
+    "size" : 935,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 3
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 15
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/RelatedPerson-ExampleERefRelatedPersonNextOfKin.json",
+    "size" : 929,
+    "processes" : [{
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 3
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 11
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ServiceRequest-ExampleERefBackReferralServiceRequest.json",
+    "size" : 2930,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 3
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 5
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 15
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ServiceRequest-ExampleERefServiceRequest.json",
+    "size" : 1869,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 2
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 3
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 11
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/StructureDefinition-ereferral-back-referral-encounter.json",
+    "size" : 15975,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 4
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 14
+    },
+    {
+      "activity" : "generateSnapshots",
+      "start" : 34,
+      "length" : 91
+    },
+    {
+      "activity" : "loadInfo",
+      "start" : 49,
+      "length" : 1
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 49,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 131
+    },
+    {
+      "activity" : "validate",
+      "start" : 51,
+      "length" : 671
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 58,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 124
+    },
+    {
+      "activity" : "generate2",
+      "start" : 70,
+      "length" : 1393
+    },
+    {
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 389
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 106,
+      "length" : 10
+    },
+    {
+      "activity" : "scanProfilesForR5",
+      "start" : 136,
+      "length" : 1
+    },
+    {
+      "activity" : "scanExamplesForR5",
+      "start" : 136,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/StructureDefinition-ereferral-back-referral-service-request.json",
+    "size" : 17871,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 5
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 10
+    },
+    {
+      "activity" : "generateSnapshots",
+      "start" : 34,
+      "length" : 62
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 43
+    },
+    {
+      "activity" : "validate",
+      "start" : 52,
+      "length" : 451
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 58,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 57
+    },
+    {
+      "activity" : "generate2",
+      "start" : 71,
+      "length" : 836
+    },
+    {
+      "activity" : "generate2",
+      "start" : 82,
+      "length" : 118
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 106,
+      "length" : 7
+    },
+    {
+      "activity" : "scanExamplesForR5",
+      "start" : 136,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/StructureDefinition-ereferral-condition.json",
+    "size" : 12930,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 3
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 8
+    },
+    {
+      "activity" : "generateSnapshots",
+      "start" : 34,
+      "length" : 26
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 27
+    },
+    {
+      "activity" : "validate",
+      "start" : 52,
+      "length" : 270
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 40
+    },
+    {
+      "activity" : "generate2",
+      "start" : 72,
+      "length" : 659
+    },
+    {
+      "activity" : "generate2",
+      "start" : 82,
+      "length" : 114
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 106,
+      "length" : 7
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/StructureDefinition-ereferral-diagnostic-report.json",
+    "size" : 10398,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 5
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 7
+    },
+    {
+      "activity" : "generateSnapshots",
+      "start" : 34,
+      "length" : 26
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 35
+    },
+    {
+      "activity" : "validate",
+      "start" : 53,
+      "length" : 203
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 58,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 35
+    },
+    {
+      "activity" : "generate2",
+      "start" : 73,
+      "length" : 520
+    },
+    {
+      "activity" : "generate2",
+      "start" : 82,
+      "length" : 98
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 106,
+      "length" : 6
+    },
+    {
+      "activity" : "scanExamplesForR5",
+      "start" : 136,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/StructureDefinition-ereferral-encounter.json",
+    "size" : 1907,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 2
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 3
+    },
+    {
+      "activity" : "generateSnapshots",
+      "start" : 34,
+      "length" : 2
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 22
+    },
+    {
+      "activity" : "validate",
+      "start" : 53,
+      "length" : 173
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 58,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 40
+    },
+    {
+      "activity" : "generate2",
+      "start" : 73,
+      "length" : 453
+    },
+    {
+      "activity" : "generate2",
+      "start" : 82,
+      "length" : 95
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 106,
+      "length" : 7
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/StructureDefinition-ereferral-immunization.json",
+    "size" : 9912,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 2
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 5
+    },
+    {
+      "activity" : "generateSnapshots",
+      "start" : 34,
+      "length" : 44
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 26
+    },
+    {
+      "activity" : "validate",
+      "start" : 53,
+      "length" : 378
+    },
+    {
+      "activity" : "checkConformanceResources",
+      "start" : 58,
+      "length" : 1
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 58,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 51
+    },
+    {
+      "activity" : "generate2",
+      "start" : 74,
+      "length" : 636
+    },
+    {
+      "activity" : "generate2",
+      "start" : 82,
+      "length" : 107
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 106,
+      "length" : 7
+    },
+    {
+      "activity" : "scanExamplesForR5",
+      "start" : 136,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/StructureDefinition-ereferral-medication-administration.json",
+    "size" : 9941,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 3
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 4
+    },
+    {
+      "activity" : "generateSnapshots",
+      "start" : 34,
+      "length" : 28
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 20
+    },
+    {
+      "activity" : "validate",
+      "start" : 53,
+      "length" : 228
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 58,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 34
+    },
+    {
+      "activity" : "generate2",
+      "start" : 74,
+      "length" : 403
+    },
+    {
+      "activity" : "generate2",
+      "start" : 82,
+      "length" : 69
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 106,
+      "length" : 4
+    },
+    {
+      "activity" : "scanExamplesForR5",
+      "start" : 136,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/StructureDefinition-ereferral-medication-request.json",
+    "size" : 17436,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 5
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 7
+    },
+    {
+      "activity" : "generateSnapshots",
+      "start" : 34,
+      "length" : 43
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 33
+    },
+    {
+      "activity" : "validate",
+      "start" : 54,
+      "length" : 455
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 58,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 62
+    },
+    {
+      "activity" : "generate2",
+      "start" : 75,
+      "length" : 649
+    },
+    {
+      "activity" : "generate2",
+      "start" : 82,
+      "length" : 118
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 106,
+      "length" : 11
+    },
+    {
+      "activity" : "scanExamplesForR5",
+      "start" : 136,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/StructureDefinition-ereferral-medication-statement.json",
+    "size" : 13526,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 4
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 6
+    },
+    {
+      "activity" : "generateSnapshots",
+      "start" : 34,
+      "length" : 20
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 20
+    },
+    {
+      "activity" : "validate",
+      "start" : 54,
+      "length" : 152
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 58,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 65,
+      "length" : 31
+    },
+    {
+      "activity" : "generate2",
+      "start" : 75,
+      "length" : 478
+    },
+    {
+      "activity" : "generate2",
+      "start" : 82,
+      "length" : 47
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 106,
+      "length" : 4
+    },
+    {
+      "activity" : "scanProfilesForR5",
+      "start" : 136,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/StructureDefinition-ereferral-observation.json",
+    "size" : 5360,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 2
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 5
+    },
+    {
+      "activity" : "generateSnapshots",
+      "start" : 34,
+      "length" : 30
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 19
+    },
+    {
+      "activity" : "validate",
+      "start" : 54,
+      "length" : 95
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 58,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 66,
+      "length" : 33
+    },
+    {
+      "activity" : "generate2",
+      "start" : 76,
+      "length" : 615
+    },
+    {
+      "activity" : "generate2",
+      "start" : 82,
+      "length" : 76
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 106,
+      "length" : 4
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/StructureDefinition-ereferral-patient.json",
+    "size" : 22258,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 6
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 10
+    },
+    {
+      "activity" : "generateSnapshots",
+      "start" : 34,
+      "length" : 71
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 39
+    },
+    {
+      "activity" : "validate",
+      "start" : 54,
+      "length" : 391
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 58,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 66,
+      "length" : 74
+    },
+    {
+      "activity" : "generate2",
+      "start" : 76,
+      "length" : 1031
+    },
+    {
+      "activity" : "generate2",
+      "start" : 82,
+      "length" : 124
+    },
+    {
+      "activity" : "makeDependencies",
+      "start" : 84,
+      "length" : 1
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 106,
+      "length" : 8
+    },
+    {
+      "activity" : "scanExamplesForR5",
+      "start" : 136,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/StructureDefinition-ereferral-practitioner-role.json",
+    "size" : 9902,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 3
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 6
+    },
+    {
+      "activity" : "generateSnapshots",
+      "start" : 34,
+      "length" : 22
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 55
+    },
+    {
+      "activity" : "validate",
+      "start" : 55,
+      "length" : 166
+    },
+    {
+      "activity" : "generate1",
+      "start" : 66,
+      "length" : 33
+    },
+    {
+      "activity" : "generate2",
+      "start" : 78,
+      "length" : 398
+    },
+    {
+      "activity" : "generate2",
+      "start" : 82,
+      "length" : 50
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 106,
+      "length" : 4
+    },
+    {
+      "activity" : "scanExamplesForR5",
+      "start" : 136,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/StructureDefinition-ereferral-procedure.json",
+    "size" : 7561,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 2
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 5
+    },
+    {
+      "activity" : "generateSnapshots",
+      "start" : 34,
+      "length" : 21
+    },
+    {
+      "activity" : "load-configure",
+      "start" : 49,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 17
+    },
+    {
+      "activity" : "validate",
+      "start" : 55,
+      "length" : 123
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 58,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 66,
+      "length" : 32
+    },
+    {
+      "activity" : "generate2",
+      "start" : 78,
+      "length" : 393
+    },
+    {
+      "activity" : "generate2",
+      "start" : 83,
+      "length" : 58
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 106,
+      "length" : 4
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/StructureDefinition-ereferral-provenance.json",
+    "size" : 7044,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 3
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 6
+    },
+    {
+      "activity" : "generateSnapshots",
+      "start" : 34,
+      "length" : 27
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 21
+    },
+    {
+      "activity" : "validate",
+      "start" : 55,
+      "length" : 201
+    },
+    {
+      "activity" : "checkConformanceResources",
+      "start" : 58,
+      "length" : 1
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 58,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 66,
+      "length" : 80
+    },
+    {
+      "activity" : "generate2",
+      "start" : 78,
+      "length" : 562
+    },
+    {
+      "activity" : "generate2",
+      "start" : 83,
+      "length" : 67
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 106,
+      "length" : 5
+    },
+    {
+      "activity" : "scanExamplesForR5",
+      "start" : 136,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/StructureDefinition-ereferral-pwd-disability.json",
+    "size" : 4178,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 2
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 7
+    },
+    {
+      "activity" : "generateSnapshots",
+      "start" : 34,
+      "length" : 13
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 21
+    },
+    {
+      "activity" : "validate",
+      "start" : 55,
+      "length" : 51
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 58,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 66,
+      "length" : 18
+    },
+    {
+      "activity" : "generate2",
+      "start" : 79,
+      "length" : 194
+    },
+    {
+      "activity" : "generate2",
+      "start" : 83,
+      "length" : 26
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 106,
+      "length" : 2
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/StructureDefinition-ereferral-related-person.json",
+    "size" : 9802,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 3
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 5
+    },
+    {
+      "activity" : "generateSnapshots",
+      "start" : 34,
+      "length" : 23
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 21
+    },
+    {
+      "activity" : "validate",
+      "start" : 55,
+      "length" : 139
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 58,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 66,
+      "length" : 35
+    },
+    {
+      "activity" : "generate2",
+      "start" : 79,
+      "length" : 466
+    },
+    {
+      "activity" : "generate2",
+      "start" : 83,
+      "length" : 54
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 106,
+      "length" : 6
+    },
+    {
+      "activity" : "scanProfilesForR5",
+      "start" : 136,
+      "length" : 1
+    },
+    {
+      "activity" : "scanExamplesForR5",
+      "start" : 136,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/StructureDefinition-ereferral-service-request.json",
+    "size" : 22367,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 5
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 9
+    },
+    {
+      "activity" : "generateSnapshots",
+      "start" : 34,
+      "length" : 1
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 49,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 49
+    },
+    {
+      "activity" : "validate",
+      "start" : 55,
+      "length" : 163
+    },
+    {
+      "activity" : "generateLogicalMaps",
+      "start" : 58,
+      "length" : 1
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 58,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 66,
+      "length" : 41
+    },
+    {
+      "activity" : "generate2",
+      "start" : 80,
+      "length" : 495
+    },
+    {
+      "activity" : "generate2",
+      "start" : 83,
+      "length" : 42
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 106,
+      "length" : 5
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/StructureDefinition-ereferral-task.json",
+    "size" : 12550,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 4
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 7
+    },
+    {
+      "activity" : "generateSnapshots",
+      "start" : 34,
+      "length" : 24
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 29
+    },
+    {
+      "activity" : "validate",
+      "start" : 55,
+      "length" : 136
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 58,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 66,
+      "length" : 35
+    },
+    {
+      "activity" : "generate2",
+      "start" : 80,
+      "length" : 383
+    },
+    {
+      "activity" : "generate2",
+      "start" : 83,
+      "length" : 61
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 106,
+      "length" : 5
+    },
+    {
+      "activity" : "scanExamplesForR5",
+      "start" : 136,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Task-ExampleERefBackReferralTaskReceived.json",
+    "size" : 1066,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 3
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 3
+    },
+    {
+      "activity" : "generate1",
+      "start" : 66,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 80,
+      "length" : 11
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Task-ExampleERefBackReferralTaskRequested.json",
+    "size" : 868,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 66,
+      "length" : 4
+    },
+    {
+      "activity" : "generate2",
+      "start" : 80,
+      "length" : 6
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Task-ExampleERefTaskAccepted.json",
+    "size" : 847,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 66,
+      "length" : 4
+    },
+    {
+      "activity" : "generate2",
+      "start" : 80,
+      "length" : 9
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Task-ExampleERefTaskCompleted.json",
+    "size" : 1340,
+    "processes" : [{
+      "activity" : "loadDepInfo",
+      "start" : 49,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 3
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 66,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 80,
+      "length" : 12
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Task-ExampleERefTaskReceived.json",
+    "size" : 847,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 66,
+      "length" : 3
+    },
+    {
+      "activity" : "generate2",
+      "start" : 80,
+      "length" : 9
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Task-ExampleERefTaskReferredOnward.json",
+    "size" : 1080,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 66,
+      "length" : 4
+    },
+    {
+      "activity" : "generate2",
+      "start" : 80,
+      "length" : 6
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Task-ExampleERefTaskRejected.json",
+    "size" : 927,
+    "processes" : [{
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 2
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 66,
+      "length" : 3
+    },
+    {
+      "activity" : "generate2",
+      "start" : 80,
+      "length" : 7
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Task-ExampleERefTaskRequested.json",
+    "size" : 1001,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 66,
+      "length" : 3
+    },
+    {
+      "activity" : "generate2",
+      "start" : 80,
+      "length" : 6
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ValueSet-ereferral-receiving-response.json",
+    "size" : 972,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 4
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 37
+    },
+    {
+      "activity" : "validate",
+      "start" : 51,
+      "length" : 74
+    },
+    {
+      "activity" : "generate1",
+      "start" : 66,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 80,
+      "length" : 80
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ValueSet-ereferral-relationship-type.json",
+    "size" : 1495,
+    "processes" : [{
+      "activity" : "load",
+      "start" : 34,
+      "length" : 77
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 6
+    },
+    {
+      "activity" : "validate",
+      "start" : 51,
+      "length" : 14
+    },
+    {
+      "activity" : "generate1",
+      "start" : 66,
+      "length" : 6
+    },
+    {
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 69
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ValueSet-pwd-disability-type-vs.json",
+    "size" : 537,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 5
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 2
+    },
+    {
+      "activity" : "validate",
+      "start" : 51,
+      "length" : 6
+    },
+    {
+      "activity" : "generate1",
+      "start" : 66,
+      "length" : 4
+    },
+    {
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 62
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 106,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ValueSet-vs-practitioner-role.json",
+    "size" : 1716,
+    "processes" : [{
+      "activity" : "load",
+      "start" : 34,
+      "length" : 4
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 49,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 65
+    },
+    {
+      "activity" : "validate",
+      "start" : 51,
+      "length" : 131
+    },
+    {
+      "activity" : "generate1",
+      "start" : 66,
+      "length" : 4
+    },
+    {
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 127
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ValueSet-vs-reason-for-referral-service-type.json",
+    "size" : 846,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 3
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 56
+    },
+    {
+      "activity" : "validate",
+      "start" : 51,
+      "length" : 122
+    },
+    {
+      "activity" : "generate1",
+      "start" : 66,
+      "length" : 4
+    },
+    {
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 108
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 106,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ValueSet-vs-referral-category.json",
+    "size" : 633,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 33,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 34,
+      "length" : 2
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 50,
+      "length" : 57
+    },
+    {
+      "activity" : "validate",
+      "start" : 51,
+      "length" : 116
+    },
+    {
+      "activity" : "generate1",
+      "start" : 66,
+      "length" : 4
+    },
+    {
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 104
+    }]
+  },
+  {
+    "name" : "/input/includes/fragment-css.html",
+    "size" : 900,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/includes/data-dictionary-table.md",
+    "size" : 18690,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 2
+    }]
+  },
+  {
+    "name" : "/fsh-generated/includes/fsh-link-references.md",
+    "size" : 6311
+  },
+  {
+    "name" : "/fsh-generated/includes/menu.xml",
+    "size" : 3192,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/data-dictionary.md",
+    "size" : 5872,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 3
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/who-smart-l1.md",
+    "size" : 12144,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 3
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/sample-case-ana-reyes.md",
+    "size" : 34661,
+    "processes" : [{
+      "activity" : "validate",
+      "start" : 56,
+      "length" : 1
+    },
+    {
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 8
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/StructureDefinition-ereferral-related-person-intro.md",
+    "size" : 1960,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/coverage-map.md",
+    "size" : 7719,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/references.md",
+    "size" : 26024,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 5
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/sample-case-ana-reyes-back-referral.md",
+    "size" : 14227,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 3
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/StructureDefinition-ereferral-service-request-intro.md",
+    "size" : 11724
+  },
+  {
+    "name" : "/input/pagecontent/referral-state.md",
+    "size" : 22614,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 4
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/index.md",
+    "size" : 8868,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 2
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/decision-log.md",
+    "size" : 5430
+  },
+  {
+    "name" : "/input/pagecontent/connectathon-readiness.md",
+    "size" : 14608,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 2
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/v01-scope.md",
+    "size" : 5436,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/referral-workflow.md",
+    "size" : 13556,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/StructureDefinition-ereferral-diagnostic-report-intro.md",
+    "size" : 1659
+  },
+  {
+    "name" : "/input/pagecontent/logical-information-model.md",
+    "size" : 19457,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 2
+    }]
+  },
+  {
+    "name" : "/template/config",
+    "size" : 0,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/template/config/_config.yml",
+    "size" : 140
+  },
+  {
+    "name" : "/input/images",
+    "size" : 0
+  },
+  {
+    "name" : "/input/images/references-pages",
+    "size" : 0
+  },
+  {
+    "name" : "/input/images/references-pages/republic-act-11223-page-04.png",
+    "size" : 1324934,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 2
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0019-page-14.png",
+    "size" : 41656
+  },
+  {
+    "name" : "/input/images/references-pages/doh-philhealth-dict-jao-2021-0001-page-05.png",
+    "size" : 135485
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0019-page-13.png",
+    "size" : 78281,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0019-A-page-01.png",
+    "size" : 110776
+  },
+  {
+    "name" : "/input/images/references-pages/doh-philhealth-jao-2021-0001-page-01.png",
+    "size" : 174638,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0024-page-10.png",
+    "size" : 65914
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0024-page-04.png",
+    "size" : 104454
+  },
+  {
+    "name" : "/input/images/references-pages/doh-philhealth-jao-2021-0001-page-07.png",
+    "size" : 158163,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-philhealth-jao-2021-0001-page-09.png",
+    "size" : 185806
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0024-page-08.png",
+    "size" : 87789,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-philhealth-jao-2021-0001-page-14.png",
+    "size" : 89748
+  },
+  {
+    "name" : "/input/images/references-pages/republic-act-11223-page-14.png",
+    "size" : 1273180,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-philhealth-dict-jao-2021-0001-page-03.png",
+    "size" : 139645
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0021-page-07.png",
+    "size" : 121140,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0019-page-08.png",
+    "size" : 78307
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0024-page-02.png",
+    "size" : 110640,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0019-page-11.png",
+    "size" : 66911
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0021-page-10.png",
+    "size" : 92321
+  },
+  {
+    "name" : "/input/images/references-pages/republic-act-11223-page-10.png",
+    "size" : 1353156,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0021-page-15.png",
+    "size" : 35387,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0019-page-09.png",
+    "size" : 78291
+  },
+  {
+    "name" : "/input/images/references-pages/doh-philhealth-dict-jao-2021-0001-page-01.png",
+    "size" : 117100
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0024-page-09.png",
+    "size" : 91063,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/republic-act-11223-page-01.png",
+    "size" : 455904
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0019-page-05.png",
+    "size" : 105698,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0019-page-03.png",
+    "size" : 96792
+  },
+  {
+    "name" : "/input/images/references-pages/doh-philhealth-dict-jao-2021-0001-page-02.png",
+    "size" : 136855,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0024-page-12.png",
+    "size" : 76803
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0024-page-03.png",
+    "size" : 93970
+  },
+  {
+    "name" : "/input/images/references-pages/doh-philhealth-dict-jao-2021-0001-page-06.png",
+    "size" : 138350,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-philhealth-jao-2021-0001-page-11.png",
+    "size" : 167031
+  },
+  {
+    "name" : "/input/images/references-pages/doh-philhealth-jao-2021-0001-page-13.png",
+    "size" : 117063,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0024-page-11.png",
+    "size" : 78204
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0024-page-05.png",
+    "size" : 107756
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0021-page-01.png",
+    "size" : 139902,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/republic-act-11223-page-13.png",
+    "size" : 1358498,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0021-page-04.png",
+    "size" : 125657
+  },
+  {
+    "name" : "/input/images/references-pages/doh-philhealth-jao-2021-0001-page-05.png",
+    "size" : 175461,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-philhealth-jao-2021-0001-page-10.png",
+    "size" : 127327
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0019-page-06.png",
+    "size" : 85063
+  },
+  {
+    "name" : "/input/images/references-pages/republic-act-11223-page-18.png",
+    "size" : 573998,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/republic-act-11223-page-12.png",
+    "size" : 1221025,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-philhealth-dict-jao-2021-0001-page-09.png",
+    "size" : 50759
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0021-page-08.png",
+    "size" : 111083,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0021-page-05.png",
+    "size" : 93881
+  },
+  {
+    "name" : "/input/images/references-pages/doh-philhealth-jao-2021-0001-page-08.png",
+    "size" : 65522
+  },
+  {
+    "name" : "/input/images/references-pages/doh-philhealth-jao-2021-0001-page-04.png",
+    "size" : 166143,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-philhealth-jao-2021-0001-page-12.png",
+    "size" : 73289
+  },
+  {
+    "name" : "/input/images/references-pages/republic-act-11223-page-09.png",
+    "size" : 1212041,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/republic-act-11223-page-16.png",
+    "size" : 1372941,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-philhealth-jao-2021-0001-page-03.png",
+    "size" : 173904,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0019-page-02.png",
+    "size" : 109676
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0019-page-07.png",
+    "size" : 94970
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0019-page-12.png",
+    "size" : 54795,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-philhealth-jao-2021-0001-page-06.png",
+    "size" : 174648
+  },
+  {
+    "name" : "/input/images/references-pages/doh-philhealth-dict-jao-2021-0001-page-08.png",
+    "size" : 122594
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0021-page-06.png",
+    "size" : 99777,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0021-page-03.png",
+    "size" : 115666
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0021-page-02.png",
+    "size" : 119102,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/republic-act-11223-page-08.png",
+    "size" : 1383366,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0021-page-12.png",
+    "size" : 107031
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0024-page-07.png",
+    "size" : 88785
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0019-page-04.png",
+    "size" : 99289,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/republic-act-11223-page-03.png",
+    "size" : 1431578,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0021-page-09.png",
+    "size" : 109551
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0024-page-06.png",
+    "size" : 85974
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0024-page-01.png",
+    "size" : 113449,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/republic-act-11223-page-17.png",
+    "size" : 1292104,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0021-page-13.png",
+    "size" : 109345,
+    "processes" : [{
+      "activity" : "validate",
+      "start" : 51,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-philhealth-dict-jao-2021-0001-page-07.png",
+    "size" : 129029
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0019-page-01.png",
+    "size" : 142985,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0019-page-10.png",
+    "size" : 27734
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0021-page-11.png",
+    "size" : 90809
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0019-page-15.png",
+    "size" : 43110,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-philhealth-dict-jao-2021-0001-page-04.png",
+    "size" : 130552
+  },
+  {
+    "name" : "/input/images/references-pages/republic-act-11223-page-02.png",
+    "size" : 1004673,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/republic-act-11223-page-07.png",
+    "size" : 1111301,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/republic-act-11223-page-11.png",
+    "size" : 1178951
+  },
+  {
+    "name" : "/input/images/references-pages/republic-act-11223-page-05.png",
+    "size" : 1248413,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-philhealth-jao-2021-0001-page-02.png",
+    "size" : 168989
+  },
+  {
+    "name" : "/input/images/references-pages/republic-act-11223-page-06.png",
+    "size" : 1377789,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/republic-act-11223-page-15.png",
+    "size" : 1349653,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references-pages/doh-ao-2020-0021-page-14.png",
+    "size" : 97924
+  },
+  {
+    "name" : "/input/images/minimum-viable-workflow.png",
+    "size" : 43192
+  },
+  {
+    "name" : "/input/images/peref-fhir-relationship-diagram.png",
+    "size" : 2016694,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 2
+    }]
+  },
+  {
+    "name" : "/input/images/data-dictionary.csv",
+    "size" : 21291
+  },
+  {
+    "name" : "/input/images/README.md",
+    "size" : 2509
+  },
+  {
+    "name" : "/input/images/references",
+    "size" : 0
+  },
+  {
+    "name" : "/input/images/references/doh-ao-2020-0021.pdf",
+    "size" : 685790,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references/doh-ao-2020-0019-A.pdf",
+    "size" : 90514
+  },
+  {
+    "name" : "/input/images/references/doh-philhealth-jao-2021-0001.pdf",
+    "size" : 937066,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references/republic-act-11223.pdf",
+    "size" : 9482236,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 7
+    }]
+  },
+  {
+    "name" : "/input/images/references/doh-ao-2020-0024.pdf",
+    "size" : 486710,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/references/doh-ao-2020-0019.pdf",
+    "size" : 523031
+  },
+  {
+    "name" : "/input/images/references/doh-philhealth-dict-jao-2021-0001.pdf",
+    "size" : 483511,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/complete-referral-workflow.png",
+    "size" : 107912
+  },
+  {
+    "name" : "/temp/pages/_includes/artifacts.xml",
+    "size" : 216
+  },
+  {
+    "name" : "/temp/pages/_includes/fragment-artifacts-table.html",
+    "size" : 4240,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 81,
+      "length" : 1
+    }]
+  }]
+}

@@ -1,0 +1,719 @@
+# Sample Case Ana Reyes - PH eReferral Implementation Guide v0.2.0
+
+## Sample Case Ana Reyes
+
+### Sample Case: Ana Reyes eReferral — Initiation and Workflow Tutorial
+
+> **Target Audience:** Connectathon participants, implementers, and developers learning how to create, send, and trace an eReferral using the PH eReferral IG profiles against a FHIR server.**Prerequisite:** Familiarity with basic FHIR concepts (resources, references, Bundles). If you are new to FHIR, read [What is FHIR?](https://www.hl7.org/fhir/overview.html) first.
+
+➤ Next: update and track the referral
+
+After submitting, all Task status changes (received, accepted, rejected, completed) and the queries to follow them are on [**Capturing Referral State**](referral-state.md). Read it before updating any Task.
+
+**Test Server (REST API):** `https://cdr.fhirlab.net/fhir`
+ **Terminology Server (Code Lookup):** `https://tx.fhirlab.net/fhir`
+
+This tutorial walks you through the complete eReferral initiation workflow using a **FHIR transaction Bundle**. You will learn how to submit a referral with conditional PUT for master data and POST for clinical data, and how to trace the referral through task state progression.
+
+> **Next:** After this tutorial, continue with [Ana Reyes Back Referral](sample-case-ana-reyes-back-referral.md) to close the referral loop when DRSTMH discharges the patient.
+
+-------
+
+#### Table of Contents
+
+1. [The Case Scenario](#the-case-scenario)
+1. [Reference Rules in This Bundle](#reference-rules-in-this-bundle)
+1. [Looking Up Codes at tx.fhirlab.net](#looking-up-codes-at-txfhirlabnet)
+1. [The Transaction Bundle](#the-transaction-bundle)
+1. [Reading Back Resources](#reading-back-resources)
+1. [Searching for Referrals](#searching-for-referrals)
+1. [Tracing the Workflow — Task State Progression](#tracing-the-workflow--task-state-progression)
+1. [Complete cURL Commands](#complete-curl-commands)
+1. [Key Takeaways](#key-takeaways)
+1. [Links to Rendered Artifacts](#links-to-rendered-artifacts)
+
+-------
+
+#### The Case Scenario
+
+**Ana Luisa Reyes**, a 38-year-old pregnant woman (G2P1, 32 weeks AOG), presents to **Kalibo Health Center (KHC)** with severe headache, dizziness, blurring of vision, chest tightness, and epigastric pain persisting for two days.
+
+##### Clinical Summary
+
+| | |
+| :--- | :--- |
+| **Patient** | Ana Luisa Reyes, 38F, DOB 12 March 1988 |
+| **Address** | Area 4, Barangay Mabuhay, Kalibo, Aklan |
+| **PhilHealth ID** | 78-658064775-3 |
+| **PhilSys ID** | 7731-0812-4491-0326 |
+| **Blood Pressure** | 180/110 mmHg (Severe Hypertension) |
+| **Heart Rate** | 112 bpm |
+| **Respiratory Rate** | 24/min |
+| **SpO₂** | 96% |
+| **Temperature** | 36.8°C |
+| **Weight** | 72 kg |
+| **Laboratory** | Urinalysis: Proteinuria 3+ |
+| **Working Impression** | G2P1(1001), Pregnancy Uterine, 32 weeks AOG — Severe Pre-eclampsia |
+| **Initial Treatment** | Methyldopa 250mg BID, Folic Acid 5mg OD, FeSO₄ 300mg OD, CaCO₃ 500mg TID |
+| **Referring Provider** | Dr. Maria Villanueva, Primary Care Physician |
+| **Referring Facility** | Kalibo Health Center (NHFR: 3056) |
+| **Receiving Facility** | Dr. Rafael S. Tumbokon Memorial Hospital — DRSTMH (NHFR: 513) |
+| **Receiving Practitioner** | Dr. Carlos Lim, Care Navigator (PRC: 7890123) |
+| **Referral Category** | Emergency |
+| **Reason Category** | Procedure |
+
+##### What This Referral Models
+
+This is a **referral initiation** — the moment Kalibo Health Center determines Ana needs higher-level care and sends the referral to DRSTMH. It is modeled as a **FHIR transaction Bundle** containing 21 entries that together form a complete, self-contained referral payload.
+
+-------
+
+##### Reference Rules in This Bundle
+
+* Every clinical resource points to the **Patient** via `subject` and the **Encounter** via `encounter`
+* The **ServiceRequest** (`requester`) points to the referring facility's PractitionerRole
+* The **ServiceRequest** (`performer`) points to the receiving facility's PractitionerRole
+* The **Task** (`focus`) points to the ServiceRequest and (`owner`) points to the receiving PractitionerRole
+* The **Provenance** (`target`) attests to the ServiceRequest
+* All intra-Bundle references use `urn:uuid:` identifiers matching the bundle entry `fullUrl` values
+
+-------
+
+#### Looking Up Codes at tx.fhirlab.net
+
+The eReferral IG uses codes from multiple terminology systems. Here is how to verify them interactively.
+
+##### Terminology Systems Used
+
+| | | |
+| :--- | :--- | :--- |
+| `http://snomed.info/sct` | SNOMED CT | Clinical findings, procedures, body sites |
+| `http://loinc.org` | LOINC | Observations, lab panels, document types |
+| `https://psa.gov.ph/classification/psgc` | PSGC | Philippine geographic codes (region, province, city, barangay) |
+| `http://philhealth.gov.ph/fhir/Identifier/philhealth-id` | PhilHealth ID | National health insurance identifiers |
+| `http://philsys.gov.ph/fhir/Identifier/philsys-id` | PhilSys ID | National identification system |
+| `http://terminology.hl7.org/CodeSystem/condition-clinical` | Condition Clinical Status | active, recurrence, relapse, inactive, remission, resolved |
+| `http://terminology.hl7.org/CodeSystem/condition-ver-status` | Condition Verification | unconfirmed, provisional, differential, confirmed, refuted, entered-in-error |
+| `http://terminology.hl7.org/CodeSystem/condition-category` | Condition Category | problem-list-item, encounter-diagnosis |
+| `http://terminology.hl7.org/CodeSystem/observation-category` | Observation Category | vital-signs, laboratory, imaging, survey, etc. |
+| `http://terminology.hl7.org/CodeSystem/v3-ActCode` | HL7 v3 ActCode | Encounter class (AMB, EMER, IMP, etc.) |
+| `http://terminology.hl7.org/CodeSystem/v3-RoleCode` | HL7 v3 RoleCode | Contact relationships (HUSB, WIFE, etc.) |
+| `http://terminology.hl7.org/CodeSystem/v3-DataOperation` | HL7 v3 DataOperation | Provenance activity (CREATE, UPDATE, etc.) |
+| `urn:iso-astm:E1762-95:2013` | Signature Type Codes | Digital signature types |
+
+##### Code Lookup Commands
+
+Look up a SNOMED CT concept by code:
+
+```
+curl -s "https://tx.fhirlab.net/fhir/CodeSystem/\$lookup?system=http://snomed.info/sct&code=398254007" \
+  -H "Accept: application/fhir+json" | jq .
+
+```
+
+This returns the display name and properties for "Pre-eclampsia" (SNOMED 398254007).
+
+Look up a PSGC geographic code:
+
+```
+curl -s "https://tx.fhirlab.net/fhir/CodeSystem/\$lookup?system=https://psa.gov.ph/classification/psgc&code=0600400000" \
+  -H "Accept: application/fhir+json" | jq .
+
+```
+
+Verify a LOINC observation code:
+
+```
+curl -s "https://tx.fhirlab.net/fhir/CodeSystem/\$lookup?system=http://loinc.org&code=85354-9" \
+  -H "Accept: application/fhir+json" | jq .
+
+```
+
+##### Key SNOMED CT Codes in This Referral
+
+| | | |
+| :--- | :--- | :--- |
+| `398254007` | Pre-eclampsia | Working impression diagnosis |
+| `25064002` | Headache | Chief complaint |
+| `75367002` | Blood pressure | BP observation co-coding |
+| `78564009` | Pulse rate | Heart rate observation |
+| `86290005` | Respiratory rate | Respiratory rate observation |
+| `103228002` | Hemoglobin saturation with oxygen | SpO₂ observation |
+| `386725007` | Body temperature | Temperature observation |
+| `27113001` | Body weight | Weight observation |
+| `416608005` | Drug therapy | Pre-referral treatment procedure |
+| `73770003` | Hospital-based outpatient emergency care center | Referral category |
+| `71388002` | Procedure | Reason for referral |
+| `3457005` | Patient referral | Task code |
+| `158965000` | Medical practitioner | PractitionerRole code |
+
+##### Key LOINC Codes in This Referral
+
+| | | |
+| :--- | :--- | :--- |
+| `85354-9` | Blood pressure panel with all children optional | BP observation magic code |
+| `8480-6` | Systolic blood pressure | BP component systolic |
+| `8462-4` | Diastolic blood pressure | BP component diastolic |
+| `8867-4` | Heart rate | HR observation |
+| `9279-1` | Respiratory rate | RR observation |
+| `2708-6` | Oxygen saturation in Arterial blood | SpO₂ observation |
+| `8310-5` | Body temperature | Temperature observation |
+| `29463-7` | Body weight | Weight observation |
+| `24356-8` | Urinalysis complete panel - Urine | Diagnostic report |
+
+##### Key PSGC Geographic Codes in This Referral
+
+| | | |
+| :--- | :--- | :--- |
+| `0600000000` | Region VI (Western Visayas) | Region |
+| `0600400000` | Aklan | Province |
+| `0600407000` | Kalibo | City/Municipality |
+| `0600407013` | Poblacion | Barangay |
+
+-------
+
+#### The Transaction Bundle
+
+The referral initiation is sent as a **single FHIR transaction Bundle** — all entries succeed or fail atomically.
+
+##### Conditional Update (PUT)
+
+Master data entries use FHIR's [conditional update](https://www.hl7.org/fhir/http.html#cond-update) pattern: `PUT [ResourceType]?identifier=[system]|[value]`. When the server receives the bundle:
+
+1. It searches for an existing resource matching the identifier
+1. If found — the resource is**updated**in-place
+1. If not found — a**new**resource is created
+
+This makes repeated submissions **idempotent** — posting the same referral twice won't create duplicate Patient, Practitioner, Organization, or PractitionerRole records.
+
+##### Resending a referral
+
+Senders SHOULD search `ServiceRequest?identifier=<system>|<value>` before resending. ServiceRequest uses conditional create as an eReferral design choice: 201 means created, 200 already exists, and 412 more than one match ([PH Core conformance](https://build.fhir.org/ig/UPM-NTHC/ph-core/branches/0.2.1/en/client-server-conformance.html)). Supporting clinical records use plain POST; check the referral with `ServiceRequest?identifier=` first ([Capturing Referral State](referral-state.md) lists the searches).
+
+##### The 7 Conditional PUT Entries
+
+The full bundle contains 21 entries. The 7 master data entries below use conditional PUT. The remaining 14 clinical entries use POST: ServiceRequest uses conditional create, while the other clinical entries use plain POST.
+
+###### Request
+
+```
+POST https://cdr.fhirlab.net/fhir
+Content-Type: application/fhir+json
+Accept: application/fhir+json
+
+```
+
+###### Request Body (Master Data Entries Only)
+
+```
+// Target server: https://cdr.fhirlab.net/fhir
+// Bundle type: transaction (atomic — all-or-nothing)
+// Entry strategy: PUT + identifier → upsert master data
+//                 POST          → conditional create for ServiceRequest; plain POST for other clinical data
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    // ── Master Data: Conditional PUT entries (upsert via identifier) ──
+    {
+      "fullUrl": "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542",
+      "resource": {
+        "resourceType": "Patient",
+        "meta": {"profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-patient"]},
+        "name": [{"use": "official", "family": "Reyes", "given": ["Ana", "Luisa"]}],
+        "gender": "female",
+        "birthDate": "1988-03-12",
+        "identifier": [
+          {"system": "http://philhealth.gov.ph/fhir/Identifier/philhealth-id", "value": "78-658064775-3"},
+          {"system": "http://philsys.gov.ph/fhir/Identifier/philsys-id", "value": "7731-0812-4491-0326"}
+        ],
+        "address": [{
+          "use": "home", "line": ["Area 4, Barangay Mabuhay"], "postalCode": "5600", "country": "PH",
+          "extension": [
+            {"url": "https://fhir.doh.gov.ph/phcore/StructureDefinition/region", "valueCoding": {"system": "https://psa.gov.ph/classification/psgc", "code": "0600000000"}},
+            {"url": "https://fhir.doh.gov.ph/phcore/StructureDefinition/province", "valueCoding": {"system": "https://psa.gov.ph/classification/psgc", "code": "0600400000"}},
+            {"url": "https://fhir.doh.gov.ph/phcore/StructureDefinition/city-municipality", "valueCoding": {"system": "https://psa.gov.ph/classification/psgc", "code": "0600407000"}},
+            {"url": "https://fhir.doh.gov.ph/phcore/StructureDefinition/barangay", "valueCoding": {"system": "https://psa.gov.ph/classification/psgc", "code": "0600407013"}}
+          ]
+        }],
+        "contact": [{
+          "relationship": [{"coding": [{"system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "HUSB"}]}],
+          "name": {"use": "official", "family": "Reyes", "given": ["Roberto"]}
+        }]
+      },
+      // PUT by PhilSys ID → upsert Patient
+      "request": {"method": "PUT", "url": "Patient?identifier=http://philsys.gov.ph/fhir/Identifier/philsys-id|7731-0812-4491-0326"}
+    },
+    {
+      "fullUrl": "urn:uuid:309021d0-7abe-4b54-b2e9-23a056851d0e",
+      "resource": {
+        "resourceType": "Practitioner",
+        "meta": {"profile": ["https://fhir.doh.gov.ph/phcore/StructureDefinition/ph-core-practitioner"]},
+        "identifier": [{"system": "https://www.prc.gov.ph", "value": "5466863"}],
+        "name": [{"use": "official", "family": "Villanueva", "given": ["Maria"], "prefix": ["Dr."]}],
+        // PH Core 0.2.1: PRC license as qualification[PRCLicense]
+        "qualification": [{
+          "identifier": [{"system": "https://www.prc.gov.ph", "value": "5466863"}],
+          "code": {"coding": [{"system": "https://fhir.doh.gov.ph/phcore/CodeSystem/prc", "code": "2200", "display": "Physician"}]}
+        }]
+      },
+      // PUT by PRC license number → upsert Practitioner (referring: Dr. Villanueva)
+      "request": {"method": "PUT", "url": "Practitioner?identifier=https://www.prc.gov.ph|5466863"}
+    },
+    {
+      "fullUrl": "urn:uuid:4f8b2c1d-9a3e-4b7c-8d1f-2e6a5b3c0d9e",
+      "resource": {
+        "resourceType": "Practitioner",
+        "meta": {"profile": ["https://fhir.doh.gov.ph/phcore/StructureDefinition/ph-core-practitioner"]},
+        "identifier": [{"system": "https://www.prc.gov.ph", "value": "7890123"}],
+        "name": [{"use": "official", "family": "Lim", "given": ["Carlos"], "prefix": ["Dr."]}],
+        "qualification": [{
+          "identifier": [{"system": "https://www.prc.gov.ph", "value": "7890123"}],
+          "code": {"coding": [{"system": "https://fhir.doh.gov.ph/phcore/CodeSystem/prc", "code": "2200", "display": "Physician"}]}
+        }]
+      },
+      // PUT by PRC license number → upsert Practitioner (receiving: Dr. Carlos Lim)
+      "request": {"method": "PUT", "url": "Practitioner?identifier=https://www.prc.gov.ph|7890123"}
+    },
+    {
+      "fullUrl": "urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b",
+      "resource": {
+        "resourceType": "Organization",
+        "meta": {"profile": ["https://fhir.doh.gov.ph/phcore/StructureDefinition/ph-core-organization"]},
+        "name": "Kalibo Health Center",
+        "identifier": [
+          {"system": "https://nhfr.doh.gov.ph/", "value": "3056"},
+          {"system": "https://fhir.doh.gov.ph/phcore/Identifier/hcpn-code", "value": "Aklan HCPN"},
+          {"system": "http://nhdr.gov.ph/fhir/Identifier/philhealthaccreditationnumber", "value": "P06003056"}
+        ],
+        "telecom": [{"system": "phone", "value": "(043) 756-2233", "use": "work"}],
+        "address": [{
+          "use": "work", "line": ["Mabini Street"], "postalCode": "5600", "country": "PH",
+          "extension": [
+            {"url": "https://fhir.doh.gov.ph/phcore/StructureDefinition/region", "valueCoding": {"system": "https://psa.gov.ph/classification/psgc", "code": "0600000000"}},
+            {"url": "https://fhir.doh.gov.ph/phcore/StructureDefinition/province", "valueCoding": {"system": "https://psa.gov.ph/classification/psgc", "code": "0600400000"}},
+            {"url": "https://fhir.doh.gov.ph/phcore/StructureDefinition/city-municipality", "valueCoding": {"system": "https://psa.gov.ph/classification/psgc", "code": "0600407000"}},
+            {"url": "https://fhir.doh.gov.ph/phcore/StructureDefinition/barangay", "valueCoding": {"system": "https://psa.gov.ph/classification/psgc", "code": "0600407013"}}
+          ]
+        }]
+      },
+      // PUT by NHFR code → upsert Organization (referring: KHC)
+      "request": {"method": "PUT", "url": "Organization?identifier=https://nhfr.doh.gov.ph/|3056"}
+    },
+    {
+      "fullUrl": "urn:uuid:06924c91-7363-40ab-932b-6f64d0a102b9",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "meta": {"profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-practitioner-role"]},
+        "identifier": [{"system": "https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role", "value": "3056-5466863"}],
+        "practitioner": {"reference": "urn:uuid:309021d0-7abe-4b54-b2e9-23a056851d0e"},
+        "organization": {"reference": "urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b"},
+        "code": [{"coding": [{"system": "http://snomed.info/sct", "code": "158965000", "display": "Medical practitioner"}]}]
+      },
+      // PUT by facility-scoped role ID (<NHFR>-<PRC>) → upsert PractitionerRole (referring: Dr. Villanueva at KHC)
+      "request": {"method": "PUT", "url": "PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role|3056-5466863"}
+    },
+    {
+      "fullUrl": "urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126",
+      "resource": {
+        "resourceType": "Organization",
+        "meta": {"profile": ["https://fhir.doh.gov.ph/phcore/StructureDefinition/ph-core-organization"]},
+        "name": "Dr. Rafael S. Tumbokon Memorial Hospital",
+        "identifier": [
+          {"system": "https://nhfr.doh.gov.ph/", "value": "513"},
+          {"system": "https://fhir.doh.gov.ph/phcore/Identifier/hcpn-code", "value": "Aklan HCPN"},
+          {"system": "http://nhdr.gov.ph/fhir/Identifier/philhealthaccreditationnumber", "value": "H06000513"}
+        ],
+        "telecom": [{"system": "phone", "value": "(043) 756-3124", "use": "work"}]
+      },
+      // PUT by NHFR code → upsert Organization (receiving: DRSTMH)
+      "request": {"method": "PUT", "url": "Organization?identifier=https://nhfr.doh.gov.ph/|513"}
+    },
+    {
+      "fullUrl": "urn:uuid:6ce0a17b-7fb3-4075-a524-3afd390731de",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "meta": {"profile": ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-practitioner-role"]},
+        "identifier": [{"system": "https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role", "value": "513-7890123"}],
+        "practitioner": {"reference": "urn:uuid:4f8b2c1d-9a3e-4b7c-8d1f-2e6a5b3c0d9e"},
+        "organization": {"reference": "urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126"},
+        "code": [{"coding": [{"system": "http://snomed.info/sct", "code": "158965000", "display": "Medical practitioner"}]}]
+      },
+      // PUT by facility-scoped role ID (<NHFR>-<PRC>) → upsert PractitionerRole (receiving: Dr. Carlos Lim at DRSTMH)
+      "request": {"method": "PUT", "url": "PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role|513-7890123"}
+    }
+    // ── Clinical / Business Data: POST entries ──
+    // Entries 8–21 use POST; ServiceRequest uses conditional create
+    // by identifier, while the other entries use plain POST.
+    // See the full Bundle JSON download for all 21 entries.
+  ]
+}
+
+```
+
+> The remaining 14 clinical entries use `POST`. ServiceRequest uses conditional create by identifier (`ifNoneExist`); the other entries create new records. Full bundle available below.
+
+##### Full Bundle Downloads
+
+* **JSON**: [`Bundle-ExampleERefSubmissionBundle.json`](Bundle-ExampleERefSubmissionBundle.json) — Download and POST directly to any FHIR server
+* **Rendered**: [`Bundle-ExampleERefSubmissionBundle.html`](Bundle-ExampleERefSubmissionBundle.md) — IG-rendered view with narrative
+* **FSH Source**: [`input/fsh/examples/ERefInitiatingFacilityBundle.fsh`](https://github.com/ph-ereferral-organization/ph-ereferral/blob/main/input/fsh/examples/ERefInitiatingFacilityBundle.fsh)
+
+##### Bundle Entry Ordering Note
+
+Entries are ordered so that referenced resources appear first. Master data (PUT entries) come before clinical data (POST entries). The ServiceRequest precedes the Task and Provenance that reference it.
+
+-------
+
+#### Reading Back Resources
+
+After posting the Bundle, retrieve individual resources by their server-assigned IDs.
+
+##### Read a Patient
+
+```
+GET https://cdr.fhirlab.net/fhir/Patient/{patient-id}
+Accept: application/fhir+json
+
+```
+
+```
+curl -s "https://cdr.fhirlab.net/fhir/Patient/{patient-id}" \
+  -H "Accept: application/fhir+json" | jq .
+
+```
+
+##### Read the ServiceRequest
+
+```
+GET https://cdr.fhirlab.net/fhir/ServiceRequest/{sr-id}
+Accept: application/fhir+json
+
+```
+
+```
+curl -s "https://cdr.fhirlab.net/fhir/ServiceRequest/{sr-id}" \
+  -H "Accept: application/fhir+json" | jq .
+
+```
+
+##### Read All Observations for the Encounter
+
+```
+GET https://cdr.fhirlab.net/fhir/Observation?encounter=Encounter/{enc-id}
+Accept: application/fhir+json
+
+```
+
+```
+curl -s "https://cdr.fhirlab.net/fhir/Observation?encounter=Encounter/{enc-id}" \
+  -H "Accept: application/fhir+json" | jq .
+
+```
+
+##### Read the Task
+
+```
+GET https://cdr.fhirlab.net/fhir/Task/{task-id}
+Accept: application/fhir+json
+
+```
+
+```
+curl -s "https://cdr.fhirlab.net/fhir/Task/{task-id}" \
+  -H "Accept: application/fhir+json" | jq .
+
+```
+
+-------
+
+#### Searching for Referrals
+
+##### Search for Referrals by Patient
+
+```
+GET https://cdr.fhirlab.net/fhir/ServiceRequest?subject=Patient/{patient-id}
+Accept: application/fhir+json
+
+```
+
+```
+curl -s "https://cdr.fhirlab.net/fhir/ServiceRequest?subject=Patient/{patient-id}" \
+  -H "Accept: application/fhir+json" | jq .
+
+```
+
+##### Search for Referrals by Status
+
+```
+GET https://cdr.fhirlab.net/fhir/ServiceRequest?status=active&intent=order
+Accept: application/fhir+json
+
+```
+
+```
+curl -s "https://cdr.fhirlab.net/fhir/ServiceRequest?status=active&intent=order" \
+  -H "Accept: application/fhir+json" | jq .
+
+```
+
+##### Search for Tasks by Status
+
+```
+GET https://cdr.fhirlab.net/fhir/Task?status=requested
+Accept: application/fhir+json
+
+```
+
+```
+curl -s "https://cdr.fhirlab.net/fhir/Task?status=requested" \
+  -H "Accept: application/fhir+json" | jq .
+
+```
+
+##### Search for Tasks by Focus (Referral)
+
+```
+GET https://cdr.fhirlab.net/fhir/Task?focus=ServiceRequest/{sr-id}
+Accept: application/fhir+json
+
+```
+
+```
+curl -s "https://cdr.fhirlab.net/fhir/Task?focus=ServiceRequest/{sr-id}" \
+  -H "Accept: application/fhir+json" | jq .
+
+```
+
+##### Search for Conditions by Patient
+
+```
+GET https://cdr.fhirlab.net/fhir/Condition?subject=Patient/{patient-id}
+Accept: application/fhir+json
+
+```
+
+```
+curl -s "https://cdr.fhirlab.net/fhir/Condition?subject=Patient/{patient-id}" \
+  -H "Accept: application/fhir+json" | jq .
+
+```
+
+##### Common Search Parameters
+
+| | | |
+| :--- | :--- | :--- |
+| ServiceRequest | `subject` | `?subject=Patient/123` |
+| ServiceRequest | `status` | `?status=active` |
+| ServiceRequest | `authored` | `?authored=ge2026-06-18` |
+| Task | `status` | `?status=requested` |
+| Task | `focus` | `?focus=ServiceRequest/456` |
+| Task | `owner` | `?owner=PractitionerRole/789` |
+| Condition | `subject` | `?subject=Patient/123` |
+| Observation | `subject` | `?subject=Patient/123` |
+| Observation | `encounter` | `?encounter=Encounter/789` |
+| Observation | `code` | `?code=http://loinc.org\|85354-9` |
+
+-------
+
+#### Tracing the Workflow — Task State Progression
+
+The transaction creates a ServiceRequest and a Task with `status = requested`. Keep their server-assigned IDs from the transaction response.
+
+1. DRSTMH acknowledges the referral by updating the Task to`received`, then records`accepted`or`rejected`.
+1. If accepted, DRSTMH issues a back referral and completes the forward Task, linking its output to the back-referral ServiceRequest.
+1. KHC records receipt on the separate back-referral Task.
+
+➤ Next: update and track the referral
+
+After submitting, all Task status changes (received, accepted, rejected, completed) and the queries to follow them are on [**Capturing Referral State**](referral-state.md). Read it before updating any Task.
+
+The examples leave `ServiceRequest.status` active; the end-of-referral rule is still open.
+
+-------
+
+#### Complete cURL Commands
+
+These commands submit and inspect the referral for a connectathon test run. Replace `{id}` placeholders with the actual server-assigned IDs from previous responses.
+
+##### 1. Verify Server is Available
+
+```
+GET https://cdr.fhirlab.net/fhir/metadata
+Accept: application/fhir+json
+
+```
+
+```
+curl -s "https://cdr.fhirlab.net/fhir/metadata" \
+  -H "Accept: application/fhir+json" | jq '.software.name'
+
+```
+
+##### 2. Post the Referral Initiation Bundle
+
+```
+POST https://cdr.fhirlab.net/fhir
+Content-Type: application/fhir+json
+Accept: application/fhir+json
+
+```
+
+```
+// Transaction Bundle — 21 entries, submit as a single file.
+  // Master data (entries 1–7): PUT  + identifier → upsert
+// Clinical data   (entries 8–21): POST; ServiceRequest uses conditional create
+// Intra-bundle references use urn:uuid: matching each entry's fullUrl.
+// See "The Transaction Bundle" section above for the complete annotated JSON.
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    // entries 1–7: Patient, 2× Practitioner, 2× Organization, 2× PractitionerRole (PUT)
+    // entries 8–21: ServiceRequest, Encounter, 2× Condition, 6× Observation,
+    //              Procedure, DiagnosticReport, Task, Provenance (POST)
+  ]
+}
+
+```
+
+```
+curl -s -X POST "https://cdr.fhirlab.net/fhir" \
+  -H "Content-Type: application/fhir+json" \
+  -H "Accept: application/fhir+json" \
+  -d @ana-reyes-bundle.json | jq '.entry[].response.location'
+
+```
+
+Save the full bundle JSON from [Bundle-ExampleERefSubmissionBundle.json](Bundle-ExampleERefSubmissionBundle.json) as `ana-reyes-bundle.json`, then run the command above.
+
+##### 3. Read Back Key Resources
+
+```
+# Read Patient
+curl -s "https://cdr.fhirlab.net/fhir/Patient/{patient-id}" \
+  -H "Accept: application/fhir+json" | jq '{id, name: .name[0], gender, birthDate}'
+
+# Read ServiceRequest
+curl -s "https://cdr.fhirlab.net/fhir/ServiceRequest/{sr-id}" \
+  -H "Accept: application/fhir+json" | jq '{id, status, intent, reasonCode}'
+
+# Read Task
+curl -s "https://cdr.fhirlab.net/fhir/Task/{task-id}" \
+  -H "Accept: application/fhir+json" | jq '{id, status, code}'
+
+```
+
+##### 4. Search for All Referrals for This Patient
+
+```
+GET https://cdr.fhirlab.net/fhir/ServiceRequest?subject=Patient/{patient-id}
+Accept: application/fhir+json
+
+```
+
+```
+curl -s "https://cdr.fhirlab.net/fhir/ServiceRequest?subject=Patient/{patient-id}" \
+  -H "Accept: application/fhir+json" | jq '.total'
+
+```
+
+##### 5. Trace the Workflow
+
+Read the Task using the ID from the transaction response:
+
+```
+curl -s "https://cdr.fhirlab.net/fhir/Task/{task-id}" \
+  -H "Accept: application/fhir+json" | jq '{id, status, lastModified}'
+
+```
+
+For updates, see [Capturing Referral State](referral-state.md). To issue the back referral and complete the forward Task, follow the [back-referral tutorial](sample-case-ana-reyes-back-referral.md).
+
+-------
+
+#### Key Takeaways
+
+##### Bundle Structure
+
+* The eReferral initiation Bundle is a **`transaction`** type Bundle — all entries succeed or fail atomically
+* **Master data** (Patient, Practitioner ×2, Organization ×2, PractitionerRole ×2) uses conditional **PUT** — resubmitting the same identifiers updates existing records. Each PractitionerRole has its own facility-scoped identifier.
+* **Clinical data** (ServiceRequest, Encounter, Condition, Observation, Procedure, DiagnosticReport, Task, Provenance) uses **POST** — ServiceRequest uses conditional create by identifier; other clinical entries create new records
+* Intra-Bundle references use **`urn:uuid:`** identifiers matching entry `fullUrl` values
+
+##### Codes and Terminology
+
+* **SNOMED CT** codes are used for clinical findings, procedures, and referral categories — look them up at `https://tx.fhirlab.net/fhir`
+* **LOINC** codes are used for observations and lab panels — each observation profile requires a specific LOINC "magic code"
+* **PSGC** codes are used for geographic addressing (region → province → city → barangay) via PH Core address extensions
+* Vital sign observations are **co-coded** with both LOINC (primary) and SNOMED (secondary) for SNOMED International Edition compatibility
+
+##### PSGC Address Pattern
+
+* Base FHIR address fields (`city`, `state`, `district`) are **replaced** by four named extension slices on the `Address` type
+* Always use `extension[region]`, `extension[province]`, `extension[city-municipality]`, `extension[barangay]` — not the flat fields
+* Only `address.line`, `address.postalCode`, `address.country`, `address.use`, `address.type`, and `address.text` are used directly
+
+##### Workflow Tracing
+
+* The **Task** resource tracks the referral lifecycle: `requested` → `received` → `accepted` → `completed`; rejection is an alternative response
+* Update the existing Task as the referral progresses. See [Capturing Referral State](referral-state.md) for the affected fields and resources
+* The **Provenance** resource captures signature attestation and audit trail
+
+##### Server-Specific Notes
+
+* Use `https://cdr.fhirlab.net/fhir` for REST API operations (CRUD, search, Bundles)
+* Use `https://tx.fhirlab.net/fhir` for terminology operations (`$lookup`, `$validate-code`)
+* PH Core CodeSystems (`PHCW`, `PSOC`) use a `phcore` namespace (`https://fhir.doh.gov.ph/phcore/CodeSystem/...`) served from the ontoserver at `tx.fhirlab.net`
+
+-------
+
+#### Links to Rendered Artifacts
+
+The generated artifact pages in this IG provide the authoritative, rendered view of each profile and example instance referenced in this tutorial.
+
+##### Profiles Used
+
+| | |
+| :--- | :--- |
+| ERefPatient | [StructureDefinition/ERefPatient](StructureDefinition-ereferral-patient.md) |
+| ERefEncounter | [StructureDefinition/ereferral-encounter](StructureDefinition-ereferral-encounter.md) |
+| ERefCondition | [StructureDefinition/ereferral-condition](StructureDefinition-ereferral-condition.md) |
+| ERefObservation | [StructureDefinition/ereferral-observation](StructureDefinition-ereferral-observation.md) |
+| ERefProcedure | [StructureDefinition/ereferral-procedure](StructureDefinition-ereferral-procedure.md) |
+| ERefServiceRequest | [StructureDefinition/ereferral-service-request](StructureDefinition-ereferral-service-request.md) |
+| ERefTask | [StructureDefinition/ereferral-task](StructureDefinition-ereferral-task.md) |
+| ERefProvenance | [StructureDefinition/ereferral-provenance](StructureDefinition-ereferral-provenance.md) |
+| ERefPractitionerRole | [StructureDefinition/ERefPractitionerRole](StructureDefinition-ereferral-practitioner-role.md) |
+
+##### Example Instances Used
+
+| | |
+| :--- | :--- |
+| Submission Bundle (full) | [Bundle/ExampleERefSubmissionBundle](Bundle-ExampleERefSubmissionBundle.md) |
+| Patient — Ana Reyes | [Patient/ExampleERefPatient](Patient-ExampleERefPatient.md) |
+| ServiceRequest | [ServiceRequest/ExampleERefServiceRequest](ServiceRequest-ExampleERefServiceRequest.md) |
+| Encounter | [Encounter/ExampleERefSubmissionEncounter](Encounter-ExampleERefSubmissionEncounter.md) |
+| Condition — Chief Complaint | [Condition/ExampleERefConditionChiefComplaint](Condition-ExampleERefConditionChiefComplaint.md) |
+| Condition — Pre-eclampsia | [Condition/ExampleERefCondition](Condition-ExampleERefCondition.md) |
+| Observation — Blood Pressure | [Observation/ExampleERefObservationBP](Observation-ExampleERefObservationBP.md) |
+| Observation — Heart Rate | [Observation/ExampleERefObservationHR](Observation-ExampleERefObservationHR.md) |
+| Observation — Respiratory Rate | [Observation/ExampleERefObservationRR](Observation-ExampleERefObservationRR.md) |
+| Observation — Oxygen Saturation | [Observation/ExampleERefObservationSpO2](Observation-ExampleERefObservationSpO2.md) |
+| Observation — Temperature | [Observation/ExampleERefObservationTemp](Observation-ExampleERefObservationTemp.md) |
+| Observation — Weight | [Observation/ExampleERefObservationWeight](Observation-ExampleERefObservationWeight.md) |
+| Procedure | [Procedure/ExampleERefProcedureTreatment](Procedure-ExampleERefProcedureTreatment.md) |
+| DiagnosticReport | [DiagnosticReport/ExampleERefDiagnosticReport](DiagnosticReport-ExampleERefDiagnosticReport.md) |
+| Task — Requested | [Task/ExampleERefTaskRequested](Task-ExampleERefTaskRequested.md) |
+| Provenance | [Provenance/ExampleERefProvenanceSubmission](Provenance-ExampleERefProvenanceSubmission.md) |
+| Practitioner — Dr. Villanueva | [Practitioner/ExampleERefPractitionerSubmission](Practitioner-ExampleERefPractitionerSubmission.md) |
+| Practitioner — Dr. Carlos Lim | [Practitioner/ExampleERefPractitionerReceiving](Practitioner-ExampleERefPractitionerReceiving.md) |
+| Organization — KHC | [Organization/ExampleERefOrganizationKaliboHC](Organization-ExampleERefOrganizationKaliboHC.md) |
+| Organization — DRSTMH | [Organization/ExampleERefOrganizationDRSTMH](Organization-ExampleERefOrganizationDRSTMH.md) |
+| PractitionerRole — KHC | [PractitionerRole/ExampleERefPractitionerRoleSubmission](PractitionerRole-ExampleERefPractitionerRoleSubmission.md) |
+| PractitionerRole — DRSTMH | [PractitionerRole/ExampleERefPractitionerRoleReceiving](PractitionerRole-ExampleERefPractitionerRoleReceiving.md) |
+
+##### Source FSH
+
+The FSH source for all examples in this tutorial is in [`input/fsh/examples/ERefInitiatingFacilityBundle.fsh`](https://github.com/ph-ereferral-organization/ph-ereferral/blob/main/input/fsh/examples/ERefInitiatingFacilityBundle.fsh). This is the single source file containing all 20 instance definitions compiled by SUSHI into the FHIR JSON rendered by the IG Publisher.
+

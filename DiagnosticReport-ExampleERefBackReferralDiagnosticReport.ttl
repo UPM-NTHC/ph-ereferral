@@ -1,0 +1,54 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix loinc: <http://loinc.org/rdf#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://fhir.doh.gov.ph/pheref/DiagnosticReport/ExampleERefBackReferralDiagnosticReport> a fhir:DiagnosticReport ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "ExampleERefBackReferralDiagnosticReport"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-diagnostic-report" ;
+       fhir:index 0 ;
+       fhir:link <https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-diagnostic-report>
+     ]
+  ] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: DiagnosticReport ExampleERefBackReferralDiagnosticReport</b></p><a name=\"ExampleERefBackReferralDiagnosticReport\"> </a><a name=\"hcExampleERefBackReferralDiagnosticReport\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-ereferral-diagnostic-report.html\">PH eReferral DiagnosticReport</a></p></div><h2><span title=\"Codes:{http://loinc.org 58410-2}\">CBC panel - Blood by Automated count</span> </h2><table class=\"grid\"><tr><td>Subject</td><td>Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</td></tr><tr><td>Relevant Time</td><td>2026-06-23 06:00:00+0800</td></tr><tr><td>Presented Form</td><td> application/pdf: JVBERi0xLjQKJSBFeGFtcGxlIENCQyBy...</td></tr></table><p><b>Report Details</b></p><p>Hemoglobin 105 g/L, platelets 182 x10^9/L. Mild postpartum anemia; platelets normal.</p></div>"
+  ] ;
+  fhir:DiagnosticReport.status [ fhir:value "final"] ;
+  fhir:DiagnosticReport.code [
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       a loinc:58410-2 ;
+       fhir:Coding.system [ fhir:value "http://loinc.org" ] ;
+       fhir:Coding.code [ fhir:value "58410-2" ] ;
+       fhir:Coding.display [ fhir:value "CBC panel - Blood by Automated count" ]
+     ]
+  ] ;
+  fhir:DiagnosticReport.subject [
+     fhir:Reference.reference [ fhir:value "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542" ]
+  ] ;
+  fhir:DiagnosticReport.encounter [
+     fhir:Reference.reference [ fhir:value "urn:uuid:51f71c33-07d3-4f96-98cb-8ad15703ad8a" ]
+  ] ;
+  fhir:DiagnosticReport.effectiveDateTime [ fhir:value "2026-06-23T06:00:00+08:00"^^xsd:dateTime] ;
+  fhir:DiagnosticReport.conclusion [ fhir:value "Hemoglobin 105 g/L, platelets 182 x10^9/L. Mild postpartum anemia; platelets normal."] ;
+  fhir:DiagnosticReport.presentedForm [
+     fhir:index 0 ;
+     fhir:Attachment.contentType [ fhir:value "application/pdf" ] ;
+     fhir:Attachment.data [ fhir:value "JVBERi0xLjQKJSBFeGFtcGxlIENCQyByZXBvcnQK"^^xsd:base64Binary ] ;
+     fhir:Attachment.title [ fhir:value "CBC Results — DRSTMH, 23 June 2026" ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://fhir.doh.gov.ph/pheref/DiagnosticReport/ExampleERefBackReferralDiagnosticReport.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

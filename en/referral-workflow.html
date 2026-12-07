@@ -1,0 +1,649 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Referral Workflow - PH eReferral Implementation Guide v0.2.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<style>
+.ph-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+
+.ph-table {
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.95em;
+  box-shadow: 0 1px 3px rgba(0,0,0,1);
+}
+
+.ph-table table {
+  width: 100%;
+  }
+
+.ph-table thead {
+  display: table-header-group;
+}
+
+.ph-table th {
+  background-color: #555555;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 10px 14px;
+  text-align: left;
+  border: 1px solid #444444;
+}
+
+.ph-table td {
+  padding: 8px 14px;
+  border: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+.ph-table tbody tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+.ph-table tbody tr:nth-child(even) {
+  background-color: #f7fafc;
+}
+
+.ph-table tbody tr:hover {
+  background-color: #ebf8ff;
+  transition: background-color 0.2s ease;
+}
+
+.ph-table td code {
+  background-color: #edf2f7;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+</style>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"9"}
+    h3,h4,h5,h6{--heading-prefix:"9"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">PH eReferral Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">0.2.0 - ci-build
+
+
+
+  <img alt="Philippines flag" src="../assets/images/phl.svg" height="16" title="Philippines"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Implementation
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="sample-case-ana-reyes.html">Submit a Forward Referral (Ana Reyes)</a>
+      </li>
+      <li>
+        <a href="sample-case-ana-reyes-back-referral.html">Submit a Back Referral (Ana Reyes)</a>
+      </li>
+      <li>
+        <a href="referral-state.html">Capturing Referral State</a>
+      </li>
+      <li>
+        <a href="connectathon-readiness.html">Connectathon Readiness</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Guidance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="who-smart-l1.html">WHO SMART L1 Basis</a>
+      </li>
+      <li>
+        <a href="referral-workflow.html">Referral Workflow</a>
+      </li>
+      <li>
+        <a href="logical-information-model.html">Logical Information Model</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="artifacts.html">Artifacts Summary</a>
+      </li>
+      <li>
+        <a href="toc.html">Table of Contents</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">References
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="data-dictionary.html">Data Dictionary</a>
+      </li>
+      <li>
+        <a href="references.html">Source Documents</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Release and Review
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="v01-scope.html">Scope and Release Notes</a>
+      </li>
+      <li>
+        <a href="coverage-map.html">Coverage Map</a>
+      </li>
+      <li>
+        <a href="decision-log.html">Decision Log</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Referral Workflow</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">PH eReferral Implementation Guide - Local Development build (v0.2.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://fhir.doh.gov.ph/pheref/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>Referral Workflow</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div>
+<!-- do not remove - needed to prevent Jekyll from adding a p tag to any non block level element in the markdown.-->
+</div>
+<h3 id="referral-workflow-narrative-and-state-model">Referral Workflow Narrative and State Model</h3>
+
+<h4 id="purpose-and-scope">Purpose and Scope</h4>
+
+<p>This page is informative implementation guidance for the v0.2 draft.</p>
+
+<p>This page describes the minimum viable referral workflow for PH eReferral v0.2. It covers the complete referral loop: the <strong>forward referral</strong> from an initiating facility to a receiving facility, and the <strong>back referral</strong> from the receiving facility to the referring (or another destination) facility after the patient is discharged. It is intended for early implementation, validation, and connectathon-style testing so that implementers can exercise a shared baseline workflow while the broader clinical, operational, and policy decisions continue to mature.</p>
+
+<p>This workflow is not a production policy implementation unless it is formally endorsed by the appropriate clinical, technical, and program owners. It is a testable implementation narrative for the current IG draft.</p>
+
+<p>The minimum path on this page is separated from policy and background material. The workflow tables below are the concrete path expected to be usable for v0.2 authoring and testing; the policy references explain the context and should not, by themselves, be treated as additional test steps.</p>
+
+<p>For v0.2, the workflow focuses on:</p>
+
+<ul>
+  <li>creating a referral request from an initiating facility;</li>
+  <li>sending the referral request to an intended receiving facility or service;</li>
+  <li>tracking that referral through receipt, review, outcome, and closure;</li>
+  <li>issuing a back referral at discharge with the discharge summary, medications, and follow-up instructions;</li>
+  <li>recording receipt of the back referral at the destination facility, which closes the referral loop;</li>
+  <li>demonstrating the workflow with the current eReferral request and task records, and the included examples.</li>
+</ul>
+
+<p>The following topics are deferred or not fully resolved in this v0.2 workflow narrative:</p>
+
+<ul>
+  <li>non-response and service-level agreement handling;</li>
+  <li>full attachment and security handling;</li>
+  <li>final facility and network identification rules;</li>
+  <li>the professional signature on the back referral form (BREF-07 is still under TDG review).</li>
+</ul>
+
+<h4 id="policy-and-narrative-basis">Policy and Narrative Basis</h4>
+
+<p>This workflow is grounded in the same national policy context summarized on the <a href="who-smart-l1.html">WHO SMART Guidelines L1 Basis</a> page:</p>
+
+<ul>
+  <li><a href="https://drive.google.com/file/d/1Uri9Iov3YPw3rc3AidV6dXjv8y_W7ydr/view">DOH Administrative Order No. 2020-0019</a>, <em>Guidelines on the Service Delivery Design of Health Care Provider Networks</em>, describes the HCPN context in which referral coordination and service delivery operate, and calls for a uniform referral form and a back-referral form with follow-up and home instructions.</li>
+  <li><a href="https://law.upd.edu.ph/wp-content/uploads/2020/06/DOH-AO-No-2020-0024.pdf">DOH Administrative Order No. 2020-0024</a>, <em>Primary Care Policy Framework and Sectoral Strategies</em>, clarifies the primary care role as navigator, coordinator, and continuing point of contact, and emphasizes continuity and coordination of care.</li>
+  <li><a href="https://law.upd.edu.ph/wp-content/uploads/2020/05/DOH-AO-No_2020-0021.pdf">DOH Administrative Order No. 2020-0021</a>, <em>Guidelines on Integration of the Local Health Systems into Province-wide and City-wide Health Systems (P/CWHS)</em>, situates HCPNs and PCPNs within integrated local health-system delivery and includes two-way referrals, patient navigation, records access, and digital technologies for health.</li>
+</ul>
+
+<p>These references inform the workflow scope, especially the emphasis on two-way referral, coordinated care, patient navigation, and records exchange. The v0.2 workflow still remains a draft implementation path until formally endorsed.</p>
+
+<h4 id="minimum-viable-workflow-diagram">Minimum Viable Workflow Diagram</h4>
+
+<p>The following diagram is the Clinical Design Group (CDG) minimum viable workflow for the complete referral loop, including back referral.</p>
+
+<div class="ph-scroll">
+
+  <p><img src="complete-referral-workflow.png" alt="Complete minimum viable referral workflow with back referral" /></p>
+
+</div>
+
+<p>The diagram uses the lanes <code class="language-plaintext highlighter-rouge">Initiator</code>, <code class="language-plaintext highlighter-rouge">Receiving Service</code>, and <code class="language-plaintext highlighter-rouge">Recipient</code>. The <code class="language-plaintext highlighter-rouge">Accept</code> and <code class="language-plaintext highlighter-rouge">Reject</code> labels shown in the decision point map to the receiving-facility response terms resolved in <a href="https://github.com/ph-ereferral-organization/ph-ereferral/issues/47">Issue #47</a> by <a href="https://github.com/ph-ereferral-organization/ph-ereferral/pull/84">PR #84</a>: <code class="language-plaintext highlighter-rouge">received</code>, <code class="language-plaintext highlighter-rouge">accepted</code>, <code class="language-plaintext highlighter-rouge">rejected</code>, and <code class="language-plaintext highlighter-rouge">referred-onward</code>. In this IG, <code class="language-plaintext highlighter-rouge">rejected</code> is limited to cases where the receiving facility cannot take the case and no onward facility is identified in the same response; capacity-full rerouting is represented as <code class="language-plaintext highlighter-rouge">referred-onward</code>.</p>
+
+<p>The back referral steps run along the <code class="language-plaintext highlighter-rouge">Recipient</code> lane, from <code class="language-plaintext highlighter-rouge">Decide to discharge patient</code> to <code class="language-plaintext highlighter-rouge">Record back referral in the registry</code>, and end in the <code class="language-plaintext highlighter-rouge">Initiator</code> lane at <code class="language-plaintext highlighter-rouge">Receive back referral form</code>. The earlier v0.1 forward-only diagram is kept at <a href="minimum-viable-workflow.png">minimum-viable-workflow.png</a> for reference.</p>
+
+<h4 id="actors-and-systems">Actors and Systems</h4>
+
+<div class="ph-table">
+
+  <table>
+    <thead>
+      <tr>
+        <th>Actor or system</th>
+        <th>Minimum v0.2 role</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Referring facility / initiating facility</td>
+        <td>Assesses the patient, creates the referral request, and sends it to a receiving facility or service. Usually also the destination of the back referral.</td>
+      </tr>
+      <tr>
+        <td>Referring practitioner</td>
+        <td>Acts as the requester for the referral and provides the clinical reason and supporting information.</td>
+      </tr>
+      <tr>
+        <td>Receiving facility / receiving service</td>
+        <td>Receives and evaluates the referral, then records the receiving-facility outcome or update. Returns the patient with a back referral after discharge.</td>
+      </tr>
+      <tr>
+        <td>Recipient / receiving clinician or team</td>
+        <td>Performs clinical triage or review, treats the patient, decides on discharge, and completes the back referral form.</td>
+      </tr>
+      <tr>
+        <td>Attending physician</td>
+        <td>The receiving-facility clinician who signs off the back referral (BREF-04, BREF-05). Recorded as the back referral <code class="language-plaintext highlighter-rouge">requester</code> and as the <code class="language-plaintext highlighter-rouge">ATND</code> participant of the receiving-facility encounter.</td>
+      </tr>
+      <tr>
+        <td>Destination facility</td>
+        <td>The facility the patient is returned to (BREF-11). Normally the referring facility, but may be another primary care provider, such as a YAKAP provider.</td>
+      </tr>
+      <tr>
+        <td>Care navigator</td>
+        <td>May be assigned to coordinate the referral when the local workflow includes this role.</td>
+      </tr>
+      <tr>
+        <td>Referral management system / FHIR server / exchange layer</td>
+        <td>Stores, exchanges, and updates the electronic records used to represent the referral request and workflow state.</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<h4 id="forward-referral-steps">Forward Referral Steps</h4>
+
+<div class="ph-table">
+
+  <table>
+    <thead>
+      <tr>
+        <th>Step</th>
+        <th>Workflow activity</th>
+        <th>FHIR traceability</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Patient arrives and presents with a complaint or problem.</td>
+        <td>Patient demographics are captured and linked to the referral request.</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Initiator assesses the patient condition and determines whether referral criteria are satisfied.</td>
+        <td>Relevant clinical context may be captured as supporting information and linked to the referral request.</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>If referral criteria are not satisfied, the workflow ends.</td>
+        <td>No eReferral request record is required.</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>If referral criteria are satisfied, initiator discusses referral and next steps with the patient, including consent where applicable.</td>
+        <td>Consent capture is not profiled. Any consent-related detail should be handled by local policy or a future profile decision.</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>Initiator creates the referral request and attaches clinical summary or notes.</td>
+        <td>Create an <a href="StructureDefinition-ereferral-service-request.html">PH eReferral ServiceRequest</a> with status, intent, patient, requester, performer, date authored, priority, reason, supporting information, and notes as applicable.</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>Initiator reviews candidate receiving facilities and sends the referral.</td>
+        <td>The referral request identifies the intended receiving facility, service, practitioner role, or navigator pattern used by the implementation.</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td>Receiving service receives, registers, or logs the referral and performs referral evaluation.</td>
+        <td>Create or update the <a href="StructureDefinition-ereferral-task.html">PH eReferral Task</a> so it references the request (<code class="language-plaintext highlighter-rouge">Task.focus</code>) and reflects the current workflow state.</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td>Receiving service records the receiving-facility decision or outcome.</td>
+        <td>Record the outcome using the receiving-response terminology: <code class="language-plaintext highlighter-rouge">received</code>, <code class="language-plaintext highlighter-rouge">accepted</code>, <code class="language-plaintext highlighter-rouge">rejected</code>, or <code class="language-plaintext highlighter-rouge">referred-onward</code>.</td>
+      </tr>
+      <tr>
+        <td>9</td>
+        <td>If the referral is accepted, route for clinical triage or review by the recipient and send updates to the sender.</td>
+        <td>The Task shows who is assigned (<code class="language-plaintext highlighter-rouge">owner</code>), when it was last updated (<code class="language-plaintext highlighter-rouge">lastModified</code>), notes, and resulting information.</td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td>Recipient treats the patient.</td>
+        <td>Create an <a href="StructureDefinition-ereferral-back-referral-encounter.html">PH eReferral Back Referral Encounter</a> for the stay at the receiving facility, with <code class="language-plaintext highlighter-rouge">Encounter.basedOn</code> pointing to the forward referral.</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<h4 id="back-referral-steps">Back Referral Steps</h4>
+
+<p>The back referral steps follow the CDG Back Referral Data Dictionary (BREF-01 to BREF-34). Only rows marked "Final for IG Dev" are profiled; see the <a href="decision-log.html">Decision Log</a> for rejected and in-review rows.</p>
+
+<div class="ph-table">
+
+  <table>
+    <thead>
+      <tr>
+        <th>Step</th>
+        <th>Workflow activity</th>
+        <th>BREF rows</th>
+        <th>FHIR traceability</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>11</td>
+        <td>Decide to discharge the patient.</td>
+        <td>BREF-01, BREF-02</td>
+        <td>Set <code class="language-plaintext highlighter-rouge">Encounter.period.start</code> (admission) and <code class="language-plaintext highlighter-rouge">Encounter.period.end</code> (discharge) on the <a href="StructureDefinition-ereferral-back-referral-encounter.html">PH eReferral Back Referral Encounter</a> and set <code class="language-plaintext highlighter-rouge">status = finished</code>.</td>
+      </tr>
+      <tr>
+        <td>12</td>
+        <td>Fill out the back referral form.</td>
+        <td>BREF-04 to BREF-28</td>
+        <td>Create an <a href="StructureDefinition-ereferral-back-referral-service-request.html">PH eReferral Back Referral ServiceRequest</a> with <code class="language-plaintext highlighter-rouge">basedOn</code> = forward referral, <code class="language-plaintext highlighter-rouge">requester</code> = attending physician role, <code class="language-plaintext highlighter-rouge">performer</code> = destination facility, <code class="language-plaintext highlighter-rouge">reasonReference</code> = final diagnosis, and <code class="language-plaintext highlighter-rouge">supportingInfo</code> = physical exam, initial impression, management, tests, discharge medications, and treatment regimen.</td>
+      </tr>
+      <tr>
+        <td>13</td>
+        <td>Instruct the patient about follow-up.</td>
+        <td>BREF-22, BREF-29 to BREF-31</td>
+        <td>Write recommendations, home instructions, the follow-up visit date, and the follow-up facility in <code class="language-plaintext highlighter-rouge">ServiceRequest.patientInstruction</code>.</td>
+      </tr>
+      <tr>
+        <td>14</td>
+        <td>Send the patient home with the back referral form.</td>
+        <td>(BREF-32 rejected)</td>
+        <td>No FHIR record is required. The printed form is generated from the back referral ServiceRequest.</td>
+      </tr>
+      <tr>
+        <td>15</td>
+        <td>Record the back referral in the registry.</td>
+        <td>BREF-14, BREF-33</td>
+        <td><code class="language-plaintext highlighter-rouge">ServiceRequest.authoredOn</code> records when the back referral was issued and logged. Create an <a href="StructureDefinition-ereferral-task.html">PH eReferral Task</a> with <code class="language-plaintext highlighter-rouge">code = back-referral</code>, <code class="language-plaintext highlighter-rouge">status = requested</code>, <code class="language-plaintext highlighter-rouge">focus</code> = back referral, and <code class="language-plaintext highlighter-rouge">owner</code> = destination facility. Close the forward referral Task: <code class="language-plaintext highlighter-rouge">status = completed</code>, <code class="language-plaintext highlighter-rouge">output.type = back-referral</code>, <code class="language-plaintext highlighter-rouge">output.valueReference</code> = back referral.</td>
+      </tr>
+      <tr>
+        <td>16</td>
+        <td>Receive the back referral form at the destination facility.</td>
+        <td>BREF-34</td>
+        <td>Update the back referral Task to <code class="language-plaintext highlighter-rouge">status = received</code>. <code class="language-plaintext highlighter-rouge">Task.lastModified</code> is the date received. This closes the referral loop.</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<h5 id="how-the-loop-links-together">How the loop links together</h5>
+
+<div class="ph-table">
+
+  <table>
+    <thead>
+      <tr>
+        <th>From</th>
+        <th>Element</th>
+        <th>To</th>
+        <th>Meaning</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Back referral ServiceRequest</td>
+        <td><code class="language-plaintext highlighter-rouge">basedOn</code></td>
+        <td>Forward referral ServiceRequest</td>
+        <td>This back referral answers that referral.</td>
+      </tr>
+      <tr>
+        <td>Back referral Encounter</td>
+        <td><code class="language-plaintext highlighter-rouge">basedOn</code></td>
+        <td>Forward referral ServiceRequest</td>
+        <td>The receiving-facility stay was the result of that referral.</td>
+      </tr>
+      <tr>
+        <td>Back referral ServiceRequest</td>
+        <td><code class="language-plaintext highlighter-rouge">encounter</code></td>
+        <td>Back referral Encounter</td>
+        <td>Admission and discharge dates for the back referral.</td>
+      </tr>
+      <tr>
+        <td>Forward referral Task</td>
+        <td><code class="language-plaintext highlighter-rouge">output.valueReference</code></td>
+        <td>Back referral ServiceRequest</td>
+        <td>The forward referral was closed by this back referral.</td>
+      </tr>
+      <tr>
+        <td>Back referral Task</td>
+        <td><code class="language-plaintext highlighter-rouge">focus</code></td>
+        <td>Back referral ServiceRequest</td>
+        <td>Tracks delivery and receipt of the back referral.</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<p>A destination facility can find back referrals for its own referrals with <code class="language-plaintext highlighter-rouge">GET ServiceRequest?based-on=ServiceRequest/{id}</code> or <code class="language-plaintext highlighter-rouge">GET Task?code=https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow|back-referral&amp;owner=Organization/{id}</code>. Actual search support belongs in the server CapabilityStatement.</p>
+
+<p>For which side writes each Task state and how to query it, see <a href="referral-state.html">Capturing Referral State</a>.</p>
+
+<h4 id="known-limitations">Known Limitations</h4>
+
+<p>This workflow page intentionally documents unresolved areas rather than silently making them normative.</p>
+
+<ul>
+  <li>The back referral professional signature (BREF-07) is under TDG review; the examples record authorship with Provenance but carry no signature.</li>
+  <li><code class="language-plaintext highlighter-rouge">ServiceRequest.patientInstruction</code> is a single string in FHIR R4, so follow-up date and facility (BREF-30, BREF-31) are carried as text, not as discrete elements.</li>
+  <li>Attachment and security handling are not fully resolved in the current workflow narrative.</li>
+  <li>Facility and network identification rules are not finalized here. See <a href="https://github.com/ph-ereferral-organization/ph-ereferral/issues/4">Issue #4</a> for the facility identification discussion.</li>
+  <li>Transport behavior is not defined by this page; implementations may use a referral management system, shared server, or exchange layer pattern agreed for the test event.</li>
+  <li>Receiving-facility response terms are defined for testing, but production policy endorsement remains outside this informative page.</li>
+  <li>Hypertensive Emergency Referral wording is pending terminology sync in <a href="https://github.com/ph-ereferral-organization/ph-ereferral/issues/41">Issue #41</a>.</li>
+  <li>Consent and candidate receiving-facility selection rules are not fully specified.</li>
+  <li>Non-response and SLA handling are deferred.</li>
+  <li>Implementers should not infer production policy requirements from this page without formal endorsement.</li>
+</ul>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2025+ <a style="color:var(--footer-hyperlink-text-color)" href="https://github.com/UP-Manila-SILab">SILab CoP IG Accelerator (eReferral)</a>.  
+          Package fhir.ph.ereferral#0.2.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-07 08:44:00 +0000">
+    2026-12-07
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">QA Report</a>
+                 
+                
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

@@ -1,0 +1,809 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Referral State - PH eReferral Implementation Guide v0.2.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<style>
+.ph-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+
+.ph-table {
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.95em;
+  box-shadow: 0 1px 3px rgba(0,0,0,1);
+}
+
+.ph-table table {
+  width: 100%;
+  }
+
+.ph-table thead {
+  display: table-header-group;
+}
+
+.ph-table th {
+  background-color: #555555;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 10px 14px;
+  text-align: left;
+  border: 1px solid #444444;
+}
+
+.ph-table td {
+  padding: 8px 14px;
+  border: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+.ph-table tbody tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+.ph-table tbody tr:nth-child(even) {
+  background-color: #f7fafc;
+}
+
+.ph-table tbody tr:hover {
+  background-color: #ebf8ff;
+  transition: background-color 0.2s ease;
+}
+
+.ph-table td code {
+  background-color: #edf2f7;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+</style>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"8"}
+    h3,h4,h5,h6{--heading-prefix:"8"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">PH eReferral Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">0.2.0 - ci-build
+
+
+
+  <img alt="Philippines flag" src="../assets/images/phl.svg" height="16" title="Philippines"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Implementation
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="sample-case-ana-reyes.html">Submit a Forward Referral (Ana Reyes)</a>
+      </li>
+      <li>
+        <a href="sample-case-ana-reyes-back-referral.html">Submit a Back Referral (Ana Reyes)</a>
+      </li>
+      <li>
+        <a href="referral-state.html">Capturing Referral State</a>
+      </li>
+      <li>
+        <a href="connectathon-readiness.html">Connectathon Readiness</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Guidance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="who-smart-l1.html">WHO SMART L1 Basis</a>
+      </li>
+      <li>
+        <a href="referral-workflow.html">Referral Workflow</a>
+      </li>
+      <li>
+        <a href="logical-information-model.html">Logical Information Model</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="artifacts.html">Artifacts Summary</a>
+      </li>
+      <li>
+        <a href="toc.html">Table of Contents</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">References
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="data-dictionary.html">Data Dictionary</a>
+      </li>
+      <li>
+        <a href="references.html">Source Documents</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Release and Review
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="v01-scope.html">Scope and Release Notes</a>
+      </li>
+      <li>
+        <a href="coverage-map.html">Coverage Map</a>
+      </li>
+      <li>
+        <a href="decision-log.html">Decision Log</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Referral State</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">PH eReferral Implementation Guide - Local Development build (v0.2.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://fhir.doh.gov.ph/pheref/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>Referral State</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div>
+<!-- do not remove - needed to prevent Jekyll from adding a p tag to any non block level element in the markdown.-->
+</div>
+<h3 id="capturing-referral-state">Capturing Referral State</h3>
+
+<h4 id="purpose">Purpose</h4>
+
+<p>The <a href="StructureDefinition-ereferral-task.html">PH eReferral Task</a> carries the referral's changing receiving state, while the <a href="StructureDefinition-ereferral-service-request.html">PH eReferral ServiceRequest</a> carries the fixed requesting data. The data dictionary states (NOTE-2):</p>
+
+<blockquote>
+  <p>All Requesting data is represented by ServiceRequest. These are data elements that remain fixed throughout the referral process (the "root" of the referral). For example: Referring Practitioner, Initiating Facility, Reason for referral. Once established, these values do not change as the referral progresses. All Receiving data is represented by a Task. These are data elements that are moving/dynamic – may change as the referral is acted upon. For example: Receiving facility, care navigator, time called. Acceptance or rejection of the referral may change these values.</p>
+</blockquote>
+
+<p><code class="language-plaintext highlighter-rouge">ServiceRequest.status</code> remains <code class="language-plaintext highlighter-rouge">active</code> in the examples; an end-of-referral rule is not yet defined (<a href="https://github.com/UPM-NTHC/ph-ereferral/issues/187">#187</a>).</p>
+
+<h4 id="who-writes-what">Who writes what</h4>
+
+<!-- markdownlint-disable MD013 MD033 -->
+
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rs-who-title rs-who-desc" width="100%" viewBox="0 0 1500 465" preserveAspectRatio="xMidYMin meet">
+  <title id="rs-who-title">Who writes each referral Task state</title>
+  <desc id="rs-who-desc">The referring facility sends the referral. The receiving facility acknowledges, responds, and, after acceptance, closes the forward referral with a back referral. The destination facility receives the back referral. Rejection is an alternative response.</desc>
+  <defs>
+    <style>
+      .rs-who-box { fill: #eef4fb; stroke: #2f5f8f; stroke-width: 2; rx: 8; }
+      .rs-who-lane { stroke: #8894a0; stroke-width: 2; }
+      .rs-who-arrow { stroke: #2f4050; stroke-width: 2.4; marker-end: url(#rs-who-arrow); fill: none; }
+      .rs-who-text { font-family: Arial, sans-serif; font-size: 18px; fill: #1b1f24; }
+      .rs-who-small { font-family: Arial, sans-serif; font-size: 14px; fill: #1b1f24; }
+      .rs-who-note { font-family: Arial, sans-serif; font-size: 13px; fill: #44515f; }
+    </style>
+    <marker id="rs-who-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2f4050" />
+    </marker>
+  </defs>
+  <text x="300" y="28" text-anchor="middle" class="rs-who-small">Send referral</text>
+  <text x="550" y="28" text-anchor="middle" class="rs-who-small">Receive / acknowledge</text>
+  <text x="800" y="28" text-anchor="middle" class="rs-who-small">Respond</text>
+  <text x="1050" y="20" text-anchor="middle" class="rs-who-small"><tspan x="1050">Close forward referral</tspan><tspan x="1050" dy="18">with back referral</tspan></text>
+  <text x="1300" y="28" text-anchor="middle" class="rs-who-small">Receive back referral</text>
+  <line x1="175" y1="55" x2="1450" y2="55" class="rs-who-lane" />
+  <line x1="175" y1="155" x2="1450" y2="155" class="rs-who-lane" />
+  <line x1="175" y1="270" x2="1450" y2="270" class="rs-who-lane" />
+  <line x1="175" y1="370" x2="1450" y2="370" class="rs-who-lane" />
+  <text x="10" y="110" class="rs-who-small">Referring facility</text>
+  <text x="10" y="215" class="rs-who-small">Receiving facility</text>
+  <text x="10" y="325" class="rs-who-small">Destination facility</text>
+  <rect x="200" y="75" width="200" height="60" class="rs-who-box" />
+  <text x="300" y="100" text-anchor="middle" class="rs-who-small"><tspan x="300">POST Bundle</tspan><tspan x="300" dy="18">Task → requested</tspan></text>
+  <rect x="450" y="182" width="200" height="60" class="rs-who-box" />
+  <text x="550" y="207" text-anchor="middle" class="rs-who-small"><tspan x="550">PUT Task</tspan><tspan x="550" dy="18">→ received</tspan></text>
+  <rect x="700" y="182" width="200" height="60" class="rs-who-box" />
+  <text x="800" y="207" text-anchor="middle" class="rs-who-small"><tspan x="800">PUT Task</tspan><tspan x="800" dy="18">→ accepted / rejected</tspan></text>
+  <rect x="950" y="175" width="200" height="75" class="rs-who-box" />
+  <text x="1050" y="197" text-anchor="middle" class="rs-who-small"><tspan x="1050">POST back SR + Task</tspan><tspan x="1050" dy="18">back Task → requested</tspan><tspan x="1050" dy="18">forward Task → completed</tspan></text>
+  <rect x="1200" y="290" width="200" height="60" class="rs-who-box" />
+  <text x="1300" y="315" text-anchor="middle" class="rs-who-small"><tspan x="1300">PUT back Task</tspan><tspan x="1300" dy="18">→ received</tspan></text>
+  <path d="M400 120 L450 190" class="rs-who-arrow" />
+  <path d="M650 212 L700 212" class="rs-who-arrow" />
+  <path d="M900 212 L950 212" class="rs-who-arrow" />
+  <text x="925" y="260" text-anchor="middle" class="rs-who-note">accepted</text>
+  <path d="M1150 235 L1200 305" class="rs-who-arrow" />
+  <text x="300" y="400" text-anchor="middle" class="rs-who-note">REF-13 / REF-15</text>
+  <text x="550" y="400" text-anchor="middle" class="rs-who-note">REF-17</text>
+  <text x="800" y="400" text-anchor="middle" class="rs-who-note">NOTE-1 / REF-18</text>
+  <text x="1050" y="400" text-anchor="middle" class="rs-who-note">BREF-14 / BREF-33 + D-009</text>
+  <text x="1300" y="400" text-anchor="middle" class="rs-who-note">BREF-34</text>
+</svg>
+
+<!-- markdownlint-enable MD013 MD033 -->
+
+<div class="ph-table">
+
+  <table>
+    <thead>
+      <tr>
+        <th>Step</th>
+        <th>Data dictionary row</th>
+        <th>Who writes</th>
+        <th>What changes</th>
+        <th>FHIR element(s)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Send referral</td>
+        <td>REF-13, REF-15</td>
+        <td>Referring facility</td>
+        <td>Create the ServiceRequest and a Task with <code class="language-plaintext highlighter-rouge">status = requested</code>, <code class="language-plaintext highlighter-rouge">focus</code> referencing the ServiceRequest, and <code class="language-plaintext highlighter-rouge">owner</code> referencing the receiving PractitionerRole.</td>
+        <td><code class="language-plaintext highlighter-rouge">ServiceRequest.authoredOn</code> (REF-13), <code class="language-plaintext highlighter-rouge">Task.authoredOn</code> (REF-15)</td>
+      </tr>
+      <tr>
+        <td>Receive / acknowledge</td>
+        <td>REF-17</td>
+        <td>Receiving facility</td>
+        <td>Change Task status from <code class="language-plaintext highlighter-rouge">requested</code> to <code class="language-plaintext highlighter-rouge">received</code>.</td>
+        <td><code class="language-plaintext highlighter-rouge">Task.status</code>, <code class="language-plaintext highlighter-rouge">Task.lastModified</code></td>
+      </tr>
+      <tr>
+        <td>Respond</td>
+        <td>NOTE-1, REF-18</td>
+        <td>Receiving facility</td>
+        <td>Accept: <code class="language-plaintext highlighter-rouge">accepted</code>; forward to another facility: <code class="language-plaintext highlighter-rouge">rejected</code> (REF-18, Action Point Forwarded); return or reject: <code class="language-plaintext highlighter-rouge">rejected</code>.</td>
+        <td><code class="language-plaintext highlighter-rouge">Task.status</code>, <code class="language-plaintext highlighter-rouge">Task.statusReason</code>, <code class="language-plaintext highlighter-rouge">Task.businessStatus</code></td>
+      </tr>
+      <tr>
+        <td>Close forward referral with back referral</td>
+        <td>BREF-14, BREF-33 (date); linkage per <a href="decision-log.html">D-009</a></td>
+        <td>Receiving facility</td>
+        <td>Create the back-referral ServiceRequest with <code class="language-plaintext highlighter-rouge">basedOn</code> referencing the forward ServiceRequest, and a back-referral Task with <code class="language-plaintext highlighter-rouge">status = requested</code>. <code class="language-plaintext highlighter-rouge">basedOn</code> references the forward referral by identifier. Set the forward Task to <code class="language-plaintext highlighter-rouge">completed</code> with <code class="language-plaintext highlighter-rouge">output</code> referencing the back-referral ServiceRequest.</td>
+        <td><code class="language-plaintext highlighter-rouge">ServiceRequest.authoredOn</code> (BREF-14, BREF-33), <code class="language-plaintext highlighter-rouge">ServiceRequest.basedOn</code>, <code class="language-plaintext highlighter-rouge">Task.code</code>, <code class="language-plaintext highlighter-rouge">Task.status</code>, <code class="language-plaintext highlighter-rouge">Task.focus</code>, <code class="language-plaintext highlighter-rouge">Task.output</code></td>
+      </tr>
+      <tr>
+        <td>Receive back referral</td>
+        <td>BREF-34</td>
+        <td>Destination facility</td>
+        <td>Change the back-referral Task from <code class="language-plaintext highlighter-rouge">requested</code> to <code class="language-plaintext highlighter-rouge">received</code>; set <code class="language-plaintext highlighter-rouge">lastModified</code> to the date received.</td>
+        <td><code class="language-plaintext highlighter-rouge">Task.status</code>, <code class="language-plaintext highlighter-rouge">Task.lastModified</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<p>The current examples set <code class="language-plaintext highlighter-rouge">Task.owner</code> when the referral is created, while the <a href="connectathon-readiness.html">Connectathon Readiness</a> page says the owner is assigned when the referral is received. This difference is tracked in <a href="https://github.com/UPM-NTHC/ph-ereferral/issues/189">#189</a>.</p>
+
+<p><code class="language-plaintext highlighter-rouge">Task.businessStatus</code> codes (<code class="language-plaintext highlighter-rouge">received</code>, <code class="language-plaintext highlighter-rouge">accepted</code>, <code class="language-plaintext highlighter-rouge">rejected</code>, <code class="language-plaintext highlighter-rouge">referred-onward</code>), <code class="language-plaintext highlighter-rouge">Task.statusReason</code> (including <code class="language-plaintext highlighter-rouge">capacity-full</code>), and <code class="language-plaintext highlighter-rouge">Task.output</code> are used in the existing guide examples but have no data dictionary rows yet; alignment is tracked in <a href="https://github.com/UPM-NTHC/ph-ereferral/issues/189">#189</a>.</p>
+
+<h4 id="status-map">Status map</h4>
+
+<!-- markdownlint-disable MD013 MD033 -->
+
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rs-status-title rs-status-desc" width="100%" viewBox="0 0 1180 320" preserveAspectRatio="xMidYMin meet">
+  <title id="rs-status-title">Forward and back-referral Task status map</title>
+  <desc id="rs-status-desc">The forward Task moves from requested to received, then either accepted and completed with output to the back-referral ServiceRequest, or rejected when forwarded or returned. The back-referral Task moves from requested to received.</desc>
+  <defs>
+    <style>
+      .rs-status-box { fill: #eef4fb; stroke: #2f5f8f; stroke-width: 2; rx: 8; }
+      .rs-status-end { fill: #eef4fb; stroke: #2f5f8f; stroke-width: 4; rx: 8; }
+      .rs-status-arrow { stroke: #2f4050; stroke-width: 2.4; marker-end: url(#rs-status-arrow); fill: none; }
+      .rs-status-text { font-family: Arial, sans-serif; font-size: 18px; fill: #1b1f24; }
+      .rs-status-small { font-family: Arial, sans-serif; font-size: 14px; fill: #1b1f24; }
+      .rs-status-note { font-family: Arial, sans-serif; font-size: 13px; fill: #44515f; }
+    </style>
+    <marker id="rs-status-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2f4050" />
+    </marker>
+  </defs>
+  <text x="30" y="30" class="rs-status-small">Forward Task</text>
+  <rect x="30" y="45" width="180" height="58" class="rs-status-box" />
+  <rect x="300" y="45" width="180" height="58" class="rs-status-box" />
+  <rect x="570" y="45" width="180" height="58" class="rs-status-box" />
+  <rect x="840" y="45" width="180" height="58" class="rs-status-end" />
+  <text x="120" y="80" text-anchor="middle" class="rs-status-text">requested</text>
+  <text x="390" y="80" text-anchor="middle" class="rs-status-text">received</text>
+  <text x="660" y="80" text-anchor="middle" class="rs-status-text">accepted</text>
+  <text x="930" y="80" text-anchor="middle" class="rs-status-text">completed</text>
+  <path d="M210 74 L300 74" class="rs-status-arrow" />
+  <path d="M480 74 L570 74" class="rs-status-arrow" />
+  <path d="M750 74 L840 74" class="rs-status-arrow" />
+  <text x="930" y="125" text-anchor="middle" class="rs-status-note">output → back-referral ServiceRequest</text>
+  <path d="M390 103 L390 155" class="rs-status-arrow" />
+  <rect x="300" y="158" width="180" height="58" class="rs-status-end" />
+  <text x="390" y="193" text-anchor="middle" class="rs-status-text">rejected</text>
+  <text x="500" y="190" class="rs-status-note">forwarded (REF-18) or returned</text>
+  <text x="30" y="272" class="rs-status-small">Back-referral Task:</text>
+  <rect x="175" y="240" width="160" height="58" class="rs-status-box" />
+  <text x="255" y="275" text-anchor="middle" class="rs-status-text">requested</text>
+  <path d="M335 269 L390 269" class="rs-status-arrow" />
+  <rect x="392" y="240" width="160" height="58" class="rs-status-box" />
+  <text x="472" y="275" text-anchor="middle" class="rs-status-text">received</text>
+  <text x="570" y="274" class="rs-status-note">BREF-34</text>
+</svg>
+
+<!-- markdownlint-enable MD013 MD033 -->
+
+<ul>
+  <li>Forward Task: <code class="language-plaintext highlighter-rouge">requested</code> → <code class="language-plaintext highlighter-rouge">received</code> → <code class="language-plaintext highlighter-rouge">accepted</code> → <code class="language-plaintext highlighter-rouge">completed</code>.</li>
+  <li>Forward Task: <code class="language-plaintext highlighter-rouge">received</code> → <code class="language-plaintext highlighter-rouge">rejected</code> (forwarded or returned).</li>
+  <li>Back-referral Task: <code class="language-plaintext highlighter-rouge">requested</code> → <code class="language-plaintext highlighter-rouge">received</code>.</li>
+</ul>
+
+<h4 id="sending-an-update">Sending an update</h4>
+
+<h5 id="1-find-the-task">1. Find the Task</h5>
+
+<p>Keep the Task id from the transaction response (<code class="language-plaintext highlighter-rouge">entry.response.location</code>), or find it from the referral identifier:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET [base]/Task?focus:ServiceRequest.identifier={sr-system}|{sr-value}
+</code></pre></div></div>
+
+<h5 id="2-update-the-task">2. Update the Task</h5>
+
+<p>Start from the Task returned by <code class="language-plaintext highlighter-rouge">GET [base]/Task/{id}</code>: it already carries the server ids. Change only <code class="language-plaintext highlighter-rouge">status</code> and <code class="language-plaintext highlighter-rouge">lastModified</code>, keep every other element (<code class="language-plaintext highlighter-rouge">PUT</code> replaces the entire resource, so omitting any element deletes it), and send it back with <code class="language-plaintext highlighter-rouge">PUT</code>. Each conditional reference must match exactly one resource.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST [base]/
+Content-Type: application/fhir+json
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"resourceType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Bundle"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"transaction"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"entry"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"resource"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"resourceType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Task"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{id}"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"meta"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"profile"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-task"</span><span class="p">]</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"coding"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+            </span><span class="p">{</span><span class="w">
+              </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3457005"</span><span class="p">,</span><span class="w">
+              </span><span class="nl">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://snomed.info/sct"</span><span class="p">,</span><span class="w">
+              </span><span class="nl">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Patient referral"</span><span class="w">
+            </span><span class="p">}</span><span class="w">
+          </span><span class="p">],</span><span class="w">
+          </span><span class="nl">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eReferral for severe pre-eclampsia management"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"received"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"intent"</span><span class="p">:</span><span class="w"> </span><span class="s2">"order"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"focus"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ServiceRequest?identifier=https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/3056/service-request|REF-2026-000123"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"identifier"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/3056/service-request"</span><span class="p">,</span><span class="w"> </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"REF-2026-000123"</span><span class="w"> </span><span class="p">}</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="nl">"for"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Patient?identifier=http://philsys.gov.ph/fhir/Identifier/philsys-id|7731-0812-4491-0326"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"identifier"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://philsys.gov.ph/fhir/Identifier/philsys-id"</span><span class="p">,</span><span class="w"> </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7731-0812-4491-0326"</span><span class="w"> </span><span class="p">}</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="nl">"requester"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role|3056-5466863"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"identifier"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role"</span><span class="p">,</span><span class="w"> </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3056-5466863"</span><span class="w"> </span><span class="p">}</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="nl">"owner"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role|513-7890123"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"identifier"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role"</span><span class="p">,</span><span class="w"> </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"513-7890123"</span><span class="w"> </span><span class="p">}</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="nl">"note"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nl">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"New referral for Ana Reyes with severe pre-eclampsia. Awaiting DRSTMH response."</span><span class="w"> </span><span class="p">}],</span><span class="w">
+        </span><span class="nl">"authoredOn"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-06-18T08:30:00+08:00"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"lastModified"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-06-18T09:45:00+08:00"</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"request"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PUT"</span><span class="p">,</span><span class="w"> </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Task/{id}"</span><span class="w"> </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Inside a transaction the FHIR server resolves each <code class="language-plaintext highlighter-rouge">?identifier=</code> reference to the one matching resource and keeps the <code class="language-plaintext highlighter-rouge">identifier</code>, so the Task can be found by identifier later (<a href="https://hl7.org/fhir/R4/http.html#trules">FHIR R4 transaction rules</a>).</p>
+
+<p><code class="language-plaintext highlighter-rouge">{id}</code> comes from the transaction response: in <code class="language-plaintext highlighter-rouge">entry.response.location</code> = <code class="language-plaintext highlighter-rouge">Task/abc123/_history/1</code>, the id is <code class="language-plaintext highlighter-rouge">abc123</code>.</p>
+
+<!-- markdownlint-disable MD013 MD033 -->
+
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rs-id-title rs-id-desc" width="100%" viewBox="0 0 1180 160" preserveAspectRatio="xMidYMin meet">
+  <title id="rs-id-title">Where the Task id comes from</title>
+  <desc id="rs-id-desc">Post the referral Bundle and read the Task id abc123 from the transaction response entry response location Task slash abc123 slash history slash 1. Keep the id to update the Task.</desc>
+  <defs>
+    <style>
+      .rs-id-box { fill: #eef4fb; stroke: #2f5f8f; stroke-width: 2; rx: 8; }
+      .rs-id-server { fill: #edf7f0; stroke: #28724a; stroke-width: 2; rx: 8; }
+      .rs-id-arrow { stroke: #2f4050; stroke-width: 2.4; marker-end: url(#rs-id-arrow); fill: none; }
+      .rs-id-small { font-family: Arial, sans-serif; font-size: 14px; fill: #1b1f24; }
+      .rs-id-note { font-family: Arial, sans-serif; font-size: 13px; fill: #44515f; }
+    </style>
+    <marker id="rs-id-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2f4050" />
+    </marker>
+  </defs>
+  <rect x="25" y="25" width="250" height="65" class="rs-id-box" />
+  <text x="150" y="51" text-anchor="middle" class="rs-id-small"><tspan x="150">POST [base]/</tspan><tspan x="150" dy="18">(referral Bundle)</tspan></text>
+  <rect x="350" y="25" width="480" height="65" class="rs-id-server" />
+  <text x="590" y="51" text-anchor="middle" class="rs-id-small"><tspan x="590">response entry.response.location =</tspan><tspan x="590" dy="18">Task/<tspan font-weight="bold">abc123</tspan>/_history/1</tspan></text>
+  <rect x="905" y="25" width="250" height="65" class="rs-id-box" />
+  <text x="1030" y="62" text-anchor="middle" class="rs-id-small">PUT [base]/Task/abc123</text>
+  <path d="M275 57 L350 57" class="rs-id-arrow" />
+  <path d="M830 57 L905 57" class="rs-id-arrow" />
+  <text x="590" y="125" text-anchor="middle" class="rs-id-note">Keep this id to update the Task.</text>
+</svg>
+
+<!-- markdownlint-enable MD013 MD033 -->
+
+<h5 id="patch-optional">PATCH: optional</h5>
+
+<p>If the server supports JSON Patch, update the existing fields without sending the full resource:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>PATCH [base]/Task/{id}
+Content-Type: application/json-patch+json
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">[</span><span class="w">
+  </span><span class="p">{</span><span class="nl">"op"</span><span class="p">:</span><span class="w"> </span><span class="s2">"replace"</span><span class="p">,</span><span class="w"> </span><span class="nl">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/status"</span><span class="p">,</span><span class="w"> </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"received"</span><span class="p">},</span><span class="w">
+  </span><span class="p">{</span><span class="nl">"op"</span><span class="p">:</span><span class="w"> </span><span class="s2">"replace"</span><span class="p">,</span><span class="w"> </span><span class="nl">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/lastModified"</span><span class="p">,</span><span class="w"> </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-06-18T09:45:00+08:00"</span><span class="p">}</span><span class="w">
+</span><span class="p">]</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Servers may not support PATCH; PUT is the baseline for the connectathon. To change state, update the existing Task with <code class="language-plaintext highlighter-rouge">PUT</code> (or <code class="language-plaintext highlighter-rouge">PATCH</code>) using its id. To check whether a referral already reached the server, search <code class="language-plaintext highlighter-rouge">ServiceRequest?identifier={sr-system}|{sr-value}</code> and <code class="language-plaintext highlighter-rouge">Task?focus:ServiceRequest.identifier={sr-system}|{sr-value}</code>.</p>
+
+<h4 id="referencing-by-identifier">Referencing by identifier</h4>
+
+<div class="ph-table">
+
+  <table>
+    <thead>
+      <tr>
+        <th>Resource</th>
+        <th>Has a business identifier?</th>
+        <th>How to reference or find it</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Patient</td>
+        <td>Yes (PhilSys)</td>
+        <td><code class="language-plaintext highlighter-rouge">Patient?identifier=http://philsys.gov.ph/fhir/Identifier/philsys-id\|{philsys}</code> + <code class="language-plaintext highlighter-rouge">identifier</code></td>
+      </tr>
+      <tr>
+        <td>PractitionerRole</td>
+        <td>Yes</td>
+        <td><code class="language-plaintext highlighter-rouge">PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role\|{role}</code> + <code class="language-plaintext highlighter-rouge">identifier</code></td>
+      </tr>
+      <tr>
+        <td>ServiceRequest (referral)</td>
+        <td>Yes</td>
+        <td><code class="language-plaintext highlighter-rouge">ServiceRequest?identifier={sr-system}\|{sr-value}</code> + <code class="language-plaintext highlighter-rouge">identifier</code></td>
+      </tr>
+      <tr>
+        <td>Task</td>
+        <td>No</td>
+        <td><code class="language-plaintext highlighter-rouge">Task?focus:ServiceRequest.identifier={sr-system}\|{sr-value}</code></td>
+      </tr>
+      <tr>
+        <td>Back-referral ServiceRequest</td>
+        <td>Yes, and <code class="language-plaintext highlighter-rouge">basedOn</code> → forward referral by identifier</td>
+        <td><code class="language-plaintext highlighter-rouge">ServiceRequest?based-on:ServiceRequest.identifier={sr-system}\|{sr-value}</code></td>
+      </tr>
+      <tr>
+        <td>Encounter</td>
+        <td>No</td>
+        <td><code class="language-plaintext highlighter-rouge">Encounter?based-on:ServiceRequest.identifier={sr-system}\|{sr-value}</code></td>
+      </tr>
+      <tr>
+        <td>Condition, Observation, Procedure, DiagnosticReport, MedicationRequest</td>
+        <td>No</td>
+        <td><code class="language-plaintext highlighter-rouge">Condition?encounter.based-on:ServiceRequest.identifier={sr-system}\|{sr-value}</code> (substitute the resource type)</td>
+      </tr>
+      <tr>
+        <td>MedicationStatement</td>
+        <td>No</td>
+        <td><code class="language-plaintext highlighter-rouge">MedicationStatement?context.based-on:ServiceRequest.identifier={sr-system}\|{sr-value}</code></td>
+      </tr>
+      <tr>
+        <td>Provenance</td>
+        <td>No</td>
+        <td><code class="language-plaintext highlighter-rouge">Provenance?target:ServiceRequest.identifier={sr-system}\|{sr-value}</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<p>Use the <code class="language-plaintext highlighter-rouge">?identifier=</code> form inside a transaction Bundle; add the same <code class="language-plaintext highlighter-rouge">identifier</code> so later searches can find the record. Inside the referral Bundle, entries refer to each other with <code class="language-plaintext highlighter-rouge">urn:uuid:</code> fullUrls.</p>
+
+<!-- markdownlint-disable MD013 MD033 -->
+
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rs-ref-title rs-ref-desc" width="100%" viewBox="0 0 1180 330" preserveAspectRatio="xMidYMin meet">
+  <title id="rs-ref-title">Reference by identifier and find a Task by chain</title>
+  <desc id="rs-ref-desc">The FHIR server resolves a Patient conditional reference and keeps its identifier. A chained search finds the Task from its referral identifier.</desc>
+  <defs>
+    <style>
+      .rs-ref-box { fill: #eef4fb; stroke: #2f5f8f; stroke-width: 2; rx: 8; }
+      .rs-ref-server { fill: #edf7f0; stroke: #28724a; stroke-width: 2; rx: 8; }
+      .rs-ref-arrow { stroke: #2f4050; stroke-width: 2.4; marker-end: url(#rs-ref-arrow); fill: none; }
+      .rs-ref-small { font-family: Arial, sans-serif; font-size: 14px; fill: #1b1f24; }
+      .rs-ref-note { font-family: Arial, sans-serif; font-size: 13px; fill: #44515f; }
+    </style>
+    <marker id="rs-ref-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2f4050" />
+    </marker>
+  </defs>
+  <text x="295" y="28" text-anchor="middle" class="rs-ref-small">Key resources (have an identifier)</text>
+  <text x="885" y="28" text-anchor="middle" class="rs-ref-small">Resources without an identifier</text>
+  <rect x="45" y="50" width="500" height="65" class="rs-ref-box" />
+  <text x="295" y="75" text-anchor="middle" class="rs-ref-small"><tspan x="295">Patient?identifier=…</tspan><tspan x="295" dy="18">+ identifier</tspan></text>
+  <path d="M295 115 L295 175" class="rs-ref-arrow" />
+  <text x="310" y="150" class="rs-ref-note">FHIR server resolves</text>
+  <rect x="100" y="180" width="390" height="65" class="rs-ref-server" />
+  <text x="295" y="218" text-anchor="middle" class="rs-ref-small">Patient/{id} ✓ identifier kept</text>
+  <rect x="625" y="50" width="500" height="65" class="rs-ref-box" />
+  <text x="875" y="88" text-anchor="middle" class="rs-ref-small">Task?focus:ServiceRequest.identifier=…</text>
+  <path d="M875 115 L875 175" class="rs-ref-arrow" />
+  <rect x="680" y="180" width="390" height="65" class="rs-ref-server" />
+  <text x="875" y="218" text-anchor="middle" class="rs-ref-small">✓ finds the Task</text>
+</svg>
+
+<!-- markdownlint-enable MD013 MD033 -->
+
+<h4 id="reading-state-polling">Reading state (polling)</h4>
+
+<div class="ph-table">
+
+  <table>
+    <thead>
+      <tr>
+        <th>Who asks</th>
+        <th>Question</th>
+        <th>Query</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Receiving</td>
+        <td>New referrals assigned to me</td>
+        <td><code class="language-plaintext highlighter-rouge">GET [base]/Task?owner:identifier=https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role\|{role}&amp;status=requested</code></td>
+      </tr>
+      <tr>
+        <td>Referring</td>
+        <td>What happened to my referral</td>
+        <td><code class="language-plaintext highlighter-rouge">GET [base]/Task?focus:ServiceRequest.identifier={sr-system}\|{sr-value}</code></td>
+      </tr>
+      <tr>
+        <td>Referring</td>
+        <td>Was my referral already received by the server</td>
+        <td><code class="language-plaintext highlighter-rouge">GET [base]/ServiceRequest?identifier={sr-system}\|{sr-value}</code></td>
+      </tr>
+      <tr>
+        <td>Either</td>
+        <td>Referral with its Task, back referral and Encounter</td>
+        <td><code class="language-plaintext highlighter-rouge">GET [base]/ServiceRequest?identifier={sr-system}\|{sr-value}&amp;_revinclude=Task:focus&amp;_revinclude=ServiceRequest:based-on&amp;_revinclude=Encounter:based-on</code></td>
+      </tr>
+      <tr>
+        <td>Either</td>
+        <td>What changed since my last check</td>
+        <td><code class="language-plaintext highlighter-rouge">GET [base]/Task?_lastUpdated=gt{instant}</code></td>
+      </tr>
+      <tr>
+        <td>Either</td>
+        <td>Status history of one Task</td>
+        <td><code class="language-plaintext highlighter-rouge">GET [base]/Task/{id}/_history</code></td>
+      </tr>
+      <tr>
+        <td>Destination</td>
+        <td>Back referrals for my referral</td>
+        <td><code class="language-plaintext highlighter-rouge">GET [base]/ServiceRequest?based-on:ServiceRequest.identifier={sr-system}\|{sr-value}</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<p>These are example searches. Actual support belongs in the server CapabilityStatement.</p>
+
+<h4 id="open-items">Open items</h4>
+
+<ul>
+  <li>Task duplicated on resend: <a href="https://github.com/UPM-NTHC/ph-ereferral/issues/184">#184</a></li>
+  <li>Supporting clinical records duplicated on resend: <a href="https://github.com/UPM-NTHC/ph-ereferral/issues/185">#185</a></li>
+  <li>Concurrent updates (If-Match): <a href="https://github.com/UPM-NTHC/ph-ereferral/issues/186">#186</a></li>
+  <li>ServiceRequest end-of-referral status: <a href="https://github.com/UPM-NTHC/ph-ereferral/issues/187">#187</a></li>
+  <li>Unused Task statuses (<code class="language-plaintext highlighter-rouge">in-progress</code>, <code class="language-plaintext highlighter-rouge">on-hold</code>, <code class="language-plaintext highlighter-rouge">cancelled</code>): <a href="https://github.com/UPM-NTHC/ph-ereferral/issues/188">#188</a></li>
+  <li>IG vs data dictionary alignment for <code class="language-plaintext highlighter-rouge">businessStatus</code>, <code class="language-plaintext highlighter-rouge">statusReason</code>, <code class="language-plaintext highlighter-rouge">output</code> and <code class="language-plaintext highlighter-rouge">Task.owner</code>: <a href="https://github.com/UPM-NTHC/ph-ereferral/issues/189">#189</a></li>
+  <li>Searches that depend on server support: <a href="https://github.com/UPM-NTHC/ph-ereferral/issues/191">#191</a></li>
+  <li>Notifications beyond polling: <a href="https://github.com/UPM-NTHC/ph-ereferral/issues/193">#193</a></li>
+</ul>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2025+ <a style="color:var(--footer-hyperlink-text-color)" href="https://github.com/UP-Manila-SILab">SILab CoP IG Accelerator (eReferral)</a>.  
+          Package fhir.ph.ereferral#0.2.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-07 08:44:00 +0000">
+    2026-12-07
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">QA Report</a>
+                 
+                
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

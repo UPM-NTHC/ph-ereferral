@@ -1,0 +1,66 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://fhir.doh.gov.ph/pheref/Task/ExampleERefBackReferralTaskReceived> a fhir:Task ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "ExampleERefBackReferralTaskReceived"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-task" ;
+       fhir:index -1 ;
+       fhir:link <https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-task>
+     ]
+  ] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: Task ExampleERefBackReferralTaskReceived</b></p><a name=\"ExampleERefBackReferralTaskReceived\"> </a><a name=\"hcExampleERefBackReferralTaskReceived\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-ereferral-task.html\">PH eReferral Task</a></p></div><p><b>status</b>: Received</p><p><b>businessStatus</b>: <span title=\"Codes:{https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow received}\">Received</span></p><p><b>intent</b>: order</p><p><b>code</b>: <span title=\"Codes:{https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow back-referral}\">Back referral</span></p><p><b>focus</b>: <a href=\"ServiceRequest-ExampleERefBackReferralServiceRequest.html\">ServiceRequest Back referral</a></p><p><b>for</b>: <a href=\"Patient-ExampleERefPatient.html\">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</a></p><p><b>authoredOn</b>: 2026-06-24 10:30:00+0800</p><p><b>lastModified</b>: 2026-06-25 09:15:00+0800</p><p><b>requester</b>: <a href=\"PractitionerRole-ExampleERefPractitionerRoleAttending.html\">Teresa Santos (official) (https://www.prc.gov.ph#6123457): Medical practitioner at Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513) (https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role#513-6123457)</a></p><p><b>owner</b>: <a href=\"Organization-ExampleERefOrganizationKaliboHC.html\">Kalibo Health Center (https://nhfr.doh.gov.ph/#3056)</a></p></div>"
+  ] ;
+  fhir:Task.status [ fhir:value "received"] ;
+  fhir:Task.businessStatus [
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow" ] ;
+       fhir:Coding.code [ fhir:value "received" ] ;
+       fhir:Coding.display [ fhir:value "Received" ]
+     ]
+  ] ;
+  fhir:Task.intent [ fhir:value "order"] ;
+  fhir:Task.code [
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow" ] ;
+       fhir:Coding.code [ fhir:value "back-referral" ] ;
+       fhir:Coding.display [ fhir:value "Back referral" ]
+     ]
+  ] ;
+  fhir:Task.focus [
+     fhir:link <https://fhir.doh.gov.ph/pheref/ServiceRequest/ExampleERefBackReferralServiceRequest> ;
+     fhir:Reference.reference [ fhir:value "ServiceRequest/ExampleERefBackReferralServiceRequest" ]
+  ] ;
+  fhir:Task.for [
+     fhir:link <https://fhir.doh.gov.ph/pheref/Patient/ExampleERefPatient> ;
+     fhir:Reference.reference [ fhir:value "Patient/ExampleERefPatient" ]
+  ] ;
+  fhir:Task.authoredOn [ fhir:value "2026-06-24T10:30:00+08:00"^^xsd:dateTime] ;
+  fhir:Task.lastModified [ fhir:value "2026-06-25T09:15:00+08:00"^^xsd:dateTime] ;
+  fhir:Task.requester [
+     fhir:link <https://fhir.doh.gov.ph/pheref/PractitionerRole/ExampleERefPractitionerRoleAttending> ;
+     fhir:Reference.reference [ fhir:value "PractitionerRole/ExampleERefPractitionerRoleAttending" ]
+  ] ;
+  fhir:Task.owner [
+     fhir:link <https://fhir.doh.gov.ph/pheref/Organization/ExampleERefOrganizationKaliboHC> ;
+     fhir:Reference.reference [ fhir:value "Organization/ExampleERefOrganizationKaliboHC" ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://fhir.doh.gov.ph/pheref/Task/ExampleERefBackReferralTaskReceived.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

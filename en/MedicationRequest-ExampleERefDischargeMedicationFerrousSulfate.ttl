@@ -1,0 +1,50 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://fhir.doh.gov.ph/pheref/MedicationRequest/ExampleERefDischargeMedicationFerrousSulfate> a fhir:MedicationRequest ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "ExampleERefDischargeMedicationFerrousSulfate"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-medication-request" ;
+       fhir:index -1 ;
+       fhir:link <https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-medication-request>
+     ]
+  ] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: MedicationRequest ExampleERefDischargeMedicationFerrousSulfate</b></p><a name=\"ExampleERefDischargeMedicationFerrousSulfate\"> </a><a name=\"hcExampleERefDischargeMedicationFerrousSulfate\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-ereferral-medication-request.html\">PH eReferral MedicationRequest</a></p></div><p><b>status</b>: Active</p><p><b>intent</b>: Order</p><p><b>medication</b>: <span title=\"Codes:\">Ferrous sulfate 325 mg tablet, oral</span></p><p><b>subject</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-d7e33c3b-e90b-464e-a5eb-a92f60c71542\">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</a></p><p><b>encounter</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-51f71c33-07d3-4f96-98cb-8ad15703ad8a\">Encounter: status = finished; class = inpatient encounter (ActCode#IMP); period = 2026-06-18 11:00:00+0800 --&gt; 2026-06-24 10:00:00+0800</a></p><p><b>authoredOn</b>: 2026-06-24 09:45:00+0800</p><p><b>requester</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-35108c5e-43c7-478c-bc84-eda21924947b\">Teresa Santos (official) (https://www.prc.gov.ph#6123457): Medical practitioner at Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513) (https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role#513-6123457)</a></p><h3>DosageInstructions</h3><table class=\"grid\"><tr><td style=\"display: none\">-</td><td><b>Text</b></td><td><b>PatientInstruction</b></td></tr><tr><td style=\"display: none\">*</td><td>325 mg by mouth once a day</td><td>Take 1 tablet once a day after breakfast for 3 months.</td></tr></table></div>"
+  ] ;
+  fhir:MedicationRequest.status [ fhir:value "active"] ;
+  fhir:MedicationRequest.intent [ fhir:value "order"] ;
+  fhir:MedicationRequest.medicationCodeableConcept [
+     fhir:CodeableConcept.text [ fhir:value "Ferrous sulfate 325 mg tablet, oral" ]
+  ] ;
+  fhir:MedicationRequest.subject [
+     fhir:Reference.reference [ fhir:value "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542" ]
+  ] ;
+  fhir:MedicationRequest.encounter [
+     fhir:Reference.reference [ fhir:value "urn:uuid:51f71c33-07d3-4f96-98cb-8ad15703ad8a" ]
+  ] ;
+  fhir:MedicationRequest.authoredOn [ fhir:value "2026-06-24T09:45:00+08:00"^^xsd:dateTime] ;
+  fhir:MedicationRequest.requester [
+     fhir:Reference.reference [ fhir:value "urn:uuid:35108c5e-43c7-478c-bc84-eda21924947b" ]
+  ] ;
+  fhir:MedicationRequest.dosageInstruction [
+     fhir:index -1 ;
+     fhir:Dosage.text [ fhir:value "325 mg by mouth once a day" ] ;
+     fhir:Dosage.patientInstruction [ fhir:value "Take 1 tablet once a day after breakfast for 3 months." ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://fhir.doh.gov.ph/pheref/MedicationRequest/ExampleERefDischargeMedicationFerrousSulfate.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

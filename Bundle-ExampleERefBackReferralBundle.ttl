@@ -1,0 +1,1113 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix loinc: <http://loinc.org/rdf#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sct: <http://snomed.info/id/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://fhir.doh.gov.ph/pheref/Bundle/ExampleERefBackReferralBundle> a fhir:Bundle ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "ExampleERefBackReferralBundle"] ;
+  fhir:Bundle.type [ fhir:value "transaction"] ;
+  fhir:Bundle.timestamp [ fhir:value "2026-06-24T10:30:00+08:00"^^xsd:dateTime] ;
+  fhir:Bundle.entry [
+     fhir:index 0 ;
+     fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542" ] ;
+     fhir:Bundle.entry.resource <urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542> ;
+     fhir:Bundle.entry.request [
+       fhir:Bundle.entry.request.method [ fhir:value "PUT" ] ;
+       fhir:Bundle.entry.request.url [ fhir:value "Patient?identifier=http://philsys.gov.ph/fhir/Identifier/philsys-id|7731-0812-4491-0326" ]
+     ]
+  ], [
+     fhir:index 1 ;
+     fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:af76fd20-1a44-4ca5-a2c9-7f6fa37a9c2b" ] ;
+     fhir:Bundle.entry.resource <urn:uuid:af76fd20-1a44-4ca5-a2c9-7f6fa37a9c2b> ;
+     fhir:Bundle.entry.request [
+       fhir:Bundle.entry.request.method [ fhir:value "PUT" ] ;
+       fhir:Bundle.entry.request.url [ fhir:value "Practitioner?identifier=https://www.prc.gov.ph|6123457" ]
+     ]
+  ], [
+     fhir:index 2 ;
+     fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b" ] ;
+     fhir:Bundle.entry.resource <urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b> ;
+     fhir:Bundle.entry.request [
+       fhir:Bundle.entry.request.method [ fhir:value "PUT" ] ;
+       fhir:Bundle.entry.request.url [ fhir:value "Organization?identifier=https://nhfr.doh.gov.ph/|3056" ]
+     ]
+  ], [
+     fhir:index 3 ;
+     fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126" ] ;
+     fhir:Bundle.entry.resource <urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126> ;
+     fhir:Bundle.entry.request [
+       fhir:Bundle.entry.request.method [ fhir:value "PUT" ] ;
+       fhir:Bundle.entry.request.url [ fhir:value "Organization?identifier=https://nhfr.doh.gov.ph/|513" ]
+     ]
+  ], [
+     fhir:index 4 ;
+     fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:35108c5e-43c7-478c-bc84-eda21924947b" ] ;
+     fhir:Bundle.entry.resource <urn:uuid:35108c5e-43c7-478c-bc84-eda21924947b> ;
+     fhir:Bundle.entry.request [
+       fhir:Bundle.entry.request.method [ fhir:value "PUT" ] ;
+       fhir:Bundle.entry.request.url [ fhir:value "PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role|513-6123457" ]
+     ]
+  ], [
+     fhir:index 5 ;
+     fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:51f71c33-07d3-4f96-98cb-8ad15703ad8a" ] ;
+     fhir:Bundle.entry.resource <urn:uuid:51f71c33-07d3-4f96-98cb-8ad15703ad8a> ;
+     fhir:Bundle.entry.request [
+       fhir:Bundle.entry.request.method [ fhir:value "POST" ] ;
+       fhir:Bundle.entry.request.url [ fhir:value "Encounter" ]
+     ]
+  ], [
+     fhir:index 6 ;
+     fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:bd89856b-cdfe-401b-a0f9-e574bdeaa5c0" ] ;
+     fhir:Bundle.entry.resource <urn:uuid:bd89856b-cdfe-401b-a0f9-e574bdeaa5c0> ;
+     fhir:Bundle.entry.request [
+       fhir:Bundle.entry.request.method [ fhir:value "POST" ] ;
+       fhir:Bundle.entry.request.url [ fhir:value "Condition" ]
+     ]
+  ], [
+     fhir:index 7 ;
+     fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:2ce01785-7686-473d-ac6a-13cd58bc6edd" ] ;
+     fhir:Bundle.entry.resource <urn:uuid:2ce01785-7686-473d-ac6a-13cd58bc6edd> ;
+     fhir:Bundle.entry.request [
+       fhir:Bundle.entry.request.method [ fhir:value "POST" ] ;
+       fhir:Bundle.entry.request.url [ fhir:value "Condition" ]
+     ]
+  ], [
+     fhir:index 8 ;
+     fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:ada613d3-7cce-432d-9cc6-9c6519eb7b42" ] ;
+     fhir:Bundle.entry.resource <urn:uuid:ada613d3-7cce-432d-9cc6-9c6519eb7b42> ;
+     fhir:Bundle.entry.request [
+       fhir:Bundle.entry.request.method [ fhir:value "POST" ] ;
+       fhir:Bundle.entry.request.url [ fhir:value "Observation" ]
+     ]
+  ], [
+     fhir:index 9 ;
+     fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:648f36aa-9cb2-4da3-80eb-5900116dde81" ] ;
+     fhir:Bundle.entry.resource <urn:uuid:648f36aa-9cb2-4da3-80eb-5900116dde81> ;
+     fhir:Bundle.entry.request [
+       fhir:Bundle.entry.request.method [ fhir:value "POST" ] ;
+       fhir:Bundle.entry.request.url [ fhir:value "Procedure" ]
+     ]
+  ], [
+     fhir:index 10 ;
+     fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:8b0d2b42-3821-4f75-9854-a2b10498bfa3" ] ;
+     fhir:Bundle.entry.resource <urn:uuid:8b0d2b42-3821-4f75-9854-a2b10498bfa3> ;
+     fhir:Bundle.entry.request [
+       fhir:Bundle.entry.request.method [ fhir:value "POST" ] ;
+       fhir:Bundle.entry.request.url [ fhir:value "DiagnosticReport" ]
+     ]
+  ], [
+     fhir:index 11 ;
+     fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:6cb96424-180d-47b3-9d18-e0a34ef2e762" ] ;
+     fhir:Bundle.entry.resource <urn:uuid:6cb96424-180d-47b3-9d18-e0a34ef2e762> ;
+     fhir:Bundle.entry.request [
+       fhir:Bundle.entry.request.method [ fhir:value "POST" ] ;
+       fhir:Bundle.entry.request.url [ fhir:value "MedicationRequest" ]
+     ]
+  ], [
+     fhir:index 12 ;
+     fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:932277b6-8fdd-49fa-aa4a-651490f5e1f0" ] ;
+     fhir:Bundle.entry.resource <urn:uuid:932277b6-8fdd-49fa-aa4a-651490f5e1f0> ;
+     fhir:Bundle.entry.request [
+       fhir:Bundle.entry.request.method [ fhir:value "POST" ] ;
+       fhir:Bundle.entry.request.url [ fhir:value "MedicationRequest" ]
+     ]
+  ], [
+     fhir:index 13 ;
+     fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:27f134dc-11d3-48e3-bd83-56b751d8144e" ] ;
+     fhir:Bundle.entry.resource <urn:uuid:27f134dc-11d3-48e3-bd83-56b751d8144e> ;
+     fhir:Bundle.entry.request [
+       fhir:Bundle.entry.request.method [ fhir:value "POST" ] ;
+       fhir:Bundle.entry.request.url [ fhir:value "MedicationStatement" ]
+     ]
+  ], [
+     fhir:index 14 ;
+     fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:a163b82d-ba20-440f-a316-ee51f19b84bc" ] ;
+     fhir:Bundle.entry.resource <urn:uuid:a163b82d-ba20-440f-a316-ee51f19b84bc> ;
+     fhir:Bundle.entry.request [
+       fhir:Bundle.entry.request.method [ fhir:value "POST" ] ;
+       fhir:Bundle.entry.request.url [ fhir:value "MedicationStatement" ]
+     ]
+  ], [
+     fhir:index 15 ;
+     fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:ee086ca2-8d1d-46aa-a594-3a232a706970" ] ;
+     fhir:Bundle.entry.resource <urn:uuid:ee086ca2-8d1d-46aa-a594-3a232a706970> ;
+     fhir:Bundle.entry.request [
+       fhir:Bundle.entry.request.method [ fhir:value "POST" ] ;
+       fhir:Bundle.entry.request.url [ fhir:value "ServiceRequest" ] ;
+       fhir:Bundle.entry.request.ifNoneExist [ fhir:value "identifier=https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/513/service-request|REF-2026-000124" ]
+     ]
+  ], [
+     fhir:index 16 ;
+     fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:87bedcd1-2528-43c5-aa14-fb82802574dd" ] ;
+     fhir:Bundle.entry.resource <urn:uuid:87bedcd1-2528-43c5-aa14-fb82802574dd> ;
+     fhir:Bundle.entry.request [
+       fhir:Bundle.entry.request.method [ fhir:value "POST" ] ;
+       fhir:Bundle.entry.request.url [ fhir:value "Task" ]
+     ]
+  ], [
+     fhir:index 17 ;
+     fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:db836657-f2d5-4123-bb33-b42b563143f3" ] ;
+     fhir:Bundle.entry.resource <urn:uuid:db836657-f2d5-4123-bb33-b42b563143f3> ;
+     fhir:Bundle.entry.request [
+       fhir:Bundle.entry.request.method [ fhir:value "POST" ] ;
+       fhir:Bundle.entry.request.url [ fhir:value "Provenance" ]
+     ]
+  ] .
+
+<urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542> a fhir:Patient ;
+  fhir:Resource.id [ fhir:value "ExampleERefPatient"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-patient" ;
+       fhir:index 0 ;
+       fhir:link <https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-patient>
+     ]
+  ] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"Patient_ExampleERefPatient\"> </a><p class=\"res-header-id\"><b>Generated Narrative: Patient ExampleERefPatient</b></p><a name=\"ExampleERefPatient\"> </a><a name=\"hcExampleERefPatient\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-ereferral-patient.html\">PH eReferral Patient</a></p></div><p style=\"border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;\">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</p><hr/><table class=\"grid\"><tr><td style=\"background-color: #f3f5da\" title=\"Record is active\">Active:</td><td>true</td><td style=\"background-color: #f3f5da\" title=\"Known Marital status of Patient\">Marital Status:</td><td colspan=\"3\"><span title=\"Codes:{http://terminology.hl7.org/CodeSystem/v3-MaritalStatus M}\">Married</span></td></tr><tr><td style=\"background-color: #f3f5da\" title=\"Other Id (see the one above)\">Other Id:</td><td colspan=\"3\"><a href=\"https://build.fhir.org/ig/UPM-NTHC/ph-core/NamingSystem-PhilSysIDNS.html\" title=\"The National ID Number issued to all Filipino citizens and resident aliens in the Philippines, as part of the Philippine Identification System (PhilSys) program.\">PhilSysID</a>/7731-0812-4491-0326</td></tr><tr><td style=\"background-color: #f3f5da\" title=\"Ways to contact the Patient\">Contact Detail</td><td colspan=\"3\"><ul><li><a href=\"tel:+63-919-876-5432\">+63-919-876-5432</a></li><li>Area 4, Barangay Mabuhay 5600 PH (home)</li></ul></td></tr><tr><td style=\"background-color: #f3f5da\" title=\"Nominated Contact: Husband\">Husband:</td><td colspan=\"3\"><ul><li>Roberto Reyes (Official)</li></ul></td></tr></table></div>"
+  ] ;
+  fhir:Patient.identifier [
+     fhir:index 0 ;
+     fhir:Identifier.system [ fhir:value "http://philhealth.gov.ph/fhir/Identifier/philhealth-id" ] ;
+     fhir:Identifier.value [ fhir:value "78-658064775-3" ]
+  ], [
+     fhir:index 1 ;
+     fhir:Identifier.system [ fhir:value "http://philsys.gov.ph/fhir/Identifier/philsys-id" ] ;
+     fhir:Identifier.value [ fhir:value "7731-0812-4491-0326" ]
+  ] ;
+  fhir:Patient.active [ fhir:value "true"^^xsd:boolean] ;
+  fhir:Patient.name [
+     fhir:index 0 ;
+     fhir:HumanName.use [ fhir:value "official" ] ;
+     fhir:HumanName.family [ fhir:value "Reyes" ] ;
+     fhir:HumanName.given [
+       fhir:value "Ana" ;
+       fhir:index 0
+     ], [
+       fhir:value "Luisa" ;
+       fhir:index 1
+     ]
+  ] ;
+  fhir:Patient.telecom [
+     fhir:index 0 ;
+     fhir:ContactPoint.system [ fhir:value "phone" ] ;
+     fhir:ContactPoint.value [ fhir:value "+63-919-876-5432" ] ;
+     fhir:ContactPoint.use [ fhir:value "mobile" ]
+  ] ;
+  fhir:Patient.gender [ fhir:value "female"] ;
+  fhir:Patient.birthDate [ fhir:value "1988-03-12"^^xsd:date] ;
+  fhir:Patient.address [
+     fhir:index 0 ;
+     fhir:Element.extension [
+       fhir:index 0 ;
+       fhir:Extension.url [ fhir:value "https://fhir.doh.gov.ph/phcore/StructureDefinition/region" ] ;
+       fhir:Extension.valueCoding [
+         fhir:Coding.system [ fhir:value "https://psa.gov.ph/classification/psgc" ] ;
+         fhir:Coding.code [ fhir:value "0600000000" ] ;
+         fhir:Coding.display [ fhir:value "Region VI (Western Visayas)" ]
+       ]
+     ], [
+       fhir:index 1 ;
+       fhir:Extension.url [ fhir:value "https://fhir.doh.gov.ph/phcore/StructureDefinition/province" ] ;
+       fhir:Extension.valueCoding [
+         fhir:Coding.system [ fhir:value "https://psa.gov.ph/classification/psgc" ] ;
+         fhir:Coding.code [ fhir:value "0600400000" ] ;
+         fhir:Coding.display [ fhir:value "Aklan" ]
+       ]
+     ], [
+       fhir:index 2 ;
+       fhir:Extension.url [ fhir:value "https://fhir.doh.gov.ph/phcore/StructureDefinition/city-municipality" ] ;
+       fhir:Extension.valueCoding [
+         fhir:Coding.system [ fhir:value "https://psa.gov.ph/classification/psgc" ] ;
+         fhir:Coding.code [ fhir:value "0600407000" ] ;
+         fhir:Coding.display [ fhir:value "Kalibo" ]
+       ]
+     ], [
+       fhir:index 3 ;
+       fhir:Extension.url [ fhir:value "https://fhir.doh.gov.ph/phcore/StructureDefinition/barangay" ] ;
+       fhir:Extension.valueCoding [
+         fhir:Coding.system [ fhir:value "https://psa.gov.ph/classification/psgc" ] ;
+         fhir:Coding.code [ fhir:value "0600407013" ] ;
+         fhir:Coding.display [ fhir:value "Poblacion" ]
+       ]
+     ] ;
+     fhir:Address.use [ fhir:value "home" ] ;
+     fhir:Address.line [
+       fhir:value "Area 4, Barangay Mabuhay" ;
+       fhir:index 0
+     ] ;
+     fhir:Address.postalCode [ fhir:value "5600" ] ;
+     fhir:Address.country [ fhir:value "PH" ]
+  ] ;
+  fhir:Patient.maritalStatus [
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus" ] ;
+       fhir:Coding.code [ fhir:value "M" ] ;
+       fhir:Coding.display [ fhir:value "Married" ]
+     ]
+  ] ;
+  fhir:Patient.contact [
+     fhir:index 0 ;
+     fhir:Patient.contact.relationship [
+       fhir:index 0 ;
+       fhir:CodeableConcept.coding [
+         fhir:index 0 ;
+         fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/v3-RoleCode" ] ;
+         fhir:Coding.code [ fhir:value "HUSB" ] ;
+         fhir:Coding.display [ fhir:value "Husband" ]
+       ]
+     ] ;
+     fhir:Patient.contact.name [
+       fhir:HumanName.use [ fhir:value "official" ] ;
+       fhir:HumanName.family [ fhir:value "Reyes" ] ;
+       fhir:HumanName.given [
+         fhir:value "Roberto" ;
+         fhir:index 0
+       ]
+     ]
+  ] .
+
+<urn:uuid:af76fd20-1a44-4ca5-a2c9-7f6fa37a9c2b> a fhir:Practitioner ;
+  fhir:Resource.id [ fhir:value "ExampleERefPractitionerAttending"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://fhir.doh.gov.ph/phcore/StructureDefinition/ph-core-practitioner" ;
+       fhir:index 0 ;
+       fhir:link <https://fhir.doh.gov.ph/phcore/StructureDefinition/ph-core-practitioner>
+     ]
+  ] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"Practitioner_ExampleERefPractitionerAttending\"> </a><p class=\"res-header-id\"><b>Generated Narrative: Practitioner ExampleERefPractitionerAttending</b></p><a name=\"ExampleERefPractitionerAttending\"> </a><a name=\"hcExampleERefPractitionerAttending\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"https://build.fhir.org/ig/UPM-NTHC/ph-core/StructureDefinition-ph-core-practitioner.html\">PH Core Practitioner</a></p></div><p style=\"border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;\">Teresa Santos (official) (https://www.prc.gov.ph#6123457)</p><hr/><table class=\"grid\"><tr><td style=\"background-color: #f3f5da\" title=\"Certification, licensure, or training pertaining to the provision of care\">Qualification:</td><td colspan=\"3\"><span title=\"Codes:{https://fhir.doh.gov.ph/phcore/CodeSystem/prc 2200}\">Physician</span><ul><li>Identifier: <code>https://www.prc.gov.ph</code>/6123457</li></ul></td></tr></table></div>"
+  ] ;
+  fhir:Practitioner.identifier [
+     fhir:index 0 ;
+     fhir:Identifier.system [ fhir:value "https://www.prc.gov.ph" ] ;
+     fhir:Identifier.value [ fhir:value "6123457" ]
+  ] ;
+  fhir:Practitioner.name [
+     fhir:index 0 ;
+     fhir:HumanName.use [ fhir:value "official" ] ;
+     fhir:HumanName.family [ fhir:value "Santos" ] ;
+     fhir:HumanName.given [
+       fhir:value "Teresa" ;
+       fhir:index 0
+     ] ;
+     fhir:HumanName.prefix [
+       fhir:value "Dr." ;
+       fhir:index 0
+     ]
+  ] ;
+  fhir:Practitioner.qualification [
+     fhir:index 0 ;
+     fhir:Practitioner.qualification.identifier [
+       fhir:index 0 ;
+       fhir:Identifier.system [ fhir:value "https://www.prc.gov.ph" ] ;
+       fhir:Identifier.value [ fhir:value "6123457" ]
+     ] ;
+     fhir:Practitioner.qualification.code [
+       fhir:CodeableConcept.coding [
+         fhir:index 0 ;
+         fhir:Coding.system [ fhir:value "https://fhir.doh.gov.ph/phcore/CodeSystem/prc" ] ;
+         fhir:Coding.code [ fhir:value "2200" ] ;
+         fhir:Coding.display [ fhir:value "Physician" ]
+       ]
+     ]
+  ] .
+
+<urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b> a fhir:Organization ;
+  fhir:Resource.id [ fhir:value "ExampleERefOrganizationKaliboHC"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://fhir.doh.gov.ph/phcore/StructureDefinition/ph-core-organization" ;
+       fhir:index 0 ;
+       fhir:link <https://fhir.doh.gov.ph/phcore/StructureDefinition/ph-core-organization>
+     ]
+  ] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"Organization_ExampleERefOrganizationKaliboHC\"> </a><p class=\"res-header-id\"><b>Generated Narrative: Organization ExampleERefOrganizationKaliboHC</b></p><a name=\"ExampleERefOrganizationKaliboHC\"> </a><a name=\"hcExampleERefOrganizationKaliboHC\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"https://build.fhir.org/ig/UPM-NTHC/ph-core/StructureDefinition-ph-core-organization.html\">PH Core Organization</a></p></div><p style=\"border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;\">Kalibo Health Center (https://nhfr.doh.gov.ph/#3056)</p><hr/><table class=\"grid\"><tr><td style=\"background-color: #f3f5da\" title=\"Other Ids (see the one above)\">Other Ids:</td><td colspan=\"3\"><ul><li><code>https://fhir.doh.gov.ph/phcore/Identifier/hcpn-code</code>/Aklan HCPN</li><li><code>http://nhdr.gov.ph/fhir/Identifier/philhealthaccreditationnumber</code>/P06003056</li></ul></td></tr><tr><td style=\"background-color: #f3f5da\" title=\"Ways to contact the organization\">Contact Detail</td><td colspan=\"3\"><ul><li>ph: (043) 756-2233(Work)</li><li>Mabini Street 5600 PH (work)</li></ul></td></tr></table></div>"
+  ] ;
+  fhir:Organization.identifier [
+     fhir:index 0 ;
+     fhir:Identifier.system [ fhir:value "https://nhfr.doh.gov.ph/" ] ;
+     fhir:Identifier.value [ fhir:value "3056" ]
+  ], [
+     fhir:index 1 ;
+     fhir:Identifier.system [ fhir:value "https://fhir.doh.gov.ph/phcore/Identifier/hcpn-code" ] ;
+     fhir:Identifier.value [ fhir:value "Aklan HCPN" ]
+  ], [
+     fhir:index 2 ;
+     fhir:Identifier.system [ fhir:value "http://nhdr.gov.ph/fhir/Identifier/philhealthaccreditationnumber" ] ;
+     fhir:Identifier.value [ fhir:value "P06003056" ]
+  ] ;
+  fhir:Organization.name [ fhir:value "Kalibo Health Center"] ;
+  fhir:Organization.telecom [
+     fhir:index 0 ;
+     fhir:ContactPoint.system [ fhir:value "phone" ] ;
+     fhir:ContactPoint.value [ fhir:value "(043) 756-2233" ] ;
+     fhir:ContactPoint.use [ fhir:value "work" ]
+  ] ;
+  fhir:Organization.address [
+     fhir:index 0 ;
+     fhir:Element.extension [
+       fhir:index 0 ;
+       fhir:Extension.url [ fhir:value "https://fhir.doh.gov.ph/phcore/StructureDefinition/region" ] ;
+       fhir:Extension.valueCoding [
+         fhir:Coding.system [ fhir:value "https://psa.gov.ph/classification/psgc" ] ;
+         fhir:Coding.code [ fhir:value "0600000000" ] ;
+         fhir:Coding.display [ fhir:value "Region VI (Western Visayas)" ]
+       ]
+     ], [
+       fhir:index 1 ;
+       fhir:Extension.url [ fhir:value "https://fhir.doh.gov.ph/phcore/StructureDefinition/province" ] ;
+       fhir:Extension.valueCoding [
+         fhir:Coding.system [ fhir:value "https://psa.gov.ph/classification/psgc" ] ;
+         fhir:Coding.code [ fhir:value "0600400000" ] ;
+         fhir:Coding.display [ fhir:value "Aklan" ]
+       ]
+     ], [
+       fhir:index 2 ;
+       fhir:Extension.url [ fhir:value "https://fhir.doh.gov.ph/phcore/StructureDefinition/city-municipality" ] ;
+       fhir:Extension.valueCoding [
+         fhir:Coding.system [ fhir:value "https://psa.gov.ph/classification/psgc" ] ;
+         fhir:Coding.code [ fhir:value "0600407000" ] ;
+         fhir:Coding.display [ fhir:value "Kalibo" ]
+       ]
+     ], [
+       fhir:index 3 ;
+       fhir:Extension.url [ fhir:value "https://fhir.doh.gov.ph/phcore/StructureDefinition/barangay" ] ;
+       fhir:Extension.valueCoding [
+         fhir:Coding.system [ fhir:value "https://psa.gov.ph/classification/psgc" ] ;
+         fhir:Coding.code [ fhir:value "0600407013" ] ;
+         fhir:Coding.display [ fhir:value "Poblacion" ]
+       ]
+     ] ;
+     fhir:Address.use [ fhir:value "work" ] ;
+     fhir:Address.line [
+       fhir:value "Mabini Street" ;
+       fhir:index 0
+     ] ;
+     fhir:Address.postalCode [ fhir:value "5600" ] ;
+     fhir:Address.country [ fhir:value "PH" ]
+  ] .
+
+<urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126> a fhir:Organization ;
+  fhir:Resource.id [ fhir:value "ExampleERefOrganizationDRSTMH"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://fhir.doh.gov.ph/phcore/StructureDefinition/ph-core-organization" ;
+       fhir:index 0 ;
+       fhir:link <https://fhir.doh.gov.ph/phcore/StructureDefinition/ph-core-organization>
+     ]
+  ] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"Organization_ExampleERefOrganizationDRSTMH\"> </a><p class=\"res-header-id\"><b>Generated Narrative: Organization ExampleERefOrganizationDRSTMH</b></p><a name=\"ExampleERefOrganizationDRSTMH\"> </a><a name=\"hcExampleERefOrganizationDRSTMH\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"https://build.fhir.org/ig/UPM-NTHC/ph-core/StructureDefinition-ph-core-organization.html\">PH Core Organization</a></p></div><p style=\"border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;\">Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513)</p><hr/><table class=\"grid\"><tr><td style=\"background-color: #f3f5da\" title=\"Other Ids (see the one above)\">Other Ids:</td><td colspan=\"3\"><ul><li><code>https://fhir.doh.gov.ph/phcore/Identifier/hcpn-code</code>/Aklan HCPN</li><li><code>http://nhdr.gov.ph/fhir/Identifier/philhealthaccreditationnumber</code>/H06000513</li></ul></td></tr><tr><td style=\"background-color: #f3f5da\" title=\"Ways to contact the organization\">Contact Detail</td><td colspan=\"3\"><ul><li>ph: (043) 756-3124(Work)</li><li>National Highway 5600 PH (work)</li></ul></td></tr></table></div>"
+  ] ;
+  fhir:Organization.identifier [
+     fhir:index 0 ;
+     fhir:Identifier.system [ fhir:value "https://nhfr.doh.gov.ph/" ] ;
+     fhir:Identifier.value [ fhir:value "513" ]
+  ], [
+     fhir:index 1 ;
+     fhir:Identifier.system [ fhir:value "https://fhir.doh.gov.ph/phcore/Identifier/hcpn-code" ] ;
+     fhir:Identifier.value [ fhir:value "Aklan HCPN" ]
+  ], [
+     fhir:index 2 ;
+     fhir:Identifier.system [ fhir:value "http://nhdr.gov.ph/fhir/Identifier/philhealthaccreditationnumber" ] ;
+     fhir:Identifier.value [ fhir:value "H06000513" ]
+  ] ;
+  fhir:Organization.name [ fhir:value "Dr. Rafael S. Tumbokon Memorial Hospital"] ;
+  fhir:Organization.telecom [
+     fhir:index 0 ;
+     fhir:ContactPoint.system [ fhir:value "phone" ] ;
+     fhir:ContactPoint.value [ fhir:value "(043) 756-3124" ] ;
+     fhir:ContactPoint.use [ fhir:value "work" ]
+  ] ;
+  fhir:Organization.address [
+     fhir:index 0 ;
+     fhir:Element.extension [
+       fhir:index 0 ;
+       fhir:Extension.url [ fhir:value "https://fhir.doh.gov.ph/phcore/StructureDefinition/region" ] ;
+       fhir:Extension.valueCoding [
+         fhir:Coding.system [ fhir:value "https://psa.gov.ph/classification/psgc" ] ;
+         fhir:Coding.code [ fhir:value "0600000000" ] ;
+         fhir:Coding.display [ fhir:value "Region VI (Western Visayas)" ]
+       ]
+     ], [
+       fhir:index 1 ;
+       fhir:Extension.url [ fhir:value "https://fhir.doh.gov.ph/phcore/StructureDefinition/province" ] ;
+       fhir:Extension.valueCoding [
+         fhir:Coding.system [ fhir:value "https://psa.gov.ph/classification/psgc" ] ;
+         fhir:Coding.code [ fhir:value "0600400000" ] ;
+         fhir:Coding.display [ fhir:value "Aklan" ]
+       ]
+     ], [
+       fhir:index 2 ;
+       fhir:Extension.url [ fhir:value "https://fhir.doh.gov.ph/phcore/StructureDefinition/city-municipality" ] ;
+       fhir:Extension.valueCoding [
+         fhir:Coding.system [ fhir:value "https://psa.gov.ph/classification/psgc" ] ;
+         fhir:Coding.code [ fhir:value "0600407000" ] ;
+         fhir:Coding.display [ fhir:value "Kalibo" ]
+       ]
+     ], [
+       fhir:index 3 ;
+       fhir:Extension.url [ fhir:value "https://fhir.doh.gov.ph/phcore/StructureDefinition/barangay" ] ;
+       fhir:Extension.valueCoding [
+         fhir:Coding.system [ fhir:value "https://psa.gov.ph/classification/psgc" ] ;
+         fhir:Coding.code [ fhir:value "0600407013" ] ;
+         fhir:Coding.display [ fhir:value "Poblacion" ]
+       ]
+     ] ;
+     fhir:Address.use [ fhir:value "work" ] ;
+     fhir:Address.line [
+       fhir:value "National Highway" ;
+       fhir:index 0
+     ] ;
+     fhir:Address.postalCode [ fhir:value "5600" ] ;
+     fhir:Address.country [ fhir:value "PH" ]
+  ] .
+
+<urn:uuid:35108c5e-43c7-478c-bc84-eda21924947b> a fhir:PractitionerRole ;
+  fhir:Resource.id [ fhir:value "ExampleERefPractitionerRoleAttending"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-practitioner-role" ;
+       fhir:index 0 ;
+       fhir:link <https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-practitioner-role>
+     ]
+  ] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"PractitionerRole_ExampleERefPractitionerRoleAttending\"> </a><p class=\"res-header-id\"><b>Generated Narrative: PractitionerRole ExampleERefPractitionerRoleAttending</b></p><a name=\"ExampleERefPractitionerRoleAttending\"> </a><a name=\"hcExampleERefPractitionerRoleAttending\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-ereferral-practitioner-role.html\">PH eReferral PractitionerRole</a></p></div><p style=\"border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;\">Teresa Santos (official) (https://www.prc.gov.ph#6123457): Medical practitioner at Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513) (https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role#513-6123457)</p><hr/><table class=\"grid\"><tr><td style=\"background-color: #f3f5da\" title=\"The practitioner who is able to provide the services in this role\">Practitioner:</td><td colspan=\"3\"><a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-af76fd20-1a44-4ca5-a2c9-7f6fa37a9c2b\">Teresa Santos (official) (https://www.prc.gov.ph#6123457)</a></td></tr><tr><td style=\"background-color: #f3f5da\" title=\"The organization where the practitioner performs the roles\">Organization:</td><td colspan=\"3\"><a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-8c97c63e-4dbf-45d5-894e-f671e385a126\">Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513)</a></td></tr><tr><td style=\"background-color: #f3f5da\" title=\"Roles which this practitioner is authorized to perform for the organization\">Role:</td><td colspan=\"3\"><span title=\"Codes:{http://snomed.info/sct 158965000}\">Medical practitioner</span></td></tr></table></div>"
+  ] ;
+  fhir:PractitionerRole.identifier [
+     fhir:index 0 ;
+     fhir:Identifier.system [ fhir:value "https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role" ] ;
+     fhir:Identifier.value [ fhir:value "513-6123457" ]
+  ] ;
+  fhir:PractitionerRole.practitioner [
+     fhir:Reference.reference [ fhir:value "urn:uuid:af76fd20-1a44-4ca5-a2c9-7f6fa37a9c2b" ]
+  ] ;
+  fhir:PractitionerRole.organization [
+     fhir:Reference.reference [ fhir:value "urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126" ]
+  ] ;
+  fhir:PractitionerRole.code [
+     fhir:index 0 ;
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       a sct:158965000 ;
+       fhir:Coding.system [ fhir:value "http://snomed.info/sct" ] ;
+       fhir:Coding.code [ fhir:value "158965000" ] ;
+       fhir:Coding.display [ fhir:value "Medical practitioner" ]
+     ]
+  ] .
+
+<urn:uuid:51f71c33-07d3-4f96-98cb-8ad15703ad8a> a fhir:Encounter ;
+  fhir:Resource.id [ fhir:value "ExampleERefBackReferralEncounter"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-back-referral-encounter" ;
+       fhir:index 0 ;
+       fhir:link <https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-back-referral-encounter>
+     ]
+  ] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"Encounter_ExampleERefBackReferralEncounter\"> </a><p class=\"res-header-id\"><b>Generated Narrative: Encounter ExampleERefBackReferralEncounter</b></p><a name=\"ExampleERefBackReferralEncounter\"> </a><a name=\"hcExampleERefBackReferralEncounter\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-ereferral-back-referral-encounter.html\">PH eReferral Back Referral Encounter</a></p></div><p><b>status</b>: Finished</p><p><b>class</b>: <a href=\"http://terminology.hl7.org/7.5.0/CodeSystem-v3-ActCode.html#v3-ActCode-IMP\">ActCode: IMP</a> (inpatient encounter)</p><p><b>subject</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-d7e33c3b-e90b-464e-a5eb-a92f60c71542\">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</a></p><p><b>basedOn</b>: <a href=\"ServiceRequest-ExampleERefServiceRequest.html\">ServiceRequest: identifier = https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/3056/service-request#REF-2026-000123; requisition = urn:oid:1.2.840.113619.21.1.2#REF-2026-001234; status = active; intent = order; category = Emergency; occurrence[x] = 2026-06-18 08:30:00+0800; authoredOn = 2026-06-18 08:30:00+0800; reasonCode = Severe pre-eclampsia requiring IV antihypertensive, seizure prophylaxis, and maternal-fetal monitoring; note = Ana Reyes, 38-year-old G2P1, 32 weeks AOG. BP 180/110 mmHg with severe headache, dizziness, and blurring of vision. Proteinuria 3+. Referred for urgent management of severe pre-eclampsia.</a></p><h3>Participants</h3><table class=\"grid\"><tr><td style=\"display: none\">-</td><td><b>Type</b></td><td><b>Individual</b></td></tr><tr><td style=\"display: none\">*</td><td><span title=\"Codes:{http://terminology.hl7.org/CodeSystem/v3-ParticipationType ATND}\">attender</span></td><td><a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-35108c5e-43c7-478c-bc84-eda21924947b\">Teresa Santos (official) (https://www.prc.gov.ph#6123457): Medical practitioner at Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513) (https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role#513-6123457)</a></td></tr></table><p><b>period</b>: 2026-06-18 11:00:00+0800 --&gt; 2026-06-24 10:00:00+0800</p><p><b>serviceProvider</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-8c97c63e-4dbf-45d5-894e-f671e385a126\">Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513)</a></p></div>"
+  ] ;
+  fhir:Encounter.status [ fhir:value "finished"] ;
+  fhir:Encounter.class [
+     fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/v3-ActCode" ] ;
+     fhir:Coding.code [ fhir:value "IMP" ] ;
+     fhir:Coding.display [ fhir:value "inpatient encounter" ]
+  ] ;
+  fhir:Encounter.subject [
+     fhir:Reference.reference [ fhir:value "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542" ]
+  ] ;
+  fhir:Encounter.basedOn [
+     fhir:index 0 ;
+     fhir:link <https://fhir.doh.gov.ph/pheref/ServiceRequest/ExampleERefServiceRequest> ;
+     fhir:Reference.reference [ fhir:value "ServiceRequest/ExampleERefServiceRequest" ]
+  ] ;
+  fhir:Encounter.participant [
+     fhir:index 0 ;
+     fhir:Encounter.participant.type [
+       fhir:index 0 ;
+       fhir:CodeableConcept.coding [
+         fhir:index 0 ;
+         fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/v3-ParticipationType" ] ;
+         fhir:Coding.code [ fhir:value "ATND" ] ;
+         fhir:Coding.display [ fhir:value "attender" ]
+       ]
+     ] ;
+     fhir:Encounter.participant.individual [
+       fhir:Reference.reference [ fhir:value "urn:uuid:35108c5e-43c7-478c-bc84-eda21924947b" ]
+     ]
+  ] ;
+  fhir:Encounter.period [
+     fhir:Period.start [ fhir:value "2026-06-18T11:00:00+08:00"^^xsd:dateTime ] ;
+     fhir:Period.end [ fhir:value "2026-06-24T10:00:00+08:00"^^xsd:dateTime ]
+  ] ;
+  fhir:Encounter.serviceProvider [
+     fhir:Reference.reference [ fhir:value "urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126" ]
+  ] .
+
+<urn:uuid:bd89856b-cdfe-401b-a0f9-e574bdeaa5c0> a fhir:Condition ;
+  fhir:Resource.id [ fhir:value "ExampleERefBackReferralInitialImpression"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-condition" ;
+       fhir:index 0 ;
+       fhir:link <https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-condition>
+     ]
+  ] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"Condition_ExampleERefBackReferralInitialImpression\"> </a><p class=\"res-header-id\"><b>Generated Narrative: Condition ExampleERefBackReferralInitialImpression</b></p><a name=\"ExampleERefBackReferralInitialImpression\"> </a><a name=\"hcExampleERefBackReferralInitialImpression\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-ereferral-condition.html\">PH eReferral Condition</a></p></div><p><b>clinicalStatus</b>: <span title=\"Codes:{http://terminology.hl7.org/CodeSystem/condition-clinical active}\">Active</span></p><p><b>verificationStatus</b>: <span title=\"Codes:{http://terminology.hl7.org/CodeSystem/condition-ver-status provisional}\">Provisional</span></p><p><b>category</b>: <span title=\"Codes:{http://terminology.hl7.org/CodeSystem/condition-category encounter-diagnosis}\">Encounter Diagnosis</span></p><p><b>code</b>: <span title=\"Codes:{http://snomed.info/sct 398254007}\">Severe pre-eclampsia, 32 weeks AOG, G2P1</span></p><p><b>subject</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-d7e33c3b-e90b-464e-a5eb-a92f60c71542\">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</a></p><p><b>encounter</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-51f71c33-07d3-4f96-98cb-8ad15703ad8a\">Encounter: status = finished; class = inpatient encounter (ActCode#IMP); period = 2026-06-18 11:00:00+0800 --&gt; 2026-06-24 10:00:00+0800</a></p><p><b>recordedDate</b>: 2026-06-18 11:30:00+0800</p></div>"
+  ] ;
+  fhir:Condition.clinicalStatus [
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/condition-clinical" ] ;
+       fhir:Coding.code [ fhir:value "active" ]
+     ]
+  ] ;
+  fhir:Condition.verificationStatus [
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/condition-ver-status" ] ;
+       fhir:Coding.code [ fhir:value "provisional" ] ;
+       fhir:Coding.display [ fhir:value "Provisional" ]
+     ]
+  ] ;
+  fhir:Condition.category [
+     fhir:index 0 ;
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/condition-category" ] ;
+       fhir:Coding.code [ fhir:value "encounter-diagnosis" ] ;
+       fhir:Coding.display [ fhir:value "Encounter Diagnosis" ]
+     ]
+  ] ;
+  fhir:Condition.code [
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       a sct:398254007 ;
+       fhir:Coding.system [ fhir:value "http://snomed.info/sct" ] ;
+       fhir:Coding.code [ fhir:value "398254007" ] ;
+       fhir:Coding.display [ fhir:value "Pre-eclampsia" ]
+     ] ;
+     fhir:CodeableConcept.text [ fhir:value "Severe pre-eclampsia, 32 weeks AOG, G2P1" ]
+  ] ;
+  fhir:Condition.subject [
+     fhir:Reference.reference [ fhir:value "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542" ]
+  ] ;
+  fhir:Condition.encounter [
+     fhir:Reference.reference [ fhir:value "urn:uuid:51f71c33-07d3-4f96-98cb-8ad15703ad8a" ]
+  ] ;
+  fhir:Condition.recordedDate [ fhir:value "2026-06-18T11:30:00+08:00"^^xsd:dateTime] .
+
+<urn:uuid:2ce01785-7686-473d-ac6a-13cd58bc6edd> a fhir:Condition ;
+  fhir:Resource.id [ fhir:value "ExampleERefBackReferralFinalDiagnosis"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-condition" ;
+       fhir:index 0 ;
+       fhir:link <https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-condition>
+     ]
+  ] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"Condition_ExampleERefBackReferralFinalDiagnosis\"> </a><p class=\"res-header-id\"><b>Generated Narrative: Condition ExampleERefBackReferralFinalDiagnosis</b></p><a name=\"ExampleERefBackReferralFinalDiagnosis\"> </a><a name=\"hcExampleERefBackReferralFinalDiagnosis\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-ereferral-condition.html\">PH eReferral Condition</a></p></div><p><b>clinicalStatus</b>: <span title=\"Codes:{http://terminology.hl7.org/CodeSystem/condition-clinical active}\">Active</span></p><p><b>verificationStatus</b>: <span title=\"Codes:{http://terminology.hl7.org/CodeSystem/condition-ver-status confirmed}\">Confirmed</span></p><p><b>category</b>: <span title=\"Codes:{http://terminology.hl7.org/CodeSystem/condition-category encounter-diagnosis}\">Encounter Diagnosis</span></p><p><b>code</b>: <span title=\"Codes:{http://hl7.org/fhir/sid/icd-10 O14.1}, {http://snomed.info/sct 46764007}\">O14.1 Severe pre-eclampsia, delivered by emergency cesarean section at 32 weeks AOG</span></p><p><b>subject</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-d7e33c3b-e90b-464e-a5eb-a92f60c71542\">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</a></p><p><b>encounter</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-51f71c33-07d3-4f96-98cb-8ad15703ad8a\">Encounter: status = finished; class = inpatient encounter (ActCode#IMP); period = 2026-06-18 11:00:00+0800 --&gt; 2026-06-24 10:00:00+0800</a></p><p><b>recordedDate</b>: 2026-06-24 09:30:00+0800</p></div>"
+  ] ;
+  fhir:Condition.clinicalStatus [
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/condition-clinical" ] ;
+       fhir:Coding.code [ fhir:value "active" ]
+     ]
+  ] ;
+  fhir:Condition.verificationStatus [
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/condition-ver-status" ] ;
+       fhir:Coding.code [ fhir:value "confirmed" ] ;
+       fhir:Coding.display [ fhir:value "Confirmed" ]
+     ]
+  ] ;
+  fhir:Condition.category [
+     fhir:index 0 ;
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/condition-category" ] ;
+       fhir:Coding.code [ fhir:value "encounter-diagnosis" ] ;
+       fhir:Coding.display [ fhir:value "Encounter Diagnosis" ]
+     ]
+  ] ;
+  fhir:Condition.code [
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "http://hl7.org/fhir/sid/icd-10" ] ;
+       fhir:Coding.code [ fhir:value "O14.1" ] ;
+       fhir:Coding.display [ fhir:value "Severe pre-eclampsia" ]
+     ], [
+       fhir:index 1 ;
+       a sct:46764007 ;
+       fhir:Coding.system [ fhir:value "http://snomed.info/sct" ] ;
+       fhir:Coding.code [ fhir:value "46764007" ] ;
+       fhir:Coding.display [ fhir:value "Severe pre-eclampsia" ]
+     ] ;
+     fhir:CodeableConcept.text [ fhir:value "O14.1 Severe pre-eclampsia, delivered by emergency cesarean section at 32 weeks AOG" ]
+  ] ;
+  fhir:Condition.subject [
+     fhir:Reference.reference [ fhir:value "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542" ]
+  ] ;
+  fhir:Condition.encounter [
+     fhir:Reference.reference [ fhir:value "urn:uuid:51f71c33-07d3-4f96-98cb-8ad15703ad8a" ]
+  ] ;
+  fhir:Condition.recordedDate [ fhir:value "2026-06-24T09:30:00+08:00"^^xsd:dateTime] .
+
+<urn:uuid:ada613d3-7cce-432d-9cc6-9c6519eb7b42> a fhir:Observation ;
+  fhir:Resource.id [ fhir:value "ExampleERefBackReferralPhysicalExam"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-observation" ;
+       fhir:index 0 ;
+       fhir:link <https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-observation>
+     ]
+  ] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"Observation_ExampleERefBackReferralPhysicalExam\"> </a><p class=\"res-header-id\"><b>Generated Narrative: Observation ExampleERefBackReferralPhysicalExam</b></p><a name=\"ExampleERefBackReferralPhysicalExam\"> </a><a name=\"hcExampleERefBackReferralPhysicalExam\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-ereferral-observation.html\">PH eReferral Observation</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title=\"Codes:{http://terminology.hl7.org/CodeSystem/observation-category exam}\">Exam</span></p><p><b>code</b>: <span title=\"Codes:{http://loinc.org 10210-3}\">Physical findings of General status Narrative</span></p><p><b>subject</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-d7e33c3b-e90b-464e-a5eb-a92f60c71542\">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</a></p><p><b>encounter</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-51f71c33-07d3-4f96-98cb-8ad15703ad8a\">Encounter: status = finished; class = inpatient encounter (ActCode#IMP); period = 2026-06-18 11:00:00+0800 --&gt; 2026-06-24 10:00:00+0800</a></p><p><b>effective</b>: 2026-06-24 08:00:00+0800</p><p><b>performer</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-35108c5e-43c7-478c-bc84-eda21924947b\">Teresa Santos (official) (https://www.prc.gov.ph#6123457): Medical practitioner at Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513) (https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role#513-6123457)</a></p><p><b>value</b>: Conscious, coherent, ambulatory. BP 130/85 mmHg, HR 84/min, RR 18/min, afebrile. No headache or visual disturbance. Uterus well contracted. Cesarean wound clean and dry. No edema.</p></div>"
+  ] ;
+  fhir:Observation.status [ fhir:value "final"] ;
+  fhir:Observation.category [
+     fhir:index 0 ;
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/observation-category" ] ;
+       fhir:Coding.code [ fhir:value "exam" ] ;
+       fhir:Coding.display [ fhir:value "Exam" ]
+     ]
+  ] ;
+  fhir:Observation.code [
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       a loinc:10210-3 ;
+       fhir:Coding.system [ fhir:value "http://loinc.org" ] ;
+       fhir:Coding.code [ fhir:value "10210-3" ] ;
+       fhir:Coding.display [ fhir:value "Physical findings of General status Narrative" ]
+     ]
+  ] ;
+  fhir:Observation.subject [
+     fhir:Reference.reference [ fhir:value "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542" ]
+  ] ;
+  fhir:Observation.encounter [
+     fhir:Reference.reference [ fhir:value "urn:uuid:51f71c33-07d3-4f96-98cb-8ad15703ad8a" ]
+  ] ;
+  fhir:Observation.effectiveDateTime [ fhir:value "2026-06-24T08:00:00+08:00"^^xsd:dateTime] ;
+  fhir:Observation.performer [
+     fhir:index 0 ;
+     fhir:Reference.reference [ fhir:value "urn:uuid:35108c5e-43c7-478c-bc84-eda21924947b" ]
+  ] ;
+  fhir:Observation.valueString [ fhir:value "Conscious, coherent, ambulatory. BP 130/85 mmHg, HR 84/min, RR 18/min, afebrile. No headache or visual disturbance. Uterus well contracted. Cesarean wound clean and dry. No edema."] .
+
+<urn:uuid:648f36aa-9cb2-4da3-80eb-5900116dde81> a fhir:Procedure ;
+  fhir:Resource.id [ fhir:value "ExampleERefBackReferralProcedure"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-procedure" ;
+       fhir:index 0 ;
+       fhir:link <https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-procedure>
+     ]
+  ] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"Procedure_ExampleERefBackReferralProcedure\"> </a><p class=\"res-header-id\"><b>Generated Narrative: Procedure ExampleERefBackReferralProcedure</b></p><a name=\"ExampleERefBackReferralProcedure\"> </a><a name=\"hcExampleERefBackReferralProcedure\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-ereferral-procedure.html\">PH eReferral Procedure</a></p></div><p><b>status</b>: Completed</p><p><b>code</b>: <span title=\"Codes:{http://snomed.info/sct 274130007}\">Emergency cesarean section</span></p><p><b>subject</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-d7e33c3b-e90b-464e-a5eb-a92f60c71542\">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</a></p><p><b>encounter</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-51f71c33-07d3-4f96-98cb-8ad15703ad8a\">Encounter: status = finished; class = inpatient encounter (ActCode#IMP); period = 2026-06-18 11:00:00+0800 --&gt; 2026-06-24 10:00:00+0800</a></p><p><b>performed</b>: 2026-06-19 14:00:00+0800</p><p><b>note</b>: </p><blockquote><div><p>Magnesium sulfate seizure prophylaxis for 24 hours, IV hydralazine for BP control, betamethasone for fetal lung maturity. Emergency cesarean section on 19 June 2026 at 32 weeks AOG; live preterm baby admitted to NICU. Postpartum BP controlled on oral methyldopa.</p>\n</div></blockquote></div>"
+  ] ;
+  fhir:Procedure.status [ fhir:value "completed"] ;
+  fhir:Procedure.code [
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       a sct:274130007 ;
+       fhir:Coding.system [ fhir:value "http://snomed.info/sct" ] ;
+       fhir:Coding.code [ fhir:value "274130007" ] ;
+       fhir:Coding.display [ fhir:value "Emergency cesarean section" ]
+     ]
+  ] ;
+  fhir:Procedure.subject [
+     fhir:Reference.reference [ fhir:value "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542" ]
+  ] ;
+  fhir:Procedure.encounter [
+     fhir:Reference.reference [ fhir:value "urn:uuid:51f71c33-07d3-4f96-98cb-8ad15703ad8a" ]
+  ] ;
+  fhir:Procedure.performedDateTime [ fhir:value "2026-06-19T14:00:00+08:00"^^xsd:dateTime] ;
+  fhir:Procedure.note [
+     fhir:index 0 ;
+     fhir:Annotation.text [ fhir:value "Magnesium sulfate seizure prophylaxis for 24 hours, IV hydralazine for BP control, betamethasone for fetal lung maturity. Emergency cesarean section on 19 June 2026 at 32 weeks AOG; live preterm baby admitted to NICU. Postpartum BP controlled on oral methyldopa." ]
+  ] .
+
+<urn:uuid:8b0d2b42-3821-4f75-9854-a2b10498bfa3> a fhir:DiagnosticReport ;
+  fhir:Resource.id [ fhir:value "ExampleERefBackReferralDiagnosticReport"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-diagnostic-report" ;
+       fhir:index 0 ;
+       fhir:link <https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-diagnostic-report>
+     ]
+  ] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"DiagnosticReport_ExampleERefBackReferralDiagnosticReport\"> </a><p class=\"res-header-id\"><b>Generated Narrative: DiagnosticReport ExampleERefBackReferralDiagnosticReport</b></p><a name=\"ExampleERefBackReferralDiagnosticReport\"> </a><a name=\"hcExampleERefBackReferralDiagnosticReport\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-ereferral-diagnostic-report.html\">PH eReferral DiagnosticReport</a></p></div><h2><span title=\"Codes:{http://loinc.org 58410-2}\">CBC panel - Blood by Automated count</span> </h2><table class=\"grid\"><tr><td>Subject</td><td>Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</td></tr><tr><td>Relevant Time</td><td>2026-06-23 06:00:00+0800</td></tr><tr><td>Presented Form</td><td> application/pdf: JVBERi0xLjQKJSBFeGFtcGxlIENCQyBy...</td></tr></table><p><b>Report Details</b></p><p>Hemoglobin 105 g/L, platelets 182 x10^9/L. Mild postpartum anemia; platelets normal.</p></div>"
+  ] ;
+  fhir:DiagnosticReport.status [ fhir:value "final"] ;
+  fhir:DiagnosticReport.code [
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       a loinc:58410-2 ;
+       fhir:Coding.system [ fhir:value "http://loinc.org" ] ;
+       fhir:Coding.code [ fhir:value "58410-2" ] ;
+       fhir:Coding.display [ fhir:value "CBC panel - Blood by Automated count" ]
+     ]
+  ] ;
+  fhir:DiagnosticReport.subject [
+     fhir:Reference.reference [ fhir:value "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542" ]
+  ] ;
+  fhir:DiagnosticReport.encounter [
+     fhir:Reference.reference [ fhir:value "urn:uuid:51f71c33-07d3-4f96-98cb-8ad15703ad8a" ]
+  ] ;
+  fhir:DiagnosticReport.effectiveDateTime [ fhir:value "2026-06-23T06:00:00+08:00"^^xsd:dateTime] ;
+  fhir:DiagnosticReport.conclusion [ fhir:value "Hemoglobin 105 g/L, platelets 182 x10^9/L. Mild postpartum anemia; platelets normal."] ;
+  fhir:DiagnosticReport.presentedForm [
+     fhir:index 0 ;
+     fhir:Attachment.contentType [ fhir:value "application/pdf" ] ;
+     fhir:Attachment.data [ fhir:value "JVBERi0xLjQKJSBFeGFtcGxlIENCQyByZXBvcnQK"^^xsd:base64Binary ] ;
+     fhir:Attachment.title [ fhir:value "CBC Results — DRSTMH, 23 June 2026" ]
+  ] .
+
+<urn:uuid:6cb96424-180d-47b3-9d18-e0a34ef2e762> a fhir:MedicationRequest ;
+  fhir:Resource.id [ fhir:value "ExampleERefDischargeMedicationMethyldopa"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-medication-request" ;
+       fhir:index 0 ;
+       fhir:link <https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-medication-request>
+     ]
+  ] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"MedicationRequest_ExampleERefDischargeMedicationMethyldopa\"> </a><p class=\"res-header-id\"><b>Generated Narrative: MedicationRequest ExampleERefDischargeMedicationMethyldopa</b></p><a name=\"ExampleERefDischargeMedicationMethyldopa\"> </a><a name=\"hcExampleERefDischargeMedicationMethyldopa\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-ereferral-medication-request.html\">PH eReferral MedicationRequest</a></p></div><p><b>status</b>: Active</p><p><b>intent</b>: Order</p><p><b>medication</b>: <span title=\"Codes:\">Methyldopa 250 mg tablet, oral</span></p><p><b>subject</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-d7e33c3b-e90b-464e-a5eb-a92f60c71542\">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</a></p><p><b>encounter</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-51f71c33-07d3-4f96-98cb-8ad15703ad8a\">Encounter: status = finished; class = inpatient encounter (ActCode#IMP); period = 2026-06-18 11:00:00+0800 --&gt; 2026-06-24 10:00:00+0800</a></p><p><b>authoredOn</b>: 2026-06-24 09:45:00+0800</p><p><b>requester</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-35108c5e-43c7-478c-bc84-eda21924947b\">Teresa Santos (official) (https://www.prc.gov.ph#6123457): Medical practitioner at Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513) (https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role#513-6123457)</a></p><h3>DosageInstructions</h3><table class=\"grid\"><tr><td style=\"display: none\">-</td><td><b>Text</b></td><td><b>PatientInstruction</b></td></tr><tr><td style=\"display: none\">*</td><td>250 mg by mouth every 8 hours</td><td>Take 1 tablet three times a day. Do not stop unless told by your doctor at the health center.</td></tr></table></div>"
+  ] ;
+  fhir:MedicationRequest.status [ fhir:value "active"] ;
+  fhir:MedicationRequest.intent [ fhir:value "order"] ;
+  fhir:MedicationRequest.medicationCodeableConcept [
+     fhir:CodeableConcept.text [ fhir:value "Methyldopa 250 mg tablet, oral" ]
+  ] ;
+  fhir:MedicationRequest.subject [
+     fhir:Reference.reference [ fhir:value "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542" ]
+  ] ;
+  fhir:MedicationRequest.encounter [
+     fhir:Reference.reference [ fhir:value "urn:uuid:51f71c33-07d3-4f96-98cb-8ad15703ad8a" ]
+  ] ;
+  fhir:MedicationRequest.authoredOn [ fhir:value "2026-06-24T09:45:00+08:00"^^xsd:dateTime] ;
+  fhir:MedicationRequest.requester [
+     fhir:Reference.reference [ fhir:value "urn:uuid:35108c5e-43c7-478c-bc84-eda21924947b" ]
+  ] ;
+  fhir:MedicationRequest.dosageInstruction [
+     fhir:index 0 ;
+     fhir:Dosage.text [ fhir:value "250 mg by mouth every 8 hours" ] ;
+     fhir:Dosage.patientInstruction [ fhir:value "Take 1 tablet three times a day. Do not stop unless told by your doctor at the health center." ]
+  ] .
+
+<urn:uuid:932277b6-8fdd-49fa-aa4a-651490f5e1f0> a fhir:MedicationRequest ;
+  fhir:Resource.id [ fhir:value "ExampleERefDischargeMedicationFerrousSulfate"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-medication-request" ;
+       fhir:index 0 ;
+       fhir:link <https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-medication-request>
+     ]
+  ] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"MedicationRequest_ExampleERefDischargeMedicationFerrousSulfate\"> </a><p class=\"res-header-id\"><b>Generated Narrative: MedicationRequest ExampleERefDischargeMedicationFerrousSulfate</b></p><a name=\"ExampleERefDischargeMedicationFerrousSulfate\"> </a><a name=\"hcExampleERefDischargeMedicationFerrousSulfate\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-ereferral-medication-request.html\">PH eReferral MedicationRequest</a></p></div><p><b>status</b>: Active</p><p><b>intent</b>: Order</p><p><b>medication</b>: <span title=\"Codes:\">Ferrous sulfate 325 mg tablet, oral</span></p><p><b>subject</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-d7e33c3b-e90b-464e-a5eb-a92f60c71542\">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</a></p><p><b>encounter</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-51f71c33-07d3-4f96-98cb-8ad15703ad8a\">Encounter: status = finished; class = inpatient encounter (ActCode#IMP); period = 2026-06-18 11:00:00+0800 --&gt; 2026-06-24 10:00:00+0800</a></p><p><b>authoredOn</b>: 2026-06-24 09:45:00+0800</p><p><b>requester</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-35108c5e-43c7-478c-bc84-eda21924947b\">Teresa Santos (official) (https://www.prc.gov.ph#6123457): Medical practitioner at Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513) (https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role#513-6123457)</a></p><h3>DosageInstructions</h3><table class=\"grid\"><tr><td style=\"display: none\">-</td><td><b>Text</b></td><td><b>PatientInstruction</b></td></tr><tr><td style=\"display: none\">*</td><td>325 mg by mouth once a day</td><td>Take 1 tablet once a day after breakfast for 3 months.</td></tr></table></div>"
+  ] ;
+  fhir:MedicationRequest.status [ fhir:value "active"] ;
+  fhir:MedicationRequest.intent [ fhir:value "order"] ;
+  fhir:MedicationRequest.medicationCodeableConcept [
+     fhir:CodeableConcept.text [ fhir:value "Ferrous sulfate 325 mg tablet, oral" ]
+  ] ;
+  fhir:MedicationRequest.subject [
+     fhir:Reference.reference [ fhir:value "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542" ]
+  ] ;
+  fhir:MedicationRequest.encounter [
+     fhir:Reference.reference [ fhir:value "urn:uuid:51f71c33-07d3-4f96-98cb-8ad15703ad8a" ]
+  ] ;
+  fhir:MedicationRequest.authoredOn [ fhir:value "2026-06-24T09:45:00+08:00"^^xsd:dateTime] ;
+  fhir:MedicationRequest.requester [
+     fhir:Reference.reference [ fhir:value "urn:uuid:35108c5e-43c7-478c-bc84-eda21924947b" ]
+  ] ;
+  fhir:MedicationRequest.dosageInstruction [
+     fhir:index 0 ;
+     fhir:Dosage.text [ fhir:value "325 mg by mouth once a day" ] ;
+     fhir:Dosage.patientInstruction [ fhir:value "Take 1 tablet once a day after breakfast for 3 months." ]
+  ] .
+
+<urn:uuid:27f134dc-11d3-48e3-bd83-56b751d8144e> a fhir:MedicationStatement ;
+  fhir:Resource.id [ fhir:value "ExampleERefTreatmentRegimenAntihypertensive"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-medication-statement" ;
+       fhir:index 0 ;
+       fhir:link <https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-medication-statement>
+     ]
+  ] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"MedicationStatement_ExampleERefTreatmentRegimenAntihypertensive\"> </a><p class=\"res-header-id\"><b>Generated Narrative: MedicationStatement ExampleERefTreatmentRegimenAntihypertensive</b></p><a name=\"ExampleERefTreatmentRegimenAntihypertensive\"> </a><a name=\"hcExampleERefTreatmentRegimenAntihypertensive\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-ereferral-medication-statement.html\">PH eReferral MedicationStatement</a></p></div><p><b>status</b>: Active</p><p><b>medication</b>: <span title=\"Codes:\">Methyldopa 250 mg three times a day (postpartum antihypertensive regimen)</span></p><p><b>subject</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-d7e33c3b-e90b-464e-a5eb-a92f60c71542\">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</a></p><p><b>context</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-51f71c33-07d3-4f96-98cb-8ad15703ad8a\">Encounter: status = finished; class = inpatient encounter (ActCode#IMP); period = 2026-06-18 11:00:00+0800 --&gt; 2026-06-24 10:00:00+0800</a></p><p><b>effective</b>: 2026-06-19 --&gt; (ongoing)</p></div>"
+  ] ;
+  fhir:MedicationStatement.status [ fhir:value "active"] ;
+  fhir:MedicationStatement.medicationCodeableConcept [
+     fhir:CodeableConcept.text [ fhir:value "Methyldopa 250 mg three times a day (postpartum antihypertensive regimen)" ]
+  ] ;
+  fhir:MedicationStatement.subject [
+     fhir:Reference.reference [ fhir:value "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542" ]
+  ] ;
+  fhir:MedicationStatement.context [
+     fhir:Reference.reference [ fhir:value "urn:uuid:51f71c33-07d3-4f96-98cb-8ad15703ad8a" ]
+  ] ;
+  fhir:MedicationStatement.effectivePeriod [
+     fhir:Period.start [ fhir:value "2026-06-19"^^xsd:date ]
+  ] .
+
+<urn:uuid:a163b82d-ba20-440f-a316-ee51f19b84bc> a fhir:MedicationStatement ;
+  fhir:Resource.id [ fhir:value "ExampleERefTreatmentNotGivenCalcium"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-medication-statement" ;
+       fhir:index 0 ;
+       fhir:link <https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-medication-statement>
+     ]
+  ] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"MedicationStatement_ExampleERefTreatmentNotGivenCalcium\"> </a><p class=\"res-header-id\"><b>Generated Narrative: MedicationStatement ExampleERefTreatmentNotGivenCalcium</b></p><a name=\"ExampleERefTreatmentNotGivenCalcium\"> </a><a name=\"hcExampleERefTreatmentNotGivenCalcium\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-ereferral-medication-statement.html\">PH eReferral MedicationStatement</a></p></div><p><b>status</b>: Not Taken</p><p><b>statusReason</b>: <span title=\"Codes:\">Held while on magnesium sulfate and nothing by mouth before surgery. Resume at the health center if still indicated.</span></p><p><b>medication</b>: <span title=\"Codes:\">Calcium carbonate 500 mg three times a day</span></p><p><b>subject</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-d7e33c3b-e90b-464e-a5eb-a92f60c71542\">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</a></p><p><b>context</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-51f71c33-07d3-4f96-98cb-8ad15703ad8a\">Encounter: status = finished; class = inpatient encounter (ActCode#IMP); period = 2026-06-18 11:00:00+0800 --&gt; 2026-06-24 10:00:00+0800</a></p></div>"
+  ] ;
+  fhir:MedicationStatement.status [ fhir:value "not-taken"] ;
+  fhir:MedicationStatement.statusReason [
+     fhir:index 0 ;
+     fhir:CodeableConcept.text [ fhir:value "Held while on magnesium sulfate and nothing by mouth before surgery. Resume at the health center if still indicated." ]
+  ] ;
+  fhir:MedicationStatement.medicationCodeableConcept [
+     fhir:CodeableConcept.text [ fhir:value "Calcium carbonate 500 mg three times a day" ]
+  ] ;
+  fhir:MedicationStatement.subject [
+     fhir:Reference.reference [ fhir:value "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542" ]
+  ] ;
+  fhir:MedicationStatement.context [
+     fhir:Reference.reference [ fhir:value "urn:uuid:51f71c33-07d3-4f96-98cb-8ad15703ad8a" ]
+  ] .
+
+<urn:uuid:ee086ca2-8d1d-46aa-a594-3a232a706970> a fhir:ServiceRequest ;
+  fhir:Resource.id [ fhir:value "ExampleERefBackReferralServiceRequest"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-back-referral-service-request" ;
+       fhir:index 0 ;
+       fhir:link <https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-back-referral-service-request>
+     ]
+  ] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"ServiceRequest_ExampleERefBackReferralServiceRequest\"> </a><p class=\"res-header-id\"><b>Generated Narrative: ServiceRequest ExampleERefBackReferralServiceRequest</b></p><a name=\"ExampleERefBackReferralServiceRequest\"> </a><a name=\"hcExampleERefBackReferralServiceRequest\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-ereferral-back-referral-service-request.html\">PH eReferral Back Referral ServiceRequest</a></p></div><p><b>identifier</b>: <code>https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/513/service-request</code>/REF-2026-000124</p><p><b>basedOn</b>: <a href=\"ServiceRequest-ExampleERefServiceRequest.html\">ServiceRequest: identifier = https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/3056/service-request#REF-2026-000123; requisition = urn:oid:1.2.840.113619.21.1.2#REF-2026-001234; status = active; intent = order; category = Emergency; occurrence[x] = 2026-06-18 08:30:00+0800; authoredOn = 2026-06-18 08:30:00+0800; reasonCode = Severe pre-eclampsia requiring IV antihypertensive, seizure prophylaxis, and maternal-fetal monitoring; note = Ana Reyes, 38-year-old G2P1, 32 weeks AOG. BP 180/110 mmHg with severe headache, dizziness, and blurring of vision. Proteinuria 3+. Referred for urgent management of severe pre-eclampsia.</a></p><p><b>status</b>: Active</p><p><b>intent</b>: Order</p><p><b>category</b>: <span title=\"Codes:{http://snomed.info/sct 440655000}\">Outpatient</span></p><p><b>priority</b>: Routine</p><p><b>code</b>: <span title=\"Codes:{https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow back-referral}\">Back referral</span></p><p><b>subject</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-d7e33c3b-e90b-464e-a5eb-a92f60c71542\">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</a></p><p><b>encounter</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-51f71c33-07d3-4f96-98cb-8ad15703ad8a\">Encounter: status = finished; class = inpatient encounter (ActCode#IMP); period = 2026-06-18 11:00:00+0800 --&gt; 2026-06-24 10:00:00+0800</a></p><p><b>authoredOn</b>: 2026-06-24 10:30:00+0800</p><p><b>requester</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-35108c5e-43c7-478c-bc84-eda21924947b\">Teresa Santos (official) (https://www.prc.gov.ph#6123457): Medical practitioner at Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513) (https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role#513-6123457)</a></p><p><b>performer</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-a038f451-6557-4b01-b05c-aa4ff967545b\">Kalibo Health Center (https://nhfr.doh.gov.ph/#3056)</a></p><p><b>reasonCode</b>: <span title=\"Codes:{http://snomed.info/sct 11429006}\">Postpartum follow-up of severe pre-eclampsia</span></p><p><b>reasonReference</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-2ce01785-7686-473d-ac6a-13cd58bc6edd\">Condition O14.1 Severe pre-eclampsia, delivered by emergency cesarean section at 32 weeks AOG</a></p><p><b>supportingInfo</b>: </p><ul><li><a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-ada613d3-7cce-432d-9cc6-9c6519eb7b42\">Observation Physical findings of General status Narrative</a></li><li><a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-bd89856b-cdfe-401b-a0f9-e574bdeaa5c0\">Condition Severe pre-eclampsia, 32 weeks AOG, G2P1</a></li><li><a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-648f36aa-9cb2-4da3-80eb-5900116dde81\">Procedure Emergency cesarean section</a></li><li><a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-8b0d2b42-3821-4f75-9854-a2b10498bfa3\">Diagnostic Report for 'CBC panel - Blood by Automated count' for '-&gt;Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)'</a></li><li><a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-6cb96424-180d-47b3-9d18-e0a34ef2e762\">MedicationRequest: status = active; intent = order; medication[x] = Methyldopa 250 mg tablet, oral; authoredOn = 2026-06-24 09:45:00+0800</a></li><li><a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-932277b6-8fdd-49fa-aa4a-651490f5e1f0\">MedicationRequest: status = active; intent = order; medication[x] = Ferrous sulfate 325 mg tablet, oral; authoredOn = 2026-06-24 09:45:00+0800</a></li><li><a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-27f134dc-11d3-48e3-bd83-56b751d8144e\">MedicationStatement: status = active; medication[x] = Methyldopa 250 mg three times a day (postpartum antihypertensive regimen); effective[x] = 2026-06-19 --&gt; (ongoing)</a></li><li><a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-a163b82d-ba20-440f-a316-ee51f19b84bc\">MedicationStatement: status = not-taken; statusReason = Held while on magnesium sulfate and nothing by mouth before surgery. Resume at the health center if still indicated.; medication[x] = Calcium carbonate 500 mg three times a day</a></li></ul><p><b>note</b>: </p><blockquote><div><p>Baby remains in the DRSTMH NICU. Mother counselled on family planning and breastfeeding.</p>\n</div></blockquote><p><b>patientInstruction</b>: Recommendations: Monitor BP twice a week; refer back if BP is 160/110 mmHg or higher. Continue methyldopa and ferrous sulfate.\nHome instructions: Keep the wound clean and dry. Return right away for severe headache, blurred vision, seizures, or heavy bleeding.\nFollow-up visit date: 2026-07-01.\nFollow-up facility: Kalibo Health Center (NHFR 3056).</p></div>"
+  ] ;
+  fhir:ServiceRequest.identifier [
+     fhir:index 0 ;
+     fhir:Identifier.system [ fhir:value "https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/513/service-request" ] ;
+     fhir:Identifier.value [ fhir:value "REF-2026-000124" ]
+  ] ;
+  fhir:ServiceRequest.basedOn [
+     fhir:index 0 ;
+     fhir:link <https://fhir.doh.gov.ph/pheref/ServiceRequest/ExampleERefServiceRequest> ;
+     fhir:Reference.reference [ fhir:value "ServiceRequest/ExampleERefServiceRequest" ]
+  ] ;
+  fhir:ServiceRequest.status [ fhir:value "active"] ;
+  fhir:ServiceRequest.intent [ fhir:value "order"] ;
+  fhir:ServiceRequest.category [
+     fhir:index 0 ;
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       a sct:440655000 ;
+       fhir:Coding.system [ fhir:value "http://snomed.info/sct" ] ;
+       fhir:Coding.code [ fhir:value "440655000" ] ;
+       fhir:Coding.display [ fhir:value "Outpatient environment" ]
+     ] ;
+     fhir:CodeableConcept.text [ fhir:value "Outpatient" ]
+  ] ;
+  fhir:ServiceRequest.priority [ fhir:value "routine"] ;
+  fhir:ServiceRequest.code [
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow" ] ;
+       fhir:Coding.code [ fhir:value "back-referral" ] ;
+       fhir:Coding.display [ fhir:value "Back referral" ]
+     ]
+  ] ;
+  fhir:ServiceRequest.subject [
+     fhir:Reference.reference [ fhir:value "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542" ]
+  ] ;
+  fhir:ServiceRequest.encounter [
+     fhir:Reference.reference [ fhir:value "urn:uuid:51f71c33-07d3-4f96-98cb-8ad15703ad8a" ]
+  ] ;
+  fhir:ServiceRequest.authoredOn [ fhir:value "2026-06-24T10:30:00+08:00"^^xsd:dateTime] ;
+  fhir:ServiceRequest.requester [
+     fhir:Reference.reference [ fhir:value "urn:uuid:35108c5e-43c7-478c-bc84-eda21924947b" ]
+  ] ;
+  fhir:ServiceRequest.performer [
+     fhir:index 0 ;
+     fhir:Reference.reference [ fhir:value "urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b" ]
+  ] ;
+  fhir:ServiceRequest.reasonCode [
+     fhir:index 0 ;
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       a sct:11429006 ;
+       fhir:Coding.system [ fhir:value "http://snomed.info/sct" ] ;
+       fhir:Coding.code [ fhir:value "11429006" ] ;
+       fhir:Coding.display [ fhir:value "Consultation" ]
+     ] ;
+     fhir:CodeableConcept.text [ fhir:value "Postpartum follow-up of severe pre-eclampsia" ]
+  ] ;
+  fhir:ServiceRequest.reasonReference [
+     fhir:index 0 ;
+     fhir:Reference.reference [ fhir:value "urn:uuid:2ce01785-7686-473d-ac6a-13cd58bc6edd" ]
+  ] ;
+  fhir:ServiceRequest.supportingInfo [
+     fhir:index 0 ;
+     fhir:Reference.reference [ fhir:value "urn:uuid:ada613d3-7cce-432d-9cc6-9c6519eb7b42" ]
+  ], [
+     fhir:index 1 ;
+     fhir:Reference.reference [ fhir:value "urn:uuid:bd89856b-cdfe-401b-a0f9-e574bdeaa5c0" ]
+  ], [
+     fhir:index 2 ;
+     fhir:Reference.reference [ fhir:value "urn:uuid:648f36aa-9cb2-4da3-80eb-5900116dde81" ]
+  ], [
+     fhir:index 3 ;
+     fhir:Reference.reference [ fhir:value "urn:uuid:8b0d2b42-3821-4f75-9854-a2b10498bfa3" ]
+  ], [
+     fhir:index 4 ;
+     fhir:Reference.reference [ fhir:value "urn:uuid:6cb96424-180d-47b3-9d18-e0a34ef2e762" ]
+  ], [
+     fhir:index 5 ;
+     fhir:Reference.reference [ fhir:value "urn:uuid:932277b6-8fdd-49fa-aa4a-651490f5e1f0" ]
+  ], [
+     fhir:index 6 ;
+     fhir:Reference.reference [ fhir:value "urn:uuid:27f134dc-11d3-48e3-bd83-56b751d8144e" ]
+  ], [
+     fhir:index 7 ;
+     fhir:Reference.reference [ fhir:value "urn:uuid:a163b82d-ba20-440f-a316-ee51f19b84bc" ]
+  ] ;
+  fhir:ServiceRequest.note [
+     fhir:index 0 ;
+     fhir:Annotation.text [ fhir:value "Baby remains in the DRSTMH NICU. Mother counselled on family planning and breastfeeding." ]
+  ] ;
+  fhir:ServiceRequest.patientInstruction [ fhir:value "Recommendations: Monitor BP twice a week; refer back if BP is 160/110 mmHg or higher. Continue methyldopa and ferrous sulfate.\nHome instructions: Keep the wound clean and dry. Return right away for severe headache, blurred vision, seizures, or heavy bleeding.\nFollow-up visit date: 2026-07-01.\nFollow-up facility: Kalibo Health Center (NHFR 3056)."] .
+
+<urn:uuid:87bedcd1-2528-43c5-aa14-fb82802574dd> a fhir:Task ;
+  fhir:Resource.id [ fhir:value "ExampleERefBackReferralTaskRequested"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-task" ;
+       fhir:index 0 ;
+       fhir:link <https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-task>
+     ]
+  ] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"Task_ExampleERefBackReferralTaskRequested\"> </a><p class=\"res-header-id\"><b>Generated Narrative: Task ExampleERefBackReferralTaskRequested</b></p><a name=\"ExampleERefBackReferralTaskRequested\"> </a><a name=\"hcExampleERefBackReferralTaskRequested\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-ereferral-task.html\">PH eReferral Task</a></p></div><p><b>status</b>: Requested</p><p><b>intent</b>: order</p><p><b>code</b>: <span title=\"Codes:{https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow back-referral}\">Back referral</span></p><p><b>focus</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-ee086ca2-8d1d-46aa-a594-3a232a706970\">ServiceRequest Back referral</a></p><p><b>for</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-d7e33c3b-e90b-464e-a5eb-a92f60c71542\">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</a></p><p><b>authoredOn</b>: 2026-06-24 10:30:00+0800</p><p><b>lastModified</b>: 2026-06-24 10:30:00+0800</p><p><b>requester</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-35108c5e-43c7-478c-bc84-eda21924947b\">Teresa Santos (official) (https://www.prc.gov.ph#6123457): Medical practitioner at Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513) (https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role#513-6123457)</a></p><p><b>owner</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-a038f451-6557-4b01-b05c-aa4ff967545b\">Kalibo Health Center (https://nhfr.doh.gov.ph/#3056)</a></p></div>"
+  ] ;
+  fhir:Task.status [ fhir:value "requested"] ;
+  fhir:Task.intent [ fhir:value "order"] ;
+  fhir:Task.code [
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow" ] ;
+       fhir:Coding.code [ fhir:value "back-referral" ] ;
+       fhir:Coding.display [ fhir:value "Back referral" ]
+     ]
+  ] ;
+  fhir:Task.focus [
+     fhir:Reference.reference [ fhir:value "urn:uuid:ee086ca2-8d1d-46aa-a594-3a232a706970" ]
+  ] ;
+  fhir:Task.for [
+     fhir:Reference.reference [ fhir:value "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542" ]
+  ] ;
+  fhir:Task.authoredOn [ fhir:value "2026-06-24T10:30:00+08:00"^^xsd:dateTime] ;
+  fhir:Task.lastModified [ fhir:value "2026-06-24T10:30:00+08:00"^^xsd:dateTime] ;
+  fhir:Task.requester [
+     fhir:Reference.reference [ fhir:value "urn:uuid:35108c5e-43c7-478c-bc84-eda21924947b" ]
+  ] ;
+  fhir:Task.owner [
+     fhir:Reference.reference [ fhir:value "urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b" ]
+  ] .
+
+<urn:uuid:db836657-f2d5-4123-bb33-b42b563143f3> a fhir:Provenance ;
+  fhir:Resource.id [ fhir:value "ExampleERefBackReferralProvenance"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-provenance" ;
+       fhir:index 0 ;
+       fhir:link <https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-provenance>
+     ]
+  ] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"Provenance_ExampleERefBackReferralProvenance\"> </a><p class=\"res-header-id\"><b>Generated Narrative: Provenance ExampleERefBackReferralProvenance</b></p><a name=\"ExampleERefBackReferralProvenance\"> </a><a name=\"hcExampleERefBackReferralProvenance\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-ereferral-provenance.html\">PH eReferral Provenance</a></p></div><p>Provenance for <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-ee086ca2-8d1d-46aa-a594-3a232a706970\">ServiceRequest Back referral</a></p><p>Summary</p><table class=\"grid\"><tr><td>Recorded</td><td>2026-06-24 10:30:00+0800</td></tr><tr><td>Activity</td><td><span title=\"Codes:{http://terminology.hl7.org/CodeSystem/v3-DataOperation CREATE}\">create</span></td></tr></table><p><b>Agents</b></p><table class=\"grid\"><tr><td><b>Type</b></td><td><b>who</b></td><td><b>On Behalf Of</b></td></tr><tr><td><span title=\"Codes:{http://terminology.hl7.org/CodeSystem/provenance-participant-type author}\">Author</span></td><td><a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-35108c5e-43c7-478c-bc84-eda21924947b\">Teresa Santos (official) (https://www.prc.gov.ph#6123457): Medical practitioner at Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513) (https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role#513-6123457)</a></td><td><a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-8c97c63e-4dbf-45d5-894e-f671e385a126\">Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513)</a></td></tr></table></div>"
+  ] ;
+  fhir:Provenance.target [
+     fhir:index 0 ;
+     fhir:Reference.reference [ fhir:value "urn:uuid:ee086ca2-8d1d-46aa-a594-3a232a706970" ]
+  ] ;
+  fhir:Provenance.recorded [ fhir:value "2026-06-24T10:30:00+08:00"^^xsd:dateTime] ;
+  fhir:Provenance.activity [
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/v3-DataOperation" ] ;
+       fhir:Coding.code [ fhir:value "CREATE" ] ;
+       fhir:Coding.display [ fhir:value "create" ]
+     ]
+  ] ;
+  fhir:Provenance.agent [
+     fhir:index 0 ;
+     fhir:Provenance.agent.type [
+       fhir:CodeableConcept.coding [
+         fhir:index 0 ;
+         fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/provenance-participant-type" ] ;
+         fhir:Coding.code [ fhir:value "author" ] ;
+         fhir:Coding.display [ fhir:value "Author" ]
+       ]
+     ] ;
+     fhir:Provenance.agent.who [
+       fhir:Reference.reference [ fhir:value "urn:uuid:35108c5e-43c7-478c-bc84-eda21924947b" ]
+     ] ;
+     fhir:Provenance.agent.onBehalfOf [
+       fhir:Reference.reference [ fhir:value "urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126" ]
+     ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://fhir.doh.gov.ph/pheref/Bundle/ExampleERefBackReferralBundle.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

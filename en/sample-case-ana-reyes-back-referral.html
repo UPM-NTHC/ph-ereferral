@@ -1,0 +1,831 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Sample Case Ana Reyes Back Referral - PH eReferral Implementation Guide v0.2.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<style>
+.ph-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+
+.ph-table {
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.95em;
+  box-shadow: 0 1px 3px rgba(0,0,0,1);
+}
+
+.ph-table table {
+  width: 100%;
+  }
+
+.ph-table thead {
+  display: table-header-group;
+}
+
+.ph-table th {
+  background-color: #555555;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 10px 14px;
+  text-align: left;
+  border: 1px solid #444444;
+}
+
+.ph-table td {
+  padding: 8px 14px;
+  border: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+.ph-table tbody tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+.ph-table tbody tr:nth-child(even) {
+  background-color: #f7fafc;
+}
+
+.ph-table tbody tr:hover {
+  background-color: #ebf8ff;
+  transition: background-color 0.2s ease;
+}
+
+.ph-table td code {
+  background-color: #edf2f7;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+</style>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"11"}
+    h3,h4,h5,h6{--heading-prefix:"11"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">PH eReferral Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">0.2.0 - ci-build
+
+
+
+  <img alt="Philippines flag" src="../assets/images/phl.svg" height="16" title="Philippines"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Implementation
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="sample-case-ana-reyes.html">Submit a Forward Referral (Ana Reyes)</a>
+      </li>
+      <li>
+        <a href="sample-case-ana-reyes-back-referral.html">Submit a Back Referral (Ana Reyes)</a>
+      </li>
+      <li>
+        <a href="referral-state.html">Capturing Referral State</a>
+      </li>
+      <li>
+        <a href="connectathon-readiness.html">Connectathon Readiness</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Guidance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="who-smart-l1.html">WHO SMART L1 Basis</a>
+      </li>
+      <li>
+        <a href="referral-workflow.html">Referral Workflow</a>
+      </li>
+      <li>
+        <a href="logical-information-model.html">Logical Information Model</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="artifacts.html">Artifacts Summary</a>
+      </li>
+      <li>
+        <a href="toc.html">Table of Contents</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">References
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="data-dictionary.html">Data Dictionary</a>
+      </li>
+      <li>
+        <a href="references.html">Source Documents</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Release and Review
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="v01-scope.html">Scope and Release Notes</a>
+      </li>
+      <li>
+        <a href="coverage-map.html">Coverage Map</a>
+      </li>
+      <li>
+        <a href="decision-log.html">Decision Log</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Sample Case Ana Reyes Back Referral</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">PH eReferral Implementation Guide - Local Development build (v0.2.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://fhir.doh.gov.ph/pheref/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>Sample Case Ana Reyes Back Referral</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div>
+<!-- do not remove - needed to prevent Jekyll from adding a p tag to any non block level element in the markdown.-->
+</div>
+<h3 id="sample-case-ana-reyes-back-referral--closing-the-referral-loop">Sample Case: Ana Reyes Back Referral — Closing the Referral Loop</h3>
+
+<blockquote>
+  <p><strong>Target Audience:</strong> Connectathon participants and implementers who have worked through the <a href="sample-case-ana-reyes.html">Ana Reyes forward referral tutorial</a> and now want to send the back referral.</p>
+
+  <p><strong>Prerequisite:</strong> The forward referral Bundle from the first tutorial has been posted, so the Patient, both facilities, and the forward referral ServiceRequest and Task already exist on the server.</p>
+</blockquote>
+
+<div style="border:2px solid #2f5f8f;border-left:8px solid #2f5f8f;background:#eef4fb;border-radius:8px;padding:14px 18px;margin:18px 0;">
+<p style="margin:0 0 6px;font-weight:700;font-size:1.1em;color:#2f5f8f;">&#10148; Next: update and track the back referral</p>
+<p style="margin:0;">Recording receipt on the back-referral Task and completing the forward Task are described on <a href="referral-state.html"><b>Capturing Referral State</b></a>.</p>
+</div>
+
+<p><strong>Test Server (REST API):</strong> <code class="language-plaintext highlighter-rouge">https://cdr.fhirlab.net/fhir</code><br />
+<strong>Terminology Server (Code Lookup):</strong> <code class="language-plaintext highlighter-rouge">https://tx.fhirlab.net/fhir</code></p>
+
+<p>This tutorial continues Ana Reyes' story at Dr. Rafael S. Tumbokon Memorial Hospital (DRSTMH). You will send a back referral to Kalibo Health Center (KHC) in a transaction Bundle, complete the forward referral Task, and record receipt at KHC. It follows the CDG Back Referral Data Dictionary (BREF-01 to BREF-34) and decision <a href="decision-log.html">D-009</a>: the back referral is a new ServiceRequest whose <code class="language-plaintext highlighter-rouge">basedOn</code> points to the forward referral.</p>
+
+<hr />
+
+<h4 id="table-of-contents">Table of Contents</h4>
+
+<ol>
+  <li><a href="#the-case-scenario">The Case Scenario</a></li>
+  <li><a href="#how-the-back-referral-links-to-the-forward-referral">How the Back Referral Links to the Forward Referral</a></li>
+  <li><a href="#bref-data-element-map">BREF Data Element Map</a></li>
+  <li><a href="#the-back-referral-bundle">The Back Referral Bundle</a></li>
+  <li><a href="#closing-the-forward-referral">Closing the Forward Referral</a></li>
+  <li><a href="#receiving-the-back-referral">Receiving the Back Referral</a></li>
+  <li><a href="#searching-for-back-referrals">Searching for Back Referrals</a></li>
+  <li><a href="#links-to-rendered-artifacts">Links to Rendered Artifacts</a></li>
+</ol>
+
+<hr />
+
+<h4 id="the-case-scenario">The Case Scenario</h4>
+
+<h5 id="clinical-summary">Clinical Summary</h5>
+
+<div class="ph-table">
+
+  <table>
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Detail</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Patient</td>
+        <td>Ana Luisa Reyes, 38, married (BREF-15), G2P1, referred at 32 weeks AOG for severe pre-eclampsia</td>
+      </tr>
+      <tr>
+        <td>Admitted</td>
+        <td>18 June 2026, 11:00 at DRSTMH (BREF-01)</td>
+      </tr>
+      <tr>
+        <td>Initial impression</td>
+        <td>Severe pre-eclampsia, 32 weeks AOG (BREF-17)</td>
+      </tr>
+      <tr>
+        <td>Management</td>
+        <td>Magnesium sulfate, IV hydralazine, betamethasone; emergency cesarean section on 19 June 2026 (BREF-19)</td>
+      </tr>
+      <tr>
+        <td>Test</td>
+        <td>Pre-discharge CBC on 23 June 2026: Hgb 105 g/L, platelets 182 x10^9/L (BREF-20, BREF-21)</td>
+      </tr>
+      <tr>
+        <td>Final diagnosis</td>
+        <td>ICD-10 O14.1 Severe pre-eclampsia, co-coded SNOMED CT 46764007 (BREF-18)</td>
+      </tr>
+      <tr>
+        <td>Discharged</td>
+        <td>24 June 2026, 10:00 (BREF-02)</td>
+      </tr>
+      <tr>
+        <td>Attending physician</td>
+        <td>Dr. Teresa Santos, DRSTMH (BREF-04, BREF-05)</td>
+      </tr>
+      <tr>
+        <td>Discharge medications</td>
+        <td>Methyldopa 250 mg every 8 hours; ferrous sulfate 325 mg once a day (BREF-24, BREF-25)</td>
+      </tr>
+      <tr>
+        <td>Treatment regimen</td>
+        <td>Methyldopa started 19 June 2026; calcium carbonate not given during admission (BREF-26 to BREF-28)</td>
+      </tr>
+      <tr>
+        <td>Follow-up</td>
+        <td>Kalibo Health Center on 1 July 2026 (BREF-29 to BREF-31)</td>
+      </tr>
+      <tr>
+        <td>Back referral issued</td>
+        <td>24 June 2026, 10:30 (BREF-14, BREF-33)</td>
+      </tr>
+      <tr>
+        <td>Back referral received at KHC</td>
+        <td>25 June 2026, 09:15 (BREF-34)</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<hr />
+
+<h4 id="how-the-back-referral-links-to-the-forward-referral">How the Back Referral Links to the Forward Referral</h4>
+
+<div class="ph-table">
+
+  <table>
+    <thead>
+      <tr>
+        <th>Resource</th>
+        <th>Element</th>
+        <th>Points to</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Back referral ServiceRequest</td>
+        <td><code class="language-plaintext highlighter-rouge">basedOn</code></td>
+        <td>Forward referral ServiceRequest</td>
+      </tr>
+      <tr>
+        <td>Back referral Encounter (DRSTMH stay)</td>
+        <td><code class="language-plaintext highlighter-rouge">basedOn</code></td>
+        <td>Forward referral ServiceRequest</td>
+      </tr>
+      <tr>
+        <td>Back referral ServiceRequest</td>
+        <td><code class="language-plaintext highlighter-rouge">encounter</code></td>
+        <td>Back referral Encounter</td>
+      </tr>
+      <tr>
+        <td>Back referral ServiceRequest</td>
+        <td><code class="language-plaintext highlighter-rouge">performer</code></td>
+        <td>Kalibo Health Center (destination facility)</td>
+      </tr>
+      <tr>
+        <td>Back referral Task</td>
+        <td><code class="language-plaintext highlighter-rouge">focus</code></td>
+        <td>Back referral ServiceRequest</td>
+      </tr>
+      <tr>
+        <td>Forward referral Task (completed)</td>
+        <td><code class="language-plaintext highlighter-rouge">output.valueReference</code></td>
+        <td>Back referral ServiceRequest</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<p>The forward referral already exists on the server, so the Bundle references it with a literal reference such as <code class="language-plaintext highlighter-rouge">ServiceRequest/{forward-sr-id}</code>. In the IG example this is <code class="language-plaintext highlighter-rouge">ServiceRequest/ExampleERefServiceRequest</code>. <strong>Replace it with the id the server assigned</strong> when you posted the forward referral Bundle. Everything created in this Bundle uses <code class="language-plaintext highlighter-rouge">urn:uuid:</code> references, as in the first tutorial.</p>
+
+<hr />
+
+<h4 id="bref-data-element-map">BREF Data Element Map</h4>
+
+<div class="ph-table">
+
+  <table>
+    <thead>
+      <tr>
+        <th>BREF</th>
+        <th>Data element</th>
+        <th>Required</th>
+        <th>FHIR location in the example</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>BREF-01</td>
+        <td>Date of Admission</td>
+        <td>Yes</td>
+        <td><code class="language-plaintext highlighter-rouge">Encounter.period.start</code></td>
+      </tr>
+      <tr>
+        <td>BREF-02</td>
+        <td>Date of Discharge</td>
+        <td>Yes</td>
+        <td><code class="language-plaintext highlighter-rouge">Encounter.period.end</code></td>
+      </tr>
+      <tr>
+        <td>BREF-04</td>
+        <td>Attending Physician</td>
+        <td>Yes</td>
+        <td><code class="language-plaintext highlighter-rouge">ServiceRequest.requester</code> → PractitionerRole → Practitioner; <code class="language-plaintext highlighter-rouge">Encounter.participant</code> (<code class="language-plaintext highlighter-rouge">ATND</code>)</td>
+      </tr>
+      <tr>
+        <td>BREF-05</td>
+        <td>Attending Physician Role</td>
+        <td>Yes</td>
+        <td><code class="language-plaintext highlighter-rouge">PractitionerRole.code</code></td>
+      </tr>
+      <tr>
+        <td>BREF-07</td>
+        <td>Professional Signature</td>
+        <td>No</td>
+        <td>In TDG review. Provenance records authorship only.</td>
+      </tr>
+      <tr>
+        <td>BREF-08</td>
+        <td>Receiving Facility Address</td>
+        <td>No</td>
+        <td><code class="language-plaintext highlighter-rouge">Encounter.serviceProvider</code> → <code class="language-plaintext highlighter-rouge">Organization.address</code></td>
+      </tr>
+      <tr>
+        <td>BREF-10</td>
+        <td>Receiving Facility PAN</td>
+        <td>No</td>
+        <td><code class="language-plaintext highlighter-rouge">Organization.identifier</code> (system <code class="language-plaintext highlighter-rouge">http://nhdr.gov.ph/fhir/Identifier/philhealthaccreditationnumber</code>)</td>
+      </tr>
+      <tr>
+        <td>BREF-11</td>
+        <td>Destination Facility</td>
+        <td>Yes</td>
+        <td><code class="language-plaintext highlighter-rouge">ServiceRequest.performer</code></td>
+      </tr>
+      <tr>
+        <td>BREF-12</td>
+        <td>Destination Facility PAN</td>
+        <td>No</td>
+        <td><code class="language-plaintext highlighter-rouge">ServiceRequest.performer</code> → <code class="language-plaintext highlighter-rouge">Organization.identifier</code></td>
+      </tr>
+      <tr>
+        <td>BREF-14</td>
+        <td>Date of Back Referral</td>
+        <td>Yes</td>
+        <td><code class="language-plaintext highlighter-rouge">ServiceRequest.authoredOn</code></td>
+      </tr>
+      <tr>
+        <td>BREF-15</td>
+        <td>Civil Status</td>
+        <td>No</td>
+        <td><code class="language-plaintext highlighter-rouge">Patient.maritalStatus</code></td>
+      </tr>
+      <tr>
+        <td>BREF-16</td>
+        <td>Physical Examination Findings</td>
+        <td>No</td>
+        <td><code class="language-plaintext highlighter-rouge">ServiceRequest.supportingInfo</code> → Observation (<code class="language-plaintext highlighter-rouge">valueString</code>)</td>
+      </tr>
+      <tr>
+        <td>BREF-17</td>
+        <td>Initial Impression</td>
+        <td>No</td>
+        <td><code class="language-plaintext highlighter-rouge">ServiceRequest.supportingInfo</code> → Condition (<code class="language-plaintext highlighter-rouge">provisional</code>)</td>
+      </tr>
+      <tr>
+        <td>BREF-18</td>
+        <td>Final Diagnosis</td>
+        <td>Yes</td>
+        <td><code class="language-plaintext highlighter-rouge">ServiceRequest.reasonReference</code> → Condition (<code class="language-plaintext highlighter-rouge">confirmed</code>)</td>
+      </tr>
+      <tr>
+        <td>BREF-19</td>
+        <td>Action Taken / Management</td>
+        <td>Yes</td>
+        <td><code class="language-plaintext highlighter-rouge">ServiceRequest.supportingInfo</code> → <code class="language-plaintext highlighter-rouge">Procedure.note</code></td>
+      </tr>
+      <tr>
+        <td>BREF-20</td>
+        <td>Test Performed</td>
+        <td>No</td>
+        <td><code class="language-plaintext highlighter-rouge">DiagnosticReport.code</code>, <code class="language-plaintext highlighter-rouge">DiagnosticReport.effectiveDateTime</code></td>
+      </tr>
+      <tr>
+        <td>BREF-21</td>
+        <td>Test Result</td>
+        <td>No</td>
+        <td><code class="language-plaintext highlighter-rouge">DiagnosticReport.presentedForm</code></td>
+      </tr>
+      <tr>
+        <td>BREF-22</td>
+        <td>Recommendations</td>
+        <td>Yes</td>
+        <td><code class="language-plaintext highlighter-rouge">ServiceRequest.patientInstruction</code></td>
+      </tr>
+      <tr>
+        <td>BREF-23</td>
+        <td>Remarks</td>
+        <td>No</td>
+        <td><code class="language-plaintext highlighter-rouge">ServiceRequest.note</code></td>
+      </tr>
+      <tr>
+        <td>BREF-24</td>
+        <td>Discharge Medicine</td>
+        <td>No</td>
+        <td><code class="language-plaintext highlighter-rouge">MedicationRequest.medicationCodeableConcept</code></td>
+      </tr>
+      <tr>
+        <td>BREF-25</td>
+        <td>Discharge Medication Instruction</td>
+        <td>No</td>
+        <td><code class="language-plaintext highlighter-rouge">MedicationRequest.dosageInstruction.patientInstruction</code></td>
+      </tr>
+      <tr>
+        <td>BREF-26</td>
+        <td>Treatment Regimen</td>
+        <td>No</td>
+        <td><code class="language-plaintext highlighter-rouge">MedicationStatement.medicationCodeableConcept</code></td>
+      </tr>
+      <tr>
+        <td>BREF-27</td>
+        <td>Date Treatment Started / Resumed</td>
+        <td>No</td>
+        <td><code class="language-plaintext highlighter-rouge">MedicationStatement.effectivePeriod.start</code></td>
+      </tr>
+      <tr>
+        <td>BREF-28</td>
+        <td>Reason Treatment Not Given</td>
+        <td>No</td>
+        <td><code class="language-plaintext highlighter-rouge">MedicationStatement.statusReason</code> with <code class="language-plaintext highlighter-rouge">status = not-taken</code></td>
+      </tr>
+      <tr>
+        <td>BREF-29</td>
+        <td>Home Instruction</td>
+        <td>Yes</td>
+        <td><code class="language-plaintext highlighter-rouge">ServiceRequest.patientInstruction</code></td>
+      </tr>
+      <tr>
+        <td>BREF-30</td>
+        <td>Follow-up Visit Date</td>
+        <td>Yes</td>
+        <td><code class="language-plaintext highlighter-rouge">ServiceRequest.patientInstruction</code></td>
+      </tr>
+      <tr>
+        <td>BREF-31</td>
+        <td>Follow-up Facility</td>
+        <td>Yes</td>
+        <td><code class="language-plaintext highlighter-rouge">ServiceRequest.patientInstruction</code></td>
+      </tr>
+      <tr>
+        <td>BREF-33</td>
+        <td>Date Recorded in Registry</td>
+        <td>No</td>
+        <td><code class="language-plaintext highlighter-rouge">ServiceRequest.authoredOn</code></td>
+      </tr>
+      <tr>
+        <td>BREF-34</td>
+        <td>Date Received by Destination Facility</td>
+        <td>Yes</td>
+        <td>Back referral <code class="language-plaintext highlighter-rouge">Task.lastModified</code> with <code class="language-plaintext highlighter-rouge">Task.status = received</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<p>BREF-03, BREF-06, BREF-09, BREF-13 and BREF-32 were rejected by TDG and are not carried.</p>
+
+<hr />
+
+<h4 id="the-back-referral-bundle">The Back Referral Bundle</h4>
+
+<p>DRSTMH sends one transaction Bundle with 18 entries:</p>
+
+<ul>
+  <li><strong>Conditional PUT (5 entries):</strong> Patient (now with civil status), Practitioner Dr. Teresa Santos, Organization KHC and Organization DRSTMH (both with PhilHealth PAN), and PractitionerRole for Dr. Santos at DRSTMH.</li>
+  <li><strong>POST (13 entries):</strong> back referral Encounter, 2 Conditions (initial impression and final diagnosis), physical exam Observation, Procedure, DiagnosticReport, 2 MedicationRequests, 2 MedicationStatements, back referral ServiceRequest, back referral Task, and Provenance. The ServiceRequest uses conditional create; the other entries use plain POST.</li>
+</ul>
+
+<p>Before resending, search for the back-referral ServiceRequest by identifier and its Task; <a href="referral-state.html">Capturing Referral State</a> lists the searches.</p>
+
+<p>The key resource is the back referral ServiceRequest:</p>
+
+<div class="language-jsonc highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"resourceType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ServiceRequest"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"meta"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nl">"profile"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-back-referral-service-request"</span><span class="p">]},</span><span class="w">
+  </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"active"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"intent"</span><span class="p">:</span><span class="w"> </span><span class="s2">"order"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nl">"coding"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nl">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow"</span><span class="p">,</span><span class="w"> </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"back-referral"</span><span class="p">}]},</span><span class="w">
+  </span><span class="nl">"basedOn"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nl">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ServiceRequest/{forward-sr-id}"</span><span class="p">}],</span><span class="w">          </span><span class="c1">// D-009</span><span class="w">
+  </span><span class="nl">"subject"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nl">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542"</span><span class="p">},</span><span class="w">
+  </span><span class="nl">"encounter"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nl">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"urn:uuid:51f71c33-07d3-4f96-98cb-8ad15703ad8a"</span><span class="p">},</span><span class="w"> </span><span class="c1">// BREF-01, 02</span><span class="w">
+  </span><span class="nl">"authoredOn"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-06-24T10:30:00+08:00"</span><span class="p">,</span><span class="w">                              </span><span class="c1">// BREF-14, 33</span><span class="w">
+  </span><span class="nl">"requester"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nl">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"urn:uuid:35108c5e-43c7-478c-bc84-eda21924947b"</span><span class="p">},</span><span class="w"> </span><span class="c1">// BREF-04, 05</span><span class="w">
+  </span><span class="nl">"performer"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nl">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b"</span><span class="p">}],</span><span class="w"> </span><span class="c1">// BREF-11, 12</span><span class="w">
+  </span><span class="nl">"reasonReference"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nl">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"urn:uuid:2ce01785-7686-473d-ac6a-13cd58bc6edd"</span><span class="p">}],</span><span class="w"> </span><span class="c1">// BREF-18</span><span class="w">
+  </span><span class="nl">"supportingInfo"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="c">/* BREF-16, 17, 19 to 21, 24 to 28 */</span><span class="w"> </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"patientInstruction"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Recommendations: ...</span><span class="se">\n</span><span class="s2">Home instructions: ...</span><span class="se">\n</span><span class="s2">Follow-up visit date: 2026-07-01.</span><span class="se">\n</span><span class="s2">Follow-up facility: Kalibo Health Center (NHFR 3056)."</span><span class="p">,</span><span class="w"> </span><span class="c1">// BREF-22, 29 to 31</span><span class="w">
+  </span><span class="nl">"note"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nl">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Baby remains in the DRSTMH NICU. ..."</span><span class="p">}]</span><span class="w">               </span><span class="c1">// BREF-23</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h5 id="full-bundle-downloads">Full Bundle Downloads</h5>
+
+<ul>
+  <li><strong>JSON</strong>: <a href="Bundle-ExampleERefBackReferralBundle.json"><code class="language-plaintext highlighter-rouge">Bundle-ExampleERefBackReferralBundle.json</code></a></li>
+  <li><strong>Rendered</strong>: <a href="Bundle-ExampleERefBackReferralBundle.html"><code class="language-plaintext highlighter-rouge">Bundle-ExampleERefBackReferralBundle.html</code></a></li>
+  <li><strong>FSH Source</strong>: <a href="https://github.com/UPM-NTHC/ph-ereferral/blob/main/input/fsh/examples/ERefBackReferralBundle.fsh"><code class="language-plaintext highlighter-rouge">input/fsh/examples/ERefBackReferralBundle.fsh</code></a></li>
+</ul>
+
+<p>Save the JSON as <code class="language-plaintext highlighter-rouge">ana-reyes-back-referral-bundle.json</code>, replace <code class="language-plaintext highlighter-rouge">ServiceRequest/ExampleERefServiceRequest</code> with your forward referral id, then post it:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-s</span> <span class="nt">-X</span> POST <span class="s2">"https://cdr.fhirlab.net/fhir"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Content-Type: application/fhir+json"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Accept: application/fhir+json"</span> <span class="se">\</span>
+  <span class="nt">-d</span> @ana-reyes-back-referral-bundle.json | jq <span class="s1">'.entry[].response.location'</span>
+</code></pre></div></div>
+
+<hr />
+
+<h4 id="closing-the-forward-referral">Closing the Forward Referral</h4>
+
+<p>After the back-referral Bundle succeeds, keep the back-referral ServiceRequest and Task IDs from the transaction response. DRSTMH reads the existing forward Task, sets it to <code class="language-plaintext highlighter-rouge">completed</code>, updates <code class="language-plaintext highlighter-rouge">lastModified</code>, and adds an <code class="language-plaintext highlighter-rouge">output</code> reference to the back-referral ServiceRequest. Preserve the Task's other existing fields.</p>
+
+<p>See <a href="referral-state.html">Capturing Referral State</a> for how to find and update the Task, and <a href="Task-ExampleERefTaskCompleted.html">Example eReferral Task - Completed with Back Referral</a> for the result.</p>
+
+<hr />
+
+<h4 id="receiving-the-back-referral">Receiving the Back Referral</h4>
+
+<p>KHC reads the back-referral Task, changes its status from <code class="language-plaintext highlighter-rouge">requested</code> to <code class="language-plaintext highlighter-rouge">received</code>, and sets <code class="language-plaintext highlighter-rouge">lastModified</code> to the date received (BREF-34). Preserve its other existing fields. See <a href="referral-state.html">Capturing Referral State</a> for update guidance and <a href="Task-ExampleERefBackReferralTaskReceived.html">Example Back Referral Task - Received</a> for the result.</p>
+
+<p>This records receipt of the back referral and closes the loop in this example.</p>
+
+<hr />
+
+<h4 id="searching-for-back-referrals">Searching for Back Referrals</h4>
+
+<div class="ph-table">
+
+  <table>
+    <thead>
+      <tr>
+        <th>Question</th>
+        <th>Example search</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Has my referral been answered with a back referral?</td>
+        <td><code class="language-plaintext highlighter-rouge">GET /ServiceRequest?based-on=ServiceRequest/{forward-sr-id}</code></td>
+      </tr>
+      <tr>
+        <td>Which back referrals are waiting at my facility?</td>
+        <td><code class="language-plaintext highlighter-rouge">GET /Task?code=https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow%7Cback-referral&amp;owner=Organization/{khc-id}&amp;status=requested</code></td>
+      </tr>
+      <tr>
+        <td>What did the receiving facility send back?</td>
+        <td><code class="language-plaintext highlighter-rouge">GET /ServiceRequest/{back-referral-sr-id}?_include=ServiceRequest:supporting-info</code> (where supported)</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<p>Search parameter support is a server capability decision; check the server CapabilityStatement.</p>
+
+<hr />
+
+<h4 id="links-to-rendered-artifacts">Links to Rendered Artifacts</h4>
+
+<h5 id="profiles-used">Profiles Used</h5>
+
+<ul>
+  <li><a href="StructureDefinition-ereferral-back-referral-service-request.html">PH eReferral Back Referral ServiceRequest</a></li>
+  <li><a href="StructureDefinition-ereferral-back-referral-encounter.html">PH eReferral Back Referral Encounter</a></li>
+  <li><a href="StructureDefinition-ereferral-medication-request.html">PH eReferral MedicationRequest</a></li>
+  <li><a href="StructureDefinition-ereferral-medication-statement.html">PH eReferral MedicationStatement</a></li>
+  <li><a href="StructureDefinition-ereferral-task.html">PH eReferral Task</a></li>
+  <li><a href="StructureDefinition-ereferral-condition.html">PH eReferral Condition</a>, <a href="StructureDefinition-ereferral-observation.html">PH eReferral Observation</a>, <a href="StructureDefinition-ereferral-procedure.html">PH eReferral Procedure</a>, <a href="StructureDefinition-ereferral-diagnostic-report.html">PH eReferral DiagnosticReport</a></li>
+</ul>
+
+<h5 id="example-instances-used">Example Instances Used</h5>
+
+<ul>
+  <li><a href="ServiceRequest-ExampleERefBackReferralServiceRequest.html">Back Referral ServiceRequest</a></li>
+  <li><a href="Encounter-ExampleERefBackReferralEncounter.html">Back Referral Encounter</a></li>
+  <li><a href="Practitioner-ExampleERefPractitionerAttending.html">Dr. Teresa Santos</a> and <a href="PractitionerRole-ExampleERefPractitionerRoleAttending.html">her PractitionerRole</a></li>
+  <li><a href="Condition-ExampleERefBackReferralInitialImpression.html">Initial Impression</a> and <a href="Condition-ExampleERefBackReferralFinalDiagnosis.html">Final Diagnosis</a></li>
+  <li><a href="Observation-ExampleERefBackReferralPhysicalExam.html">Physical Exam</a>, <a href="Procedure-ExampleERefBackReferralProcedure.html">Management</a>, <a href="DiagnosticReport-ExampleERefBackReferralDiagnosticReport.html">CBC</a></li>
+  <li><a href="MedicationRequest-ExampleERefDischargeMedicationMethyldopa.html">Methyldopa</a> and <a href="MedicationRequest-ExampleERefDischargeMedicationFerrousSulfate.html">Ferrous Sulfate</a></li>
+  <li><a href="MedicationStatement-ExampleERefTreatmentRegimenAntihypertensive.html">Antihypertensive Regimen</a> and <a href="MedicationStatement-ExampleERefTreatmentNotGivenCalcium.html">Calcium Not Given</a></li>
+  <li><a href="Task-ExampleERefBackReferralTaskRequested.html">Back Referral Task - Requested</a>, <a href="Task-ExampleERefBackReferralTaskReceived.html">Back Referral Task - Received</a>, <a href="Task-ExampleERefTaskAccepted.html">Forward Task - Accepted</a>, <a href="Task-ExampleERefTaskCompleted.html">Forward Task - Completed</a></li>
+  <li><a href="Provenance-ExampleERefBackReferralProvenance.html">Back Referral Provenance</a></li>
+  <li><a href="Bundle-ExampleERefBackReferralBundle.html">Back Referral Bundle</a></li>
+</ul>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2025+ <a style="color:var(--footer-hyperlink-text-color)" href="https://github.com/UP-Manila-SILab">SILab CoP IG Accelerator (eReferral)</a>.  
+          Package fhir.ph.ereferral#0.2.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-07 08:44:00 +0000">
+    2026-12-07
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">QA Report</a>
+                 
+                
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

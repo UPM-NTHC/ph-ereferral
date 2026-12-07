@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<DiagnosticReport xmlns="http://hl7.org/fhir">
+  <id value="ExampleERefBackReferralDiagnosticReport"/>
+  <meta>
+    <profile value="https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-diagnostic-report"/>
+  </meta>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: DiagnosticReport ExampleERefBackReferralDiagnosticReport</b></p><a name="ExampleERefBackReferralDiagnosticReport"> </a><a name="hcExampleERefBackReferralDiagnosticReport"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-ereferral-diagnostic-report.html">PH eReferral DiagnosticReport</a></p></div><h2><span title="Codes:{http://loinc.org 58410-2}">CBC panel - Blood by Automated count</span> </h2><table class="grid"><tr><td>Subject</td><td>Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</td></tr><tr><td>Relevant Time</td><td>2026-06-23 06:00:00+0800</td></tr><tr><td>Presented Form</td><td> application/pdf: JVBERi0xLjQKJSBFeGFtcGxlIENCQyBy...</td></tr></table><p><b>Report Details</b></p><p>Hemoglobin 105 g/L, platelets 182 x10^9/L. Mild postpartum anemia; platelets normal.</p></div>
+  </text>
+  <status value="final"/>
+  <code>
+    <coding>
+      <system value="http://loinc.org"/>
+      <code value="58410-2"/>
+      <display value="CBC panel - Blood by Automated count"/>
+    </coding>
+  </code>
+  <subject>
+    <reference value="urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542"/>
+  </subject>
+  <encounter>
+    <reference value="urn:uuid:51f71c33-07d3-4f96-98cb-8ad15703ad8a"/>
+  </encounter>
+  <effectiveDateTime value="2026-06-23T06:00:00+08:00"/>
+  <conclusion value="Hemoglobin 105 g/L, platelets 182 x10^9/L. Mild postpartum anemia; platelets normal."/>
+  <presentedForm>
+    <contentType value="application/pdf"/>
+    <data value="JVBERi0xLjQKJSBFeGFtcGxlIENCQyByZXBvcnQK"/>
+    <title value="CBC Results — DRSTMH, 23 June 2026"/>
+  </presentedForm>
+</DiagnosticReport>

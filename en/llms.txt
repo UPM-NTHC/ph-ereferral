@@ -1,0 +1,119 @@
+# fhir.ph.ereferral#0.2.0: PH eReferral Implementation Guide(en)
+
+## Pages
+
+* [Home](index.md)
+* [References](references.md)
+* [Connectathon Readiness](connectathon-readiness.md)
+* [Decision Log](decision-log.md)
+* [Referral State](referral-state.md)
+* [Logical Information Model](logical-information-model.md)
+* [Artifacts Summary](artifacts.md)
+* [Sample Case Ana Reyes](sample-case-ana-reyes.md)
+* [Who Smart L 1](who-smart-l1.md)
+* [V 01 Scope](v01-scope.md)
+* [Sample Case Ana Reyes Back Referral](sample-case-ana-reyes-back-referral.md)
+* [Referral Workflow](referral-workflow.md)
+* [Coverage Map](coverage-map.md)
+* [Data Dictionary](data-dictionary.md)
+
+## Resources
+
+### CodeSystems
+
+* [PHCW](CodeSystem-PHCW.md)
+* [PSOC](CodeSystem-PSOC.md)
+* [PH eReferral Workflow Code System](CodeSystem-ereferral-workflow.md)
+* [PH eReferral PWD Disability Type Code System](CodeSystem-pwd-disability-type-cs.md)
+
+### ValueSets
+
+* [PH eReferral Receiving Facility Response Value Set](ValueSet-ereferral-receiving-response.md)
+* [PH eReferral Relationship Type Value Set](ValueSet-ereferral-relationship-type.md)
+* [PH eReferral PWD Disability Type Value Set](ValueSet-pwd-disability-type-vs.md)
+* [PH eReferral Practitioner Role Value Set](ValueSet-vs-practitioner-role.md)
+* [PH eReferral Reason for Referral (Service Type) Value Set](ValueSet-vs-reason-for-referral-service-type.md)
+* [PH eReferral Referral Category Value Set](ValueSet-vs-referral-category.md)
+
+### Resource Profiles
+
+* [PH eReferral Back Referral Encounter](StructureDefinition-ereferral-back-referral-encounter.md)
+* [PH eReferral Back Referral ServiceRequest](StructureDefinition-ereferral-back-referral-service-request.md)
+* [PH eReferral Condition](StructureDefinition-ereferral-condition.md)
+* [PH eReferral DiagnosticReport](StructureDefinition-ereferral-diagnostic-report.md)
+* [PH eReferral Encounter](StructureDefinition-ereferral-encounter.md)
+* [PH eReferral Immunization](StructureDefinition-ereferral-immunization.md)
+* [PH eReferral MedicationAdministration](StructureDefinition-ereferral-medication-administration.md)
+* [PH eReferral MedicationRequest](StructureDefinition-ereferral-medication-request.md)
+* [PH eReferral MedicationStatement](StructureDefinition-ereferral-medication-statement.md)
+* [PH eReferral Observation](StructureDefinition-ereferral-observation.md)
+* [PH eReferral Patient](StructureDefinition-ereferral-patient.md)
+* [PH eReferral PractitionerRole](StructureDefinition-ereferral-practitioner-role.md)
+* [PH eReferral Procedure](StructureDefinition-ereferral-procedure.md)
+* [PH eReferral Provenance](StructureDefinition-ereferral-provenance.md)
+* [PH eReferral RelatedPerson](StructureDefinition-ereferral-related-person.md)
+* [PH eReferral ServiceRequest](StructureDefinition-ereferral-service-request.md)
+* [PH eReferral Task](StructureDefinition-ereferral-task.md)
+
+### Extensions
+
+* [PH eReferral PWD Disability Registration](StructureDefinition-ereferral-pwd-disability.md)
+
+### ImplementationGuides
+
+* [PH eReferral Implementation Guide](ImplementationGuide-fhir.ph.ereferral.md)
+
+### Examples
+
+* [ExampleERefBackReferralBundle (Bundle)](Bundle-ExampleERefBackReferralBundle.md)
+* [ExampleERefSubmissionBundle (Bundle)](Bundle-ExampleERefSubmissionBundle.md)
+* [ExampleERefBackReferralFinalDiagnosis (Condition)](Condition-ExampleERefBackReferralFinalDiagnosis.md)
+* [ExampleERefBackReferralInitialImpression (Condition)](Condition-ExampleERefBackReferralInitialImpression.md)
+* [ExampleERefCondition (Condition)](Condition-ExampleERefCondition.md)
+* [ExampleERefConditionChiefComplaint (Condition)](Condition-ExampleERefConditionChiefComplaint.md)
+* [ExampleERefBackReferralDiagnosticReport (DiagnosticReport)](DiagnosticReport-ExampleERefBackReferralDiagnosticReport.md)
+* [ExampleERefDiagnosticReport (DiagnosticReport)](DiagnosticReport-ExampleERefDiagnosticReport.md)
+* [ExampleERefDiagnosticReportPDF (DiagnosticReport)](DiagnosticReport-ExampleERefDiagnosticReportPDF.md)
+* [ExampleERefBackReferralEncounter (Encounter)](Encounter-ExampleERefBackReferralEncounter.md)
+* [ExampleERefSubmissionEncounter (Encounter)](Encounter-ExampleERefSubmissionEncounter.md)
+* [ExampleERefImmunizationRoutine (Immunization)](Immunization-ExampleERefImmunizationRoutine.md)
+* [ExampleERefMedicationAntibiotic (Medication)](Medication-ExampleERefMedicationAntibiotic.md)
+* [ExampleERefMedicationTwinact (Medication)](Medication-ExampleERefMedicationTwinact.md)
+* [ExampleERefMedicationAdministrationAntibiotic (MedicationAdministration)](MedicationAdministration-ExampleERefMedicationAdministrationAntibiotic.md)
+* [ExampleERefMedicationAdministrationChronic (MedicationAdministration)](MedicationAdministration-ExampleERefMedicationAdministrationChronic.md)
+* [ExampleERefDischargeMedicationFerrousSulfate (MedicationRequest)](MedicationRequest-ExampleERefDischargeMedicationFerrousSulfate.md)
+* [ExampleERefDischargeMedicationMethyldopa (MedicationRequest)](MedicationRequest-ExampleERefDischargeMedicationMethyldopa.md)
+* [ExampleERefTreatmentNotGivenCalcium (MedicationStatement)](MedicationStatement-ExampleERefTreatmentNotGivenCalcium.md)
+* [ExampleERefTreatmentRegimenAntihypertensive (MedicationStatement)](MedicationStatement-ExampleERefTreatmentRegimenAntihypertensive.md)
+* [ExampleERefBackReferralPhysicalExam (Observation)](Observation-ExampleERefBackReferralPhysicalExam.md)
+* [ExampleERefObservationBP (Observation)](Observation-ExampleERefObservationBP.md)
+* [ExampleERefObservationHR (Observation)](Observation-ExampleERefObservationHR.md)
+* [ExampleERefObservationRR (Observation)](Observation-ExampleERefObservationRR.md)
+* [ExampleERefObservationSpO2 (Observation)](Observation-ExampleERefObservationSpO2.md)
+* [ExampleERefObservationTemp (Observation)](Observation-ExampleERefObservationTemp.md)
+* [ExampleERefObservationWeight (Observation)](Observation-ExampleERefObservationWeight.md)
+* [Dr. Rafael S. Tumbokon Memorial Hospital (Organization)](Organization-ExampleERefOrganizationDRSTMH.md)
+* [Kalibo Health Center (Organization)](Organization-ExampleERefOrganizationKaliboHC.md)
+* [ExampleERefPatient (Patient)](Patient-ExampleERefPatient.md)
+* [ExampleERefPractitionerAttending (Practitioner)](Practitioner-ExampleERefPractitionerAttending.md)
+* [ExampleERefPractitionerReceiving (Practitioner)](Practitioner-ExampleERefPractitionerReceiving.md)
+* [ExampleERefPractitionerSubmission (Practitioner)](Practitioner-ExampleERefPractitionerSubmission.md)
+* [ExampleERefPractitionerRoleAttending (PractitionerRole)](PractitionerRole-ExampleERefPractitionerRoleAttending.md)
+* [ExampleERefPractitionerRoleReceiving (PractitionerRole)](PractitionerRole-ExampleERefPractitionerRoleReceiving.md)
+* [ExampleERefPractitionerRoleSubmission (PractitionerRole)](PractitionerRole-ExampleERefPractitionerRoleSubmission.md)
+* [ExampleERefBackReferralProcedure (Procedure)](Procedure-ExampleERefBackReferralProcedure.md)
+* [ExampleERefProcedureTreatment (Procedure)](Procedure-ExampleERefProcedureTreatment.md)
+* [ExampleERefBackReferralProvenance (Provenance)](Provenance-ExampleERefBackReferralProvenance.md)
+* [ExampleERefProvenanceSubmission (Provenance)](Provenance-ExampleERefProvenanceSubmission.md)
+* [ExampleERefRelatedPersonAccompanying (RelatedPerson)](RelatedPerson-ExampleERefRelatedPersonAccompanying.md)
+* [ExampleERefRelatedPersonNextOfKin (RelatedPerson)](RelatedPerson-ExampleERefRelatedPersonNextOfKin.md)
+* [ExampleERefBackReferralServiceRequest (ServiceRequest)](ServiceRequest-ExampleERefBackReferralServiceRequest.md)
+* [ExampleERefServiceRequest (ServiceRequest)](ServiceRequest-ExampleERefServiceRequest.md)
+* [ExampleERefBackReferralTaskReceived (Task)](Task-ExampleERefBackReferralTaskReceived.md)
+* [ExampleERefBackReferralTaskRequested (Task)](Task-ExampleERefBackReferralTaskRequested.md)
+* [ExampleERefTaskAccepted (Task)](Task-ExampleERefTaskAccepted.md)
+* [ExampleERefTaskCompleted (Task)](Task-ExampleERefTaskCompleted.md)
+* [ExampleERefTaskReceived (Task)](Task-ExampleERefTaskReceived.md)
+* [ExampleERefTaskReferredOnward (Task)](Task-ExampleERefTaskReferredOnward.md)
+* [ExampleERefTaskRejected (Task)](Task-ExampleERefTaskRejected.md)
+* [ExampleERefTaskRequested (Task)](Task-ExampleERefTaskRequested.md)

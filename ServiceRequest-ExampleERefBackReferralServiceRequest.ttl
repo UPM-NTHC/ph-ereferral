@@ -1,0 +1,121 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sct: <http://snomed.info/id/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://fhir.doh.gov.ph/pheref/ServiceRequest/ExampleERefBackReferralServiceRequest> a fhir:ServiceRequest ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "ExampleERefBackReferralServiceRequest"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-back-referral-service-request" ;
+       fhir:index 0 ;
+       fhir:link <https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-back-referral-service-request>
+     ]
+  ] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ServiceRequest ExampleERefBackReferralServiceRequest</b></p><a name=\"ExampleERefBackReferralServiceRequest\"> </a><a name=\"hcExampleERefBackReferralServiceRequest\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-ereferral-back-referral-service-request.html\">PH eReferral Back Referral ServiceRequest</a></p></div><p><b>identifier</b>: <code>https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/513/service-request</code>/REF-2026-000124</p><p><b>basedOn</b>: <a href=\"ServiceRequest-ExampleERefServiceRequest.html\">ServiceRequest: identifier = https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/3056/service-request#REF-2026-000123; requisition = urn:oid:1.2.840.113619.21.1.2#REF-2026-001234; status = active; intent = order; category = Emergency; occurrence[x] = 2026-06-18 08:30:00+0800; authoredOn = 2026-06-18 08:30:00+0800; reasonCode = Severe pre-eclampsia requiring IV antihypertensive, seizure prophylaxis, and maternal-fetal monitoring; note = Ana Reyes, 38-year-old G2P1, 32 weeks AOG. BP 180/110 mmHg with severe headache, dizziness, and blurring of vision. Proteinuria 3+. Referred for urgent management of severe pre-eclampsia.</a></p><p><b>status</b>: Active</p><p><b>intent</b>: Order</p><p><b>category</b>: <span title=\"Codes:{http://snomed.info/sct 440655000}\">Outpatient</span></p><p><b>priority</b>: Routine</p><p><b>code</b>: <span title=\"Codes:{https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow back-referral}\">Back referral</span></p><p><b>subject</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-d7e33c3b-e90b-464e-a5eb-a92f60c71542\">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</a></p><p><b>encounter</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-51f71c33-07d3-4f96-98cb-8ad15703ad8a\">Encounter: status = finished; class = inpatient encounter (ActCode#IMP); period = 2026-06-18 11:00:00+0800 --&gt; 2026-06-24 10:00:00+0800</a></p><p><b>authoredOn</b>: 2026-06-24 10:30:00+0800</p><p><b>requester</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-35108c5e-43c7-478c-bc84-eda21924947b\">Teresa Santos (official) (https://www.prc.gov.ph#6123457): Medical practitioner at Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513) (https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role#513-6123457)</a></p><p><b>performer</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-a038f451-6557-4b01-b05c-aa4ff967545b\">Kalibo Health Center (https://nhfr.doh.gov.ph/#3056)</a></p><p><b>reasonCode</b>: <span title=\"Codes:{http://snomed.info/sct 11429006}\">Postpartum follow-up of severe pre-eclampsia</span></p><p><b>reasonReference</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-2ce01785-7686-473d-ac6a-13cd58bc6edd\">Condition O14.1 Severe pre-eclampsia, delivered by emergency cesarean section at 32 weeks AOG</a></p><p><b>supportingInfo</b>: </p><ul><li><a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-ada613d3-7cce-432d-9cc6-9c6519eb7b42\">Observation Physical findings of General status Narrative</a></li><li><a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-bd89856b-cdfe-401b-a0f9-e574bdeaa5c0\">Condition Severe pre-eclampsia, 32 weeks AOG, G2P1</a></li><li><a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-648f36aa-9cb2-4da3-80eb-5900116dde81\">Procedure Emergency cesarean section</a></li><li><a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-8b0d2b42-3821-4f75-9854-a2b10498bfa3\">Diagnostic Report for 'CBC panel - Blood by Automated count' for '-&gt;Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)'</a></li><li><a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-6cb96424-180d-47b3-9d18-e0a34ef2e762\">MedicationRequest: status = active; intent = order; medication[x] = Methyldopa 250 mg tablet, oral; authoredOn = 2026-06-24 09:45:00+0800</a></li><li><a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-932277b6-8fdd-49fa-aa4a-651490f5e1f0\">MedicationRequest: status = active; intent = order; medication[x] = Ferrous sulfate 325 mg tablet, oral; authoredOn = 2026-06-24 09:45:00+0800</a></li><li><a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-27f134dc-11d3-48e3-bd83-56b751d8144e\">MedicationStatement: status = active; medication[x] = Methyldopa 250 mg three times a day (postpartum antihypertensive regimen); effective[x] = 2026-06-19 --&gt; (ongoing)</a></li><li><a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-a163b82d-ba20-440f-a316-ee51f19b84bc\">MedicationStatement: status = not-taken; statusReason = Held while on magnesium sulfate and nothing by mouth before surgery. Resume at the health center if still indicated.; medication[x] = Calcium carbonate 500 mg three times a day</a></li></ul><p><b>note</b>: </p><blockquote><div><p>Baby remains in the DRSTMH NICU. Mother counselled on family planning and breastfeeding.</p>\n</div></blockquote><p><b>patientInstruction</b>: Recommendations: Monitor BP twice a week; refer back if BP is 160/110 mmHg or higher. Continue methyldopa and ferrous sulfate.\nHome instructions: Keep the wound clean and dry. Return right away for severe headache, blurred vision, seizures, or heavy bleeding.\nFollow-up visit date: 2026-07-01.\nFollow-up facility: Kalibo Health Center (NHFR 3056).</p></div>"
+  ] ;
+  fhir:ServiceRequest.identifier [
+     fhir:index 0 ;
+     fhir:Identifier.system [ fhir:value "https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/513/service-request" ] ;
+     fhir:Identifier.value [ fhir:value "REF-2026-000124" ]
+  ] ;
+  fhir:ServiceRequest.basedOn [
+     fhir:index 0 ;
+     fhir:link <https://fhir.doh.gov.ph/pheref/ServiceRequest/ExampleERefServiceRequest> ;
+     fhir:Reference.reference [ fhir:value "ServiceRequest/ExampleERefServiceRequest" ]
+  ] ;
+  fhir:ServiceRequest.status [ fhir:value "active"] ;
+  fhir:ServiceRequest.intent [ fhir:value "order"] ;
+  fhir:ServiceRequest.category [
+     fhir:index 0 ;
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       a sct:440655000 ;
+       fhir:Coding.system [ fhir:value "http://snomed.info/sct" ] ;
+       fhir:Coding.code [ fhir:value "440655000" ] ;
+       fhir:Coding.display [ fhir:value "Outpatient environment" ]
+     ] ;
+     fhir:CodeableConcept.text [ fhir:value "Outpatient" ]
+  ] ;
+  fhir:ServiceRequest.priority [ fhir:value "routine"] ;
+  fhir:ServiceRequest.code [
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow" ] ;
+       fhir:Coding.code [ fhir:value "back-referral" ] ;
+       fhir:Coding.display [ fhir:value "Back referral" ]
+     ]
+  ] ;
+  fhir:ServiceRequest.subject [
+     fhir:Reference.reference [ fhir:value "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542" ]
+  ] ;
+  fhir:ServiceRequest.encounter [
+     fhir:Reference.reference [ fhir:value "urn:uuid:51f71c33-07d3-4f96-98cb-8ad15703ad8a" ]
+  ] ;
+  fhir:ServiceRequest.authoredOn [ fhir:value "2026-06-24T10:30:00+08:00"^^xsd:dateTime] ;
+  fhir:ServiceRequest.requester [
+     fhir:Reference.reference [ fhir:value "urn:uuid:35108c5e-43c7-478c-bc84-eda21924947b" ]
+  ] ;
+  fhir:ServiceRequest.performer [
+     fhir:index 0 ;
+     fhir:Reference.reference [ fhir:value "urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b" ]
+  ] ;
+  fhir:ServiceRequest.reasonCode [
+     fhir:index 0 ;
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       a sct:11429006 ;
+       fhir:Coding.system [ fhir:value "http://snomed.info/sct" ] ;
+       fhir:Coding.code [ fhir:value "11429006" ] ;
+       fhir:Coding.display [ fhir:value "Consultation" ]
+     ] ;
+     fhir:CodeableConcept.text [ fhir:value "Postpartum follow-up of severe pre-eclampsia" ]
+  ] ;
+  fhir:ServiceRequest.reasonReference [
+     fhir:index 0 ;
+     fhir:Reference.reference [ fhir:value "urn:uuid:2ce01785-7686-473d-ac6a-13cd58bc6edd" ]
+  ] ;
+  fhir:ServiceRequest.supportingInfo [
+     fhir:index 0 ;
+     fhir:Reference.reference [ fhir:value "urn:uuid:ada613d3-7cce-432d-9cc6-9c6519eb7b42" ]
+  ], [
+     fhir:index 1 ;
+     fhir:Reference.reference [ fhir:value "urn:uuid:bd89856b-cdfe-401b-a0f9-e574bdeaa5c0" ]
+  ], [
+     fhir:index 2 ;
+     fhir:Reference.reference [ fhir:value "urn:uuid:648f36aa-9cb2-4da3-80eb-5900116dde81" ]
+  ], [
+     fhir:index 3 ;
+     fhir:Reference.reference [ fhir:value "urn:uuid:8b0d2b42-3821-4f75-9854-a2b10498bfa3" ]
+  ], [
+     fhir:index 4 ;
+     fhir:Reference.reference [ fhir:value "urn:uuid:6cb96424-180d-47b3-9d18-e0a34ef2e762" ]
+  ], [
+     fhir:index 5 ;
+     fhir:Reference.reference [ fhir:value "urn:uuid:932277b6-8fdd-49fa-aa4a-651490f5e1f0" ]
+  ], [
+     fhir:index 6 ;
+     fhir:Reference.reference [ fhir:value "urn:uuid:27f134dc-11d3-48e3-bd83-56b751d8144e" ]
+  ], [
+     fhir:index 7 ;
+     fhir:Reference.reference [ fhir:value "urn:uuid:a163b82d-ba20-440f-a316-ee51f19b84bc" ]
+  ] ;
+  fhir:ServiceRequest.note [
+     fhir:index 0 ;
+     fhir:Annotation.text [ fhir:value "Baby remains in the DRSTMH NICU. Mother counselled on family planning and breastfeeding." ]
+  ] ;
+  fhir:ServiceRequest.patientInstruction [ fhir:value "Recommendations: Monitor BP twice a week; refer back if BP is 160/110 mmHg or higher. Continue methyldopa and ferrous sulfate.\nHome instructions: Keep the wound clean and dry. Return right away for severe headache, blurred vision, seizures, or heavy bleeding.\nFollow-up visit date: 2026-07-01.\nFollow-up facility: Kalibo Health Center (NHFR 3056)."] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://fhir.doh.gov.ph/pheref/ServiceRequest/ExampleERefBackReferralServiceRequest.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

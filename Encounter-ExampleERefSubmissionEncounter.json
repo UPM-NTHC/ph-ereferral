@@ -1,0 +1,39 @@
+{
+  "resourceType" : "Encounter",
+  "id" : "ExampleERefSubmissionEncounter",
+  "meta" : {
+    "profile" : ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-encounter"]
+  },
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: Encounter ExampleERefSubmissionEncounter</b></p><a name=\"ExampleERefSubmissionEncounter\"> </a><a name=\"hcExampleERefSubmissionEncounter\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-ereferral-encounter.html\">PH eReferral Encounter</a></p></div><p><b>status</b>: Finished</p><p><b>class</b>: <a href=\"http://terminology.hl7.org/7.5.0/CodeSystem-v3-ActCode.html#v3-ActCode-AMB\">ActCode: AMB</a> (ambulatory)</p><p><b>subject</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-d7e33c3b-e90b-464e-a5eb-a92f60c71542\">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</a></p><h3>Participants</h3><table class=\"grid\"><tr><td style=\"display: none\">-</td><td><b>Type</b></td><td><b>Individual</b></td></tr><tr><td style=\"display: none\">*</td><td><span title=\"Codes:{http://terminology.hl7.org/CodeSystem/v3-ParticipationType ATND}\">attender</span></td><td><a href=\"Bundle-ExampleERefSubmissionBundle.html#urn-uuid-06924c91-7363-40ab-932b-6f64d0a102b9\">Maria Villanueva (official) (https://www.prc.gov.ph#5466863): Medical practitioner at Kalibo Health Center (https://nhfr.doh.gov.ph/#3056) (https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role#3056-5466863)</a></td></tr></table><p><b>period</b>: 2026-06-18 08:00:00+0800 --&gt; 2026-06-18 08:30:00+0800</p><p><b>serviceProvider</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-a038f451-6557-4b01-b05c-aa4ff967545b\">Kalibo Health Center (https://nhfr.doh.gov.ph/#3056)</a></p></div>"
+  },
+  "status" : "finished",
+  "class" : {
+    "system" : "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+    "code" : "AMB",
+    "display" : "ambulatory"
+  },
+  "subject" : {
+    "reference" : "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542"
+  },
+  "participant" : [{
+    "type" : [{
+      "coding" : [{
+        "system" : "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
+        "code" : "ATND",
+        "display" : "attender"
+      }]
+    }],
+    "individual" : {
+      "reference" : "urn:uuid:06924c91-7363-40ab-932b-6f64d0a102b9"
+    }
+  }],
+  "period" : {
+    "start" : "2026-06-18T08:00:00+08:00",
+    "end" : "2026-06-18T08:30:00+08:00"
+  },
+  "serviceProvider" : {
+    "reference" : "urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b"
+  }
+}

@@ -1,0 +1,62 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix loinc: <http://loinc.org/rdf#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://fhir.doh.gov.ph/pheref/Observation/ExampleERefBackReferralPhysicalExam> a fhir:Observation ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "ExampleERefBackReferralPhysicalExam"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-observation" ;
+       fhir:index -1 ;
+       fhir:link <https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-observation>
+     ]
+  ] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: Observation ExampleERefBackReferralPhysicalExam</b></p><a name=\"ExampleERefBackReferralPhysicalExam\"> </a><a name=\"hcExampleERefBackReferralPhysicalExam\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-ereferral-observation.html\">PH eReferral Observation</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title=\"Codes:{http://terminology.hl7.org/CodeSystem/observation-category exam}\">Exam</span></p><p><b>code</b>: <span title=\"Codes:{http://loinc.org 10210-3}\">Physical findings of General status Narrative</span></p><p><b>subject</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-d7e33c3b-e90b-464e-a5eb-a92f60c71542\">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</a></p><p><b>encounter</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-51f71c33-07d3-4f96-98cb-8ad15703ad8a\">Encounter: status = finished; class = inpatient encounter (ActCode#IMP); period = 2026-06-18 11:00:00+0800 --&gt; 2026-06-24 10:00:00+0800</a></p><p><b>effective</b>: 2026-06-24 08:00:00+0800</p><p><b>performer</b>: <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-35108c5e-43c7-478c-bc84-eda21924947b\">Teresa Santos (official) (https://www.prc.gov.ph#6123457): Medical practitioner at Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513) (https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role#513-6123457)</a></p><p><b>value</b>: Conscious, coherent, ambulatory. BP 130/85 mmHg, HR 84/min, RR 18/min, afebrile. No headache or visual disturbance. Uterus well contracted. Cesarean wound clean and dry. No edema.</p></div>"
+  ] ;
+  fhir:Observation.status [ fhir:value "final"] ;
+  fhir:Observation.category [
+     fhir:index -1 ;
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/observation-category" ] ;
+       fhir:Coding.code [ fhir:value "exam" ] ;
+       fhir:Coding.display [ fhir:value "Exam" ]
+     ]
+  ] ;
+  fhir:Observation.code [
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       a loinc:10210-3 ;
+       fhir:Coding.system [ fhir:value "http://loinc.org" ] ;
+       fhir:Coding.code [ fhir:value "10210-3" ] ;
+       fhir:Coding.display [ fhir:value "Physical findings of General status Narrative" ]
+     ]
+  ] ;
+  fhir:Observation.subject [
+     fhir:Reference.reference [ fhir:value "urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542" ]
+  ] ;
+  fhir:Observation.encounter [
+     fhir:Reference.reference [ fhir:value "urn:uuid:51f71c33-07d3-4f96-98cb-8ad15703ad8a" ]
+  ] ;
+  fhir:Observation.effectiveDateTime [ fhir:value "2026-06-24T08:00:00+08:00"^^xsd:dateTime] ;
+  fhir:Observation.performer [
+     fhir:index -1 ;
+     fhir:Reference.reference [ fhir:value "urn:uuid:35108c5e-43c7-478c-bc84-eda21924947b" ]
+  ] ;
+  fhir:Observation.valueString [ fhir:value "Conscious, coherent, ambulatory. BP 130/85 mmHg, HR 84/min, RR 18/min, afebrile. No headache or visual disturbance. Uterus well contracted. Cesarean wound clean and dry. No edema."] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://fhir.doh.gov.ph/pheref/Observation/ExampleERefBackReferralPhysicalExam.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

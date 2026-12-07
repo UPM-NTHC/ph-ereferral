@@ -1,0 +1,158 @@
+Workflow Task,Element ID,Data Element,Description/Definition,Clinical Information Group,Data Type,Examples,Required?,CDG Comments,[FINAL] FHIR Element (R4),Linked By,Value Set,TDG Comments
+,,Name of the Data Element in the Form,Description/Definition of the data element,"Name of the clinical information Group (e.g. Referring Provider, Patient, Receiving Provider, Clinical Summary, Medication etc)","Data type in which data is captured; text, coded value etc.). This is not FHIR Data type",Include Real World example of how data is captured for this element. Paste here or link to images,"Is the Data Element required, conditional or optional?
+ (Yes or No)",,What is the FHIR Resource and Element that will be used to capture the data?,,Is there a codesystem / valueset required in the form?,
+Create Referral,REF-1,Name of Referring Practitioner ,Printed name of professional,01 Sending Practitioner (requestor),Name,,Yes,"agree / comments (UN)
+put this on hold (JL)",Practitioner.name,ServiceRequest.requester Reference(PractitionerRole.practitioner -> Practitioner),,
+Create Referral,REF-2,Practitioner Role,Designation or role of referring professional,01 Sending Practitioner (requestor),List,"Midwife, District Nurse, District MEdical Officer",Yes,,PractitionerRole.code,ServiceRequest.requester Reference(PractitionerRole),"PractitionerRole.code
+├─ Display - PSOC/PHIC
+├─ Code - Snomed",
+Create Referral,REF-3,Date & Time of Signature,When signed,01 Sending Practitioner (requestor),DateTime,,No,,Provenance.recorded,ServiceRequest.relevantHistory,,
+Create Referral,REF-4,Professional Signature,Signature of the professional,01 Sending Practitioner (requestor),,,No,For TDG: Review datatype for signature,Provenance.signature,ServiceRequest.relevantHistory,,
+Create Referral,REF-5,Initiating Facility Name,"Referring facility official name. 
+Imp: For pregnancy it is Brrangay Name",02 Sending Facility (requestor),Text,Dr Alvin to add example of actual Value,Yes,For TDG: Please consider the means of NHFR-based data retrieval ,Organization.name,ServiceRequest.requester Reference (PractitionerRole.organization -> Organization),,
+Create Referral,REF-6,Initiating Facility NHFR Code,DOH National Health Facility Registry code,02 Sending Facility (requestor),Code,,Yes,Refer to REF-5,Organization.identifier(NHFR).value,ServiceRequest.requester Reference(PractitionerRole.organization),,
+Create Referral,REF-7,Initiating Facility Address,Facility address,02 Sending Facility (requestor),Address,,No,Refer to REF-5,Organization.address,ServiceRequest.requester Reference(PractitionerRole.organization),,
+Create Referral,REF-8,Initiating Facility Contact Number,Facility phone number,02 Sending Facility (requestor),Phone Number,,No,Refer to REF-5,Organization.telecom,ServiceRequest.requester Reference(PractitionerRole.organization),,
+Create Referral,REF-9,Care Navigator,Name of receiving staff/navigator,03 Recieving Practitioner,Name,,No,,Practitioner.name,Task.owner Reference(PractitionerRole.practitioner -> Practitioner Name),,"All Requesting data is represented by ServiceRequest. These are data elements that remain fixed throughout the referral process (the “root” of the referral). For example: Referring Practitioner, Initiating Facility, Reason for referral. Once established, these values do not change as the referral progresses.
+
+All Receiving data is represented by a Task. These are data elements that are moving/dynamic -- may change as the referral is acted upon. For example: Receiving facility, care navigator, time called. Acceptance or rejection of the referral may change these values."
+Create Referral,REF-10,Receiving Facility Name,Intended receiving facility,04 Receiving Facility,Free Text,,Yes,Refer to REF-5,Organization.name,Task.owner Reference(PractitionerRole.organization -> Organization),,
+Create Referral,REF-11,Receiving Facility NHFR Code,DOH facility code of receiver,04 Receiving Facility,Code,,Yes,Refer to REF-5,Organization.identifier(NHFR).value,Task.owner Reference(PractitionerRole.organization -> Organization),,
+Create Referral,REF-12,Health Care Provider Network (HCPN) Name,Name of the Health Care Provider Network for Referrals. Referrals can only be be within Network,05 Referral Request,Free Text,,No,For TDG: Please consider the means of HCPN-based data retrieval ,"Organization.identifier(HCPN).value
+├─  Slice by .url (new - cannonical)",Task.owner Reference(PractitionerRole.organization -> Organization),,
+Create Referral,REF-13,Date of Referral,Date the referral was created,05 Referral Request,Date,,Yes,,ServiceRequest.authoredOn,,,
+Create Referral,REF-14,Referral Category,Urgency and setting indicated by the referrer (emergency vs outpatient/routine).,05 Referral Request,List,Emergency or Outpatient,Yes,,ServiceRequest.priority,"removed asap
+
+Already addressed: https://build.fhir.org/ig/ph-ereferral-organization/ph-ereferral/en/ValueSet-ereferral-priority.html
+Notify Terminology team
+urn://example.com/ph-ereferral/fhir/ValueSet/ereferral-priority",ServiceRequest.priority (Required - routine | urgent | removed_asap | stat) ,"ServiceRequest.priority - drop from the UI side the ""asap"" and ""urgent"" code. Ask John if this will work. 
+
+In the server side, we can opt to reject submissions with ""asap"". However, in the UI side, if doctors will click this they might ask why this did not work. 
+
+Next FHIR Path is ""ServiceRequest.category"""
+Create Referral,REF-15,Time Called,This is the date and time when the sending facility called the receiving facility regarding initial inquiry of the referral,05 Referral Request,DateTime,,No,"Retained definition and REF-17 dependent. Using the tentative decision on REF-17, ""Action point: Return"". Hence, will record non-successful referrals.",Task.authoredOn,Task.focus Reference(ServiceRequest),,
+Create Referral,REF-16,Reason for Referral (service type),Classification of the requested service,05 Referral Request,Structured List,"Consultation
+Diagnostics
+Treatment/Procedure
+Others",Yes,,ServiceRequest.category,,"Terminology Team to Create a Valueset
+
+Base Example: https://hl7.org/fhir/R4/valueset-servicerequest-category.html",
+Referral Triage,REF-17,Action Point: Received,"Receiving facility confirms receipt
+
+---
+
+Action point should reflect the action of the receiver. This data element may be conditional, depending on the receiver's response (accepted, forwarded (to a different facility), or returned/rejected).",05 Referral Request,,"Task.status = 
+
+code: received
+display: Received (keep)",,No,Task.status,,TaskStatus - use base FHIR,
+Referral Triage,REF-18,Action Point: Referred (Forwarded),Case redirected to another facility,05 Referral Request,,"Task.status = 
+
+code: rejected",No,Refer to REF-17,Task.status,,,
+Presenting Patient,REF-21,Patient Full Name,Patient legal name,06 Patient Demographics,Name,,Yes,,Patient.name,,,
+Presenting Patient,REF-22,Sex (Administrative Gender),Administrative gender of patient,06 Patient Demographics,Coded List,,Yes,,Patient.gender,,,
+Presenting Patient,REF-23,Birth Date,Patient date of birth,06 Patient Demographics,Date,,Yes,,Patient.birthDate,,,
+Presenting Patient,REF-24,Age (computed),Derived age at referral,06 Patient Demographics,Formula / Logic,,No,,Patient.birthDate,,,
+Presenting Patient,REF-25,Identity Number (PhilSys),PhilSys National ID number,06 Patient Demographics,ID,,No,,Patient.identifier(PHCorePhilSysID),,,
+Presenting Patient,REF-26,PhilHealth ID,PhilHealth membership number,06 Patient Demographics,ID,,No,,Patient.identifier(PHCorePhilHealthID),,,
+Presenting Patient,REF-27,Patient Address,Current residence address,06 Patient Demographics,Address,,Yes,,Patient.address,,,
+Presenting Patient,REF-28,Contact Number,Patient phone,06 Patient Demographics,,,No,,Patient.telecom,,,
+Presenting Patient,REF-29,Accompanied By / Next of Kin,Companion/guardian details,06 Patient Demographics,,,No,,"Patient
+├─ Patient.contact
+├─ Patient.contact.name
+├─ Patient.contact.telecom",,,
+Presenting Patient,REF-30,Patient Disability Registration,PWD registration status/ID,06 Patient Demographics,,,No,,Patient.extension[pwdDisability],,,
+Assess Patient Condition,REF-31,Chief Complaint,Presenting complaint,07 Clinical Information,,,No,,"Condition
+├─ Condition.code.text
+├─ Condition.category = problem-list-item",ServiceRequest.reasonReference Reference (Condition),,
+Attach Clinical Summary,REF-32,Clinical History,Pertinent history,07 Clinical Information,,,No,,"Observation (see above)
+├─ Observation.note",,,
+Attach Clinical Summary,REF-33,Vital Signs – Blood Pressure,"BP at pre-transfer (can we say latest BP, at the time of referral creation??)
+
+Do we need all these vitals for all referrals? or Disease Specific
+
+---
+
+Follow the AU Core Vital Signs approach",07 Clinical Information,Numeric (systolic/diastolic),,No,,"Observation
+├─ Observation.code - ask Term Team
+├─ Observation.value[x]
+├─ Observation.category = vital-signs
+├─ Observation.component[0] Systolic
+├─ Observation.component[1] Diastolic
+
+Systolic code Term Team
+Diastolic code Term Team","ServiceRequest.supportingInfo
+ Observation.value[x]",,
+Attach Clinical Summary,REF-34,Vital Signs – Heart Rate,Pulse rate,07 Clinical Information,,,No,,"Observation
+├─ Observation.code - ask Term Team
+├─ Observation.value[x]
+├─ Observation.category = vital-signs","ServiceRequest.supportingInfo
+Reference(Observation.value[x])",,
+Attach Clinical Summary,REF-35,Vital Signs – Respiratory Rate,Resp rate,07 Clinical Information,Numeric,,No,,"Observation
+├─ Observation.code - ask Term Team
+├─ Observation.value[x]
+├─ Observation.category = vital-signs","ServiceRequest.supportingInfo
+Reference(Observation.value[x])",,
+Attach Clinical Summary,REF-36,Vital Signs – Oxygen Saturation,SpO2,07 Clinical Information,Numeric,,No,,"Observation
+├─ Observation.code - ask Term Team
+├─ Observation.value[x]
+├─ Observation.category = vital-signs","ServiceRequest.supportingInfo
+Reference(Observation.value[x])",,
+Attach Clinical Summary,REF-37,Vital Signs – Temperature,Body temperature,07 Clinical Information,Numeric,,No,,"Observation
+├─ Observation.code - ask Term Team
+├─ Observation.value[x]
+├─ Observation.category = vital-signs","ServiceRequest.supportingInfo
+Reference(Observation.value[x])",,
+Attach Clinical Summary,REF-38,Vital Signs – Weight,Weight (kg),07 Clinical Information,Numeric,,No,,"Observation
+├─ Observation.code - ask Term Team
+├─ Observation.value[x]
+├─ Observation.category = vital-signs","ServiceRequest.supportingInfo
+Reference(Observation.value[x])",,
+Attach Clinical Summary,REF-39,Treatment Given,Stabilization procedures/meds,07 Clinical Information,,,No,,Procedure.note,"ServiceRequest.supportingInfo
+Reference(Procedure.note)",,
+Attach Clinical Summary,REF-40,Laboratory Results (attachments),Labs supporting the referral,07 Clinical Information,"File (PDFs, JPEG, etc.)",,No,,DiagnositicReport.presentedForm(Attachment.data),"ServiceRequest.supportingInfo
+Reference(DiagnosticReport)",,
+Assess Patient,REF-41,Working Impression (clinical reason),Provisional diagnosis/assessment motivating referral,07 Clinical Information,Text,,Yes,,"Condition
+├─ Condition.code
+├─ Condition.category =  encounter-diagnosis","ServiceRequest.supportingInfo
+Reference(Condition.code)",,
+Decide to discharge patient,BREF-01,Date of Admission,Date the patient was admitted at the receiving facility,08 Discharge Information,DateTime,05-14-2024,Yes,"CDG (Aug 18):
+Add encounter definition (OPD or not etc.).
+Should be Automated.",Encounter.period.start,ServiceRequest.encounter Reference(ERefBackReferralEncounter),,
+Decide to discharge patient,BREF-02,Date of Discharge,Date the patient was discharged from the receiving facility,08 Discharge Information,Date,05-16-2024,Yes,Same with BREF-01,Encounter.period.end,ServiceRequest.encounter Reference(ERefBackReferralEncounter),,
+Fill out back referral form,BREF-04,Name of Back-Referring Practitioner Attending Physician,Printed name of the professional completing the back referral,03 Recieving Practitioner,Name,Dr. Juan Dela Cruz,Yes,"CDG (Sept 8): 
+Originally, ""Back-Referring Practitioner"", and will be changed into Attending physician. Check if it is possible to use an editable auto-populated field referencing the forward referral
+Group 03 so far holds only the Care Navigator (REF-9).",Practitioner.name,"ServiceRequest.requester Reference(PractitionerRole.practitioner -> Practitioner)
+Encounter.participant.individual (type = ATND)",,
+Fill out back referral form,BREF-05,Back-Referring Attending Physician Practitioner Role,Designation of the professional completing the back referral,03 Recieving Practitioner,List,Medical Officer; DOTS Nurse; ED Attending Physician,Yes,Reuse the existing Practitioner Role VS (vs-practitioner-role) from the ValueSet Summary.,PractitionerRole.code,ServiceRequest.requester Reference(PractitionerRole),vs-practitioner-role,"What API calls/search parameters do i need to capture the Practitioner Involved, etc.?
+
+FIND API Calls - Multiple steps or single bundle transaction. Show examples on how to do it in multiple request."
+Fill out back referral form,BREF-07,Professional Signature,Signature of the professional on the back referral,03 Recieving Practitioner,Signature,,No,For TDG: review datatype for signature - same open item as REF-4.,Provenance.signature (in TDG review; not populated in examples),Provenance.target Reference(ServiceRequest),,We can remove signature since only person with access to EMR can do the referral - access to the account represents the authority/signature of the individual
+Fill out back referral form,BREF-08,Receiving Facility Address,Address of the facility returning the patient,04 Receiving Facility,Address,"Altavas, Aklan",No,"Group 04 currently holds name and NHFR code only (REF-10, REF-11). Refer to REF-5.",Organization.address,"Encounter.serviceProvider Reference(Organization)
+PractitionerRole.organization",,
+Fill out back referral form,BREF-10,Receiving Facility PhilHealth Accreditation Number (PAN),PhilHealth Accreditation Number of the facility returning the patient,04 Receiving Facility,ID,,No,,Organization.identifier:PAN,Encounter.serviceProvider Reference(Organization),,
+Fill out back referral form,BREF-11,Back Referral Destination Facility,Facility the patient is returned to,02 Sending Facility (requestor),Text,Altavas Rural Health Unit; YAKAP provider,Yes,"Normally resolves to REF-5 / REF-6, but Annex C allows a YAKAP provider that was not the original requestor. For TDG.",ServiceRequest.performer,"ServiceRequest.performer Reference(Organization)
+Task.owner",,
+Fill out back referral form,BREF-12,Destination Facility PhilHealth Accreditation Number (PAN),PhilHealth Accreditation Number of the destination facility,02 Sending Facility (requestor),ID,,No,,Organization.identifier:PAN,ServiceRequest.performer Reference(Organization),,
+Fill out back referral form,BREF-14,Date of Back Referral,Date the back referral was issued,09 Back Referral Record,Date,,Yes,Counterpart of REF-13.,ServiceRequest.authoredOn,ServiceRequest (ERefBackReferralServiceRequest),,
+Fill out back referral form,BREF-15,Civil Status,Civil status of the patient,06 Patient Demographics,Coded List,Single; Married; Widowed; Separated,No,The only patient demographic on these forms not already covered by REF-21 to REF-30.,Patient.maritalStatus,ServiceRequest.subject Reference(ERefPatient),v3 MaritalStatus,
+Fill out back referral form,BREF-16,Physical Examination Findings,Findings of the physical examination,07 Clinical Information,Free Text,,No,The referral loop captures discrete vital signs (REF-33 to REF-38) but no PE narrative.,Observation.valueString (code LOINC 10210-3),ServiceRequest.supportingInfo Reference(ERefObservation),,
+Fill out back referral form,BREF-17,Initial Impression,Impression recorded before the final diagnosis,07 Clinical Information,Free Text,,No,"Distinct from REF-41, which is the sending side's working impression.","Condition.code (verificationStatus = provisional, category = encounter-diagnosis)",ServiceRequest.supportingInfo Reference(ERefCondition),ICD-10 / SNOMED CT,
+Fill out back referral form,BREF-18,Final Diagnosis,Final diagnosis at the receiving facility,07 Clinical Information,Coded List,"J18.9, Pneumonia, unspecified",Yes,The EMR form already prints the ICD-10 code with its term.,"Condition.code (verificationStatus = confirmed, category = encounter-diagnosis)",ServiceRequest.reasonReference Reference(ERefCondition),ICD-10 / SNOMED CT,
+Fill out back referral form,BREF-19,Action Taken / Management,Management provided at the receiving facility,07 Clinical Information,Free Text,"IV hydration, nebulisation, antibiotics started",Yes,,Procedure.note,ServiceRequest.supportingInfo Reference(ERefProcedure),,Still to migrate to CodeableConcept in the presence of the community
+Fill out back referral form,BREF-20,Diagnostic / Laboratory Test Performed,"Test performed at the receiving facility, and the date performed",07 Clinical Information,Structured List,"Xpert MTB/RIF, 12-05-2026",No,"Test name and date sit on one line in the form; for TDG, confirm whether these are split. Counterpart of REF-40.","DiagnosticReport.code
+DiagnosticReport.effectiveDateTime",ServiceRequest.supportingInfo Reference(ERefDiagnosticReport),,
+Fill out back referral form,BREF-21,Diagnostic / Laboratory Test Result,Result of the test performed,07 Clinical Information,Attachment,"MTB detected, Rifampicin resistance not detected",No,,DiagnosticReport.presentedForm,ServiceRequest.supportingInfo Reference(ERefDiagnosticReport),,
+Fill out back referral form,BREF-22,Recommendations for Further Care,Recommendations for the continuing care of the patient,07 Clinical Information,Free Text,Continue oral antibiotics for 5 days; monitor for respiratory distress,Yes,,ServiceRequest.patientInstruction,ServiceRequest (ERefBackReferralServiceRequest),,
+Fill out back referral form,BREF-23,Remarks,Remarks of the back-referring facility,07 Clinical Information,Free Text,,No,,ServiceRequest.note,ServiceRequest (ERefBackReferralServiceRequest),,
+Fill out back referral form,BREF-24,Discharge Medication - Medicine,Medicine prescribed on discharge,10 Medication,Structured List,"Paracetamol (Acetaminophen), 250.00mg, suppository, Rectal",No,"The EMR form holds generic name, strength, dosage form and route in one cell; for TDG, confirm whether these are split.",MedicationRequest.medication[x],ServiceRequest.supportingInfo Reference(ERefMedicationRequest),,
+Fill out back referral form,BREF-25,Discharge Medication - Instruction,Dosing instruction for the medicine,10 Medication,Free Text,take once a day,No,,MedicationRequest.dosageInstruction.patientInstruction,ServiceRequest.supportingInfo Reference(ERefMedicationRequest),,
+Fill out back referral form,BREF-26,Treatment Regimen,Regimen the patient was started or resumed on,10 Medication,Free Text,2HRZE/4HR,No,,"MedicationStatement.medication[x]
+MedicationStatement.identifier
+MedicationStatement.status",ServiceRequest.supportingInfo Reference(ERefMedicationStatement),,
+Fill out back referral form,BREF-27,Date Treatment Started / Resumed,Date the patient was registered or resumed on treatment,10 Medication,Date,,No,,MedicationStatement.effectivePeriod.start,ServiceRequest.supportingInfo Reference(ERefMedicationStatement),,
+Fill out back referral form,BREF-28,Reason Treatment Not Given,Reason the patient was not treated,10 Medication,Free Text,,No,,MedicationStatement.statusReason (status = not-taken),ServiceRequest.supportingInfo Reference(ERefMedicationStatement),,
+Instruct patient about follow-up,BREF-29,Home Instruction,Instructions for care at home after discharge,11 Follow-up and Patient Instruction,Free Text,Complete antibiotics; increase fluid intake; return if fever persists,Yes,,ServiceRequest.patientInstruction,ServiceRequest (ERefBackReferralServiceRequest),,
+Instruct patient about follow-up,BREF-30,Follow-up Visit Date,When the follow-up check-up is due,11 Follow-up and Patient Instruction,Date,,Yes,,ServiceRequest.patientInstruction,ServiceRequest (ERefBackReferralServiceRequest),,
+Instruct patient about follow-up,BREF-31,Follow-up Facility,Facility where the follow-up check-up will take place,11 Follow-up and Patient Instruction,Text,Dr. Jose Fabella Memorial Hospital,Yes,For TDG: confirm whether this is always the destination facility or may be the receiving facility.,ServiceRequest.patientInstruction,ServiceRequest (ERefBackReferralServiceRequest),,
+Record back referral in the registry,BREF-33,Date and Time Recorded in Registry,When the back referral was logged at the receiving facility,09 Back Referral Record,DateTime,,No,Not a field on any of the four forms - proposed so that the registry task can be evidenced.,ServiceRequest.authoredOn,ServiceRequest (ERefBackReferralServiceRequest),,
+Receive back referral form,BREF-34,Date Received by Destination Facility,Date the destination facility received the back referral,09 Back Referral Record,Date,,Yes,Closes the loop opened at REF-13; counterpart of REF-17.,Task.lastModified (Task.status = received),Task.focus Reference(ERefBackReferralServiceRequest),,

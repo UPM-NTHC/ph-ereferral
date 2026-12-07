@@ -1,0 +1,7 @@
+URL,Version,Status,OIDs,Name,Title,Description,Uses,Used,Sources
+https://fhir.doh.gov.ph/pheref/ValueSet/ereferral-receiving-response,0.2.0,draft,,EReferralReceivingResponse,PH eReferral Receiving Facility Response Value Set,"Response states used by a receiving facility after referral receipt in the PH eReferral workflow.",,"Internal"
+https://fhir.doh.gov.ph/pheref/ValueSet/ereferral-relationship-type,0.2.0,draft,,EReferralRelationshipType,PH eReferral Relationship Type Value Set,"Relationship roles used for patient contacts, next of kin, emergency contacts, guardians, and accompanying persons in Philippine eReferral.",,"THO (V3)"
+https://fhir.doh.gov.ph/pheref/ValueSet/practitioner-role,0.2.0,active,,EReferralPractitionerRoleCode,PH eReferral Practitioner Role Value Set,"Designation of referring individual",,"SCT,Internal"
+https://fhir.doh.gov.ph/pheref/ValueSet/pwd-disability-type-vs,0.2.0,draft,,PWDDisabilityTypeVS,PH eReferral PWD Disability Type Value Set,"Value set for types of disability as defined by the Philippine government for PWD registration.",,"Internal"
+https://fhir.doh.gov.ph/pheref/ValueSet/reason-for-referral-service-type,0.2.0,active,,EReferralReason,PH eReferral Reason for Referral (Service Type) Value Set,"Reason for referral (Service type)",,"SCT"
+https://fhir.doh.gov.ph/pheref/ValueSet/referral-category,0.2.0,active,,EReferralServiceCategory,PH eReferral Referral Category Value Set,"Referral category (Emergency or Outpatient)",,"SCT"

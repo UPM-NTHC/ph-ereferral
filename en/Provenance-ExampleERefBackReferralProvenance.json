@@ -1,0 +1,38 @@
+{
+  "resourceType" : "Provenance",
+  "id" : "ExampleERefBackReferralProvenance",
+  "meta" : {
+    "profile" : ["https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-provenance"]
+  },
+  "language" : "en",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: Provenance ExampleERefBackReferralProvenance</b></p><a name=\"ExampleERefBackReferralProvenance\"> </a><a name=\"hcExampleERefBackReferralProvenance\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-ereferral-provenance.html\">PH eReferral Provenance</a></p></div><p>Provenance for <a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-ee086ca2-8d1d-46aa-a594-3a232a706970\">ServiceRequest Back referral</a></p><p>Summary</p><table class=\"grid\"><tr><td>Recorded</td><td>2026-06-24 10:30:00+0800</td></tr><tr><td>Activity</td><td><span title=\"Codes:{http://terminology.hl7.org/CodeSystem/v3-DataOperation CREATE}\">create</span></td></tr></table><p><b>Agents</b></p><table class=\"grid\"><tr><td><b>Type</b></td><td><b>who</b></td><td><b>On Behalf Of</b></td></tr><tr><td><span title=\"Codes:{http://terminology.hl7.org/CodeSystem/provenance-participant-type author}\">Author</span></td><td><a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-35108c5e-43c7-478c-bc84-eda21924947b\">Teresa Santos (official) (https://www.prc.gov.ph#6123457): Medical practitioner at Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513) (https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role#513-6123457)</a></td><td><a href=\"Bundle-ExampleERefBackReferralBundle.html#urn-uuid-8c97c63e-4dbf-45d5-894e-f671e385a126\">Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513)</a></td></tr></table></div>"
+  },
+  "target" : [{
+    "reference" : "urn:uuid:ee086ca2-8d1d-46aa-a594-3a232a706970"
+  }],
+  "recorded" : "2026-06-24T10:30:00+08:00",
+  "activity" : {
+    "coding" : [{
+      "system" : "http://terminology.hl7.org/CodeSystem/v3-DataOperation",
+      "code" : "CREATE",
+      "display" : "create"
+    }]
+  },
+  "agent" : [{
+    "type" : {
+      "coding" : [{
+        "system" : "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+        "code" : "author",
+        "display" : "Author"
+      }]
+    },
+    "who" : {
+      "reference" : "urn:uuid:35108c5e-43c7-478c-bc84-eda21924947b"
+    },
+    "onBehalfOf" : {
+      "reference" : "urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126"
+    }
+  }]
+}

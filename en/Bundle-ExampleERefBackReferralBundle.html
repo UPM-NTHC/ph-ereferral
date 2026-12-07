@@ -1,0 +1,419 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Example Back Referral Bundle — DRSTMH → KHC - PH eReferral Implementation Guide v0.2.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<style>
+.ph-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+
+.ph-table {
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.95em;
+  box-shadow: 0 1px 3px rgba(0,0,0,1);
+}
+
+.ph-table table {
+  width: 100%;
+  }
+
+.ph-table thead {
+  display: table-header-group;
+}
+
+.ph-table th {
+  background-color: #555555;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 10px 14px;
+  text-align: left;
+  border: 1px solid #444444;
+}
+
+.ph-table td {
+  padding: 8px 14px;
+  border: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+.ph-table tbody tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+.ph-table tbody tr:nth-child(even) {
+  background-color: #f7fafc;
+}
+
+.ph-table tbody tr:hover {
+  background-color: #ebf8ff;
+  transition: background-color 0.2s ease;
+}
+
+.ph-table td code {
+  background-color: #edf2f7;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+</style>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"14.32"}
+    h3,h4,h5,h6{--heading-prefix:"14.32"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">PH eReferral Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">0.2.0 - ci-build
+
+
+
+  <img alt="Philippines flag" src="../assets/images/phl.svg" height="16" title="Philippines"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Implementation
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="sample-case-ana-reyes.html">Submit a Forward Referral (Ana Reyes)</a>
+      </li>
+      <li>
+        <a href="sample-case-ana-reyes-back-referral.html">Submit a Back Referral (Ana Reyes)</a>
+      </li>
+      <li>
+        <a href="referral-state.html">Capturing Referral State</a>
+      </li>
+      <li>
+        <a href="connectathon-readiness.html">Connectathon Readiness</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Guidance
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="who-smart-l1.html">WHO SMART L1 Basis</a>
+      </li>
+      <li>
+        <a href="referral-workflow.html">Referral Workflow</a>
+      </li>
+      <li>
+        <a href="logical-information-model.html">Logical Information Model</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Artifacts
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="artifacts.html">Artifacts Summary</a>
+      </li>
+      <li>
+        <a href="toc.html">Table of Contents</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">References
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="data-dictionary.html">Data Dictionary</a>
+      </li>
+      <li>
+        <a href="references.html">Source Documents</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Release and Review
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="v01-scope.html">Scope and Release Notes</a>
+      </li>
+      <li>
+        <a href="coverage-map.html">Coverage Map</a>
+      </li>
+      <li>
+        <a href="decision-log.html">Decision Log</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='artifacts.html'><b>Artifacts Summary</b></a></li><li><b>Example Back Referral Bundle — DRSTMH → KHC</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<!-- layouts\layout-instance-base -->
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">PH eReferral Implementation Guide - Local Development build (v0.2.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://fhir.doh.gov.ph/pheref/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<ul class="nav nav-tabs">
+
+  <li class="active">
+    <a href="#">Narrative Content</a>
+  </li>
+
+
+
+  
+    <li>
+      <a href="Bundle-ExampleERefBackReferralBundle.xml.html">XML</a>
+    </li>
+  
+
+
+  
+    <li>
+      <a href="Bundle-ExampleERefBackReferralBundle.json.html">JSON</a>
+    </li>
+  
+
+
+  
+    <li>
+      <a href="Bundle-ExampleERefBackReferralBundle.ttl.html">TTL</a>
+    </li>
+  
+
+
+
+</ul>
+
+
+
+  <a name="root"> </a>
+
+
+
+  <h2 id="root">Example Bundle: Example Back Referral Bundle — DRSTMH → KHC</h2>
+
+
+  <p></p>
+
+
+
+
+
+  <!-- insert intro if present -->
+  
+
+
+
+  <div data-fhir="generated"><p class="res-header-id"/><a name="ExampleERefBackReferralBundle"> </a><a name="hcExampleERefBackReferralBundle"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p></div><p>Bundle ExampleERefBackReferralBundle of type transaction</p><a name="urn-uuid-d7e33c3b-e90b-464e-a5eb-a92f60c71542"> </a><a name="Patient_ExampleERefPatient"> </a><a name="hcPatient_ExampleERefPatient"> </a><hr/><p>Entry 1 - fullUrl = urn:uuid:d7e33c3b-e90b-464e-a5eb-a92f60c71542</p><p>Resource Patient:</p><blockquote><p class="res-header-id"/><a name="ExampleERefBackReferralBundle/ExampleERefPatient"> </a><a name="hcExampleERefBackReferralBundle/ExampleERefPatient"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-ereferral-patient.html">PH eReferral Patient</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="Record is active">Active:</td><td>true</td><td style="background-color: #f3f5da" title="Known Marital status of Patient">Marital Status:</td><td colspan="3"><span title="Codes:{http://terminology.hl7.org/CodeSystem/v3-MaritalStatus M}">Married</span></td></tr><tr><td style="background-color: #f3f5da" title="Other Id (see the one above)">Other Id:</td><td colspan="3"><a href="https://build.fhir.org/ig/UPM-NTHC/ph-core/NamingSystem-PhilSysIDNS.html" title="The National ID Number issued to all Filipino citizens and resident aliens in the Philippines, as part of the Philippine Identification System (PhilSys) program.">PhilSysID</a>/7731-0812-4491-0326</td></tr><tr><td style="background-color: #f3f5da" title="Ways to contact the Patient">Contact Detail</td><td colspan="3"><ul><li><a href="tel:+63-919-876-5432">+63-919-876-5432</a></li><li>Area 4, Barangay Mabuhay 5600 PH (home)</li></ul></td></tr><tr><td style="background-color: #f3f5da" title="Nominated Contact: Husband">Husband:</td><td colspan="3"><ul><li>Roberto Reyes (Official)</li></ul></td></tr></table></blockquote><p>Request:</p><pre>PUT Patient?identifier=http://philsys.gov.ph/fhir/Identifier/philsys-id|7731-0812-4491-0326
+</pre><a name="urn-uuid-af76fd20-1a44-4ca5-a2c9-7f6fa37a9c2b"> </a><a name="Practitioner_ExampleERefPractitionerAttending"> </a><a name="hcPractitioner_ExampleERefPractitionerAttending"> </a><hr/><p>Entry 2 - fullUrl = urn:uuid:af76fd20-1a44-4ca5-a2c9-7f6fa37a9c2b</p><p>Resource Practitioner:</p><blockquote><p class="res-header-id"/><a name="ExampleERefBackReferralBundle/ExampleERefPractitionerAttending"> </a><a name="hcExampleERefBackReferralBundle/ExampleERefPractitionerAttending"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p><p style="margin-bottom: 0px">Profile: <a href="https://build.fhir.org/ig/UPM-NTHC/ph-core/StructureDefinition-ph-core-practitioner.html">PH Core Practitioner</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Teresa Santos (official) (https://www.prc.gov.ph#6123457)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="Certification, licensure, or training pertaining to the provision of care">Qualification:</td><td colspan="3"><span title="Codes:{https://fhir.doh.gov.ph/phcore/CodeSystem/prc 2200}">Physician</span><ul><li>Identifier: <code>https://www.prc.gov.ph</code>/6123457</li></ul></td></tr></table></blockquote><p>Request:</p><pre>PUT Practitioner?identifier=https://www.prc.gov.ph|6123457
+</pre><a name="urn-uuid-a038f451-6557-4b01-b05c-aa4ff967545b"> </a><a name="Organization_ExampleERefOrganizationKaliboHC"> </a><a name="hcOrganization_ExampleERefOrganizationKaliboHC"> </a><hr/><p>Entry 3 - fullUrl = urn:uuid:a038f451-6557-4b01-b05c-aa4ff967545b</p><p>Resource Organization:</p><blockquote><p class="res-header-id"/><a name="ExampleERefBackReferralBundle/ExampleERefOrganizationKaliboHC"> </a><a name="hcExampleERefBackReferralBundle/ExampleERefOrganizationKaliboHC"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p><p style="margin-bottom: 0px">Profile: <a href="https://build.fhir.org/ig/UPM-NTHC/ph-core/StructureDefinition-ph-core-organization.html">PH Core Organization</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Kalibo Health Center (https://nhfr.doh.gov.ph/#3056)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="Other Ids (see the one above)">Other Ids:</td><td colspan="3"><ul><li><code>https://fhir.doh.gov.ph/phcore/Identifier/hcpn-code</code>/Aklan HCPN</li><li><code>http://nhdr.gov.ph/fhir/Identifier/philhealthaccreditationnumber</code>/P06003056</li></ul></td></tr><tr><td style="background-color: #f3f5da" title="Ways to contact the organization">Contact Detail</td><td colspan="3"><ul><li>ph: (043) 756-2233(Work)</li><li>Mabini Street 5600 PH (work)</li></ul></td></tr></table></blockquote><p>Request:</p><pre>PUT Organization?identifier=https://nhfr.doh.gov.ph/|3056
+</pre><a name="urn-uuid-8c97c63e-4dbf-45d5-894e-f671e385a126"> </a><a name="Organization_ExampleERefOrganizationDRSTMH"> </a><a name="hcOrganization_ExampleERefOrganizationDRSTMH"> </a><hr/><p>Entry 4 - fullUrl = urn:uuid:8c97c63e-4dbf-45d5-894e-f671e385a126</p><p>Resource Organization:</p><blockquote><p class="res-header-id"/><a name="ExampleERefBackReferralBundle/ExampleERefOrganizationDRSTMH"> </a><a name="hcExampleERefBackReferralBundle/ExampleERefOrganizationDRSTMH"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p><p style="margin-bottom: 0px">Profile: <a href="https://build.fhir.org/ig/UPM-NTHC/ph-core/StructureDefinition-ph-core-organization.html">PH Core Organization</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="Other Ids (see the one above)">Other Ids:</td><td colspan="3"><ul><li><code>https://fhir.doh.gov.ph/phcore/Identifier/hcpn-code</code>/Aklan HCPN</li><li><code>http://nhdr.gov.ph/fhir/Identifier/philhealthaccreditationnumber</code>/H06000513</li></ul></td></tr><tr><td style="background-color: #f3f5da" title="Ways to contact the organization">Contact Detail</td><td colspan="3"><ul><li>ph: (043) 756-3124(Work)</li><li>National Highway 5600 PH (work)</li></ul></td></tr></table></blockquote><p>Request:</p><pre>PUT Organization?identifier=https://nhfr.doh.gov.ph/|513
+</pre><a name="urn-uuid-35108c5e-43c7-478c-bc84-eda21924947b"> </a><a name="PractitionerRole_ExampleERefPractitionerRoleAttending"> </a><a name="hcPractitionerRole_ExampleERefPractitionerRoleAttending"> </a><hr/><p>Entry 5 - fullUrl = urn:uuid:35108c5e-43c7-478c-bc84-eda21924947b</p><p>Resource PractitionerRole:</p><blockquote><p class="res-header-id"/><a name="ExampleERefBackReferralBundle/ExampleERefPractitionerRoleAttending"> </a><a name="hcExampleERefBackReferralBundle/ExampleERefPractitionerRoleAttending"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-ereferral-practitioner-role.html">PH eReferral PractitionerRole</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Teresa Santos (official) (https://www.prc.gov.ph#6123457): Medical practitioner at Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513) (https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role#513-6123457)</p><hr/><table class="grid" data-fhir="generated"><tr><td style="background-color: #f3f5da" title="The practitioner who is able to provide the services in this role">Practitioner:</td><td colspan="3"><a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-af76fd20-1a44-4ca5-a2c9-7f6fa37a9c2b">Teresa Santos (official) (https://www.prc.gov.ph#6123457)</a></td></tr><tr><td style="background-color: #f3f5da" title="The organization where the practitioner performs the roles">Organization:</td><td colspan="3"><a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-8c97c63e-4dbf-45d5-894e-f671e385a126">Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513)</a></td></tr><tr><td style="background-color: #f3f5da" title="Roles which this practitioner is authorized to perform for the organization">Role:</td><td colspan="3"><span title="Codes:{http://snomed.info/sct 158965000}">Medical practitioner</span></td></tr></table></blockquote><p>Request:</p><pre>PUT PractitionerRole?identifier=https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role|513-6123457
+</pre><a name="urn-uuid-51f71c33-07d3-4f96-98cb-8ad15703ad8a"> </a><a name="Encounter_ExampleERefBackReferralEncounter"> </a><a name="hcEncounter_ExampleERefBackReferralEncounter"> </a><hr/><p>Entry 6 - fullUrl = urn:uuid:51f71c33-07d3-4f96-98cb-8ad15703ad8a</p><p>Resource Encounter:</p><blockquote><p class="res-header-id"/><a name="ExampleERefBackReferralBundle/ExampleERefBackReferralEncounter"> </a><a name="hcExampleERefBackReferralBundle/ExampleERefBackReferralEncounter"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-ereferral-back-referral-encounter.html">PH eReferral Back Referral Encounter</a></p></div><p><b>status</b>: completed</p><p><b>class</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/v3-ActCode IMP}">inpatient encounter</span></p><p><b>subject</b>: <a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-d7e33c3b-e90b-464e-a5eb-a92f60c71542">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</a></p><p><b>basedOn</b>: <a href="ServiceRequest-ExampleERefServiceRequest.html">ServiceRequest: identifier = https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/3056/service-request#REF-2026-000123; requisition = urn:oid:1.2.840.113619.21.1.2#REF-2026-001234; status = active; intent = order; category = Emergency; occurrence[x] = 2026-06-18 08:30:00+0800; authoredOn = 2026-06-18 08:30:00+0800; reasonCode = Severe pre-eclampsia requiring IV antihypertensive, seizure prophylaxis, and maternal-fetal monitoring; note = Ana Reyes, 38-year-old G2P1, 32 weeks AOG. BP 180/110 mmHg with severe headache, dizziness, and blurring of vision. Proteinuria 3+. Referred for urgent management of severe pre-eclampsia.</a></p><p><b>serviceProvider</b>: <a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-8c97c63e-4dbf-45d5-894e-f671e385a126">Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513)</a></p><h3>Participants</h3><table class="grid"><tr><td style="display: none">-</td><td><b>Type</b></td></tr><tr><td style="display: none">*</td><td><span title="Codes:{http://terminology.hl7.org/CodeSystem/v3-ParticipationType ATND}">attender</span></td></tr></table></blockquote><p>Request:</p><pre>POST Encounter
+</pre><a name="urn-uuid-bd89856b-cdfe-401b-a0f9-e574bdeaa5c0"> </a><a name="Condition_ExampleERefBackReferralInitialImpression"> </a><a name="hcCondition_ExampleERefBackReferralInitialImpression"> </a><hr/><p>Entry 7 - fullUrl = urn:uuid:bd89856b-cdfe-401b-a0f9-e574bdeaa5c0</p><p>Resource Condition:</p><blockquote><p class="res-header-id"/><a name="ExampleERefBackReferralBundle/ExampleERefBackReferralInitialImpression"> </a><a name="hcExampleERefBackReferralBundle/ExampleERefBackReferralInitialImpression"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-ereferral-condition.html">PH eReferral Condition</a></p></div><p><b>clinicalStatus</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/condition-clinical active}">Active</span></p><p><b>verificationStatus</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/condition-ver-status provisional}">Provisional</span></p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/condition-category encounter-diagnosis}">Encounter Diagnosis</span></p><p><b>code</b>: <span title="Codes:{http://snomed.info/sct 398254007}">Severe pre-eclampsia, 32 weeks AOG, G2P1</span></p><p><b>subject</b>: <a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-d7e33c3b-e90b-464e-a5eb-a92f60c71542">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</a></p><p><b>encounter</b>: <a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-51f71c33-07d3-4f96-98cb-8ad15703ad8a">Encounter: status = finished; class = inpatient encounter (ActCode#IMP); period = 2026-06-18 11:00:00+0800 --&gt; 2026-06-24 10:00:00+0800</a></p><p><b>recordedDate</b>: 2026-06-18 11:30:00+0800</p></blockquote><p>Request:</p><pre>POST Condition
+</pre><a name="urn-uuid-2ce01785-7686-473d-ac6a-13cd58bc6edd"> </a><a name="Condition_ExampleERefBackReferralFinalDiagnosis"> </a><a name="hcCondition_ExampleERefBackReferralFinalDiagnosis"> </a><hr/><p>Entry 8 - fullUrl = urn:uuid:2ce01785-7686-473d-ac6a-13cd58bc6edd</p><p>Resource Condition:</p><blockquote><p class="res-header-id"/><a name="ExampleERefBackReferralBundle/ExampleERefBackReferralFinalDiagnosis"> </a><a name="hcExampleERefBackReferralBundle/ExampleERefBackReferralFinalDiagnosis"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-ereferral-condition.html">PH eReferral Condition</a></p></div><p><b>clinicalStatus</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/condition-clinical active}">Active</span></p><p><b>verificationStatus</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/condition-ver-status confirmed}">Confirmed</span></p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/condition-category encounter-diagnosis}">Encounter Diagnosis</span></p><p><b>code</b>: <span title="Codes:{http://hl7.org/fhir/sid/icd-10 O14.1}, {http://snomed.info/sct 46764007}">O14.1 Severe pre-eclampsia, delivered by emergency cesarean section at 32 weeks AOG</span></p><p><b>subject</b>: <a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-d7e33c3b-e90b-464e-a5eb-a92f60c71542">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</a></p><p><b>encounter</b>: <a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-51f71c33-07d3-4f96-98cb-8ad15703ad8a">Encounter: status = finished; class = inpatient encounter (ActCode#IMP); period = 2026-06-18 11:00:00+0800 --&gt; 2026-06-24 10:00:00+0800</a></p><p><b>recordedDate</b>: 2026-06-24 09:30:00+0800</p></blockquote><p>Request:</p><pre>POST Condition
+</pre><a name="urn-uuid-ada613d3-7cce-432d-9cc6-9c6519eb7b42"> </a><a name="Observation_ExampleERefBackReferralPhysicalExam"> </a><a name="hcObservation_ExampleERefBackReferralPhysicalExam"> </a><hr/><p>Entry 9 - fullUrl = urn:uuid:ada613d3-7cce-432d-9cc6-9c6519eb7b42</p><p>Resource Observation:</p><blockquote><p class="res-header-id"/><a name="ExampleERefBackReferralBundle/ExampleERefBackReferralPhysicalExam"> </a><a name="hcExampleERefBackReferralBundle/ExampleERefBackReferralPhysicalExam"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-ereferral-observation.html">PH eReferral Observation</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category exam}">Exam</span></p><p><b>code</b>: <span title="Codes:{http://loinc.org 10210-3}">Physical findings of General status Narrative</span></p><p><b>subject</b>: <a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-d7e33c3b-e90b-464e-a5eb-a92f60c71542">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</a></p><p><b>encounter</b>: <a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-51f71c33-07d3-4f96-98cb-8ad15703ad8a">Encounter: status = finished; class = inpatient encounter (ActCode#IMP); period = 2026-06-18 11:00:00+0800 --&gt; 2026-06-24 10:00:00+0800</a></p><p><b>effective</b>: 2026-06-24 08:00:00+0800</p><p><b>performer</b>: <a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-35108c5e-43c7-478c-bc84-eda21924947b">Teresa Santos (official) (https://www.prc.gov.ph#6123457): Medical practitioner at Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513) (https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role#513-6123457)</a></p><p><b>value</b>: Conscious, coherent, ambulatory. BP 130/85 mmHg, HR 84/min, RR 18/min, afebrile. No headache or visual disturbance. Uterus well contracted. Cesarean wound clean and dry. No edema.</p></blockquote><p>Request:</p><pre>POST Observation
+</pre><a name="urn-uuid-648f36aa-9cb2-4da3-80eb-5900116dde81"> </a><a name="Procedure_ExampleERefBackReferralProcedure"> </a><a name="hcProcedure_ExampleERefBackReferralProcedure"> </a><hr/><p>Entry 10 - fullUrl = urn:uuid:648f36aa-9cb2-4da3-80eb-5900116dde81</p><p>Resource Procedure:</p><blockquote><p class="res-header-id"/><a name="ExampleERefBackReferralBundle/ExampleERefBackReferralProcedure"> </a><a name="hcExampleERefBackReferralBundle/ExampleERefBackReferralProcedure"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-ereferral-procedure.html">PH eReferral Procedure</a></p></div><p><b>status</b>: Completed</p><p><b>code</b>: <span title="Codes:{http://snomed.info/sct 274130007}">Emergency cesarean section</span></p><p><b>subject</b>: <a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-d7e33c3b-e90b-464e-a5eb-a92f60c71542">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</a></p><p><b>encounter</b>: <a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-51f71c33-07d3-4f96-98cb-8ad15703ad8a">Encounter: status = finished; class = inpatient encounter (ActCode#IMP); period = 2026-06-18 11:00:00+0800 --&gt; 2026-06-24 10:00:00+0800</a></p><p><b>note</b>: </p><blockquote><div><p>Magnesium sulfate seizure prophylaxis for 24 hours, IV hydralazine for BP control, betamethasone for fetal lung maturity. Emergency cesarean section on 19 June 2026 at 32 weeks AOG; live preterm baby admitted to NICU. Postpartum BP controlled on oral methyldopa.</p>
+</div></blockquote></blockquote><p>Request:</p><pre>POST Procedure
+</pre><a name="urn-uuid-8b0d2b42-3821-4f75-9854-a2b10498bfa3"> </a><a name="DiagnosticReport_ExampleERefBackReferralDiagnosticReport"> </a><a name="hcDiagnosticReport_ExampleERefBackReferralDiagnosticReport"> </a><hr/><p>Entry 11 - fullUrl = urn:uuid:8b0d2b42-3821-4f75-9854-a2b10498bfa3</p><p>Resource DiagnosticReport:</p><blockquote><p class="res-header-id"/><a name="ExampleERefBackReferralBundle/ExampleERefBackReferralDiagnosticReport"> </a><a name="hcExampleERefBackReferralBundle/ExampleERefBackReferralDiagnosticReport"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-ereferral-diagnostic-report.html">PH eReferral DiagnosticReport</a></p></div><h3><span title="Codes:{http://loinc.org 58410-2}">CBC panel - Blood by Automated count</span> </h3><table class="grid"><tr><td>Subject</td><td>Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</td></tr><tr><td>Relevant Time</td><td>2026-06-23 06:00:00+0800</td></tr><tr><td>Presented Form</td><td> application/pdf: JVBERi0xLjQKJSBFeGFtcGxlIENCQyBy...</td></tr></table><p><b>Report Details</b></p><div><p>Hemoglobin 105 g/L, platelets 182 x10^9/L. Mild postpartum anemia; platelets normal.</p>
+</div></blockquote><p>Request:</p><pre>POST DiagnosticReport
+</pre><a name="urn-uuid-6cb96424-180d-47b3-9d18-e0a34ef2e762"> </a><a name="MedicationRequest_ExampleERefDischargeMedicationMethyldopa"> </a><a name="hcMedicationRequest_ExampleERefDischargeMedicationMethyldopa"> </a><hr/><p>Entry 12 - fullUrl = urn:uuid:6cb96424-180d-47b3-9d18-e0a34ef2e762</p><p>Resource MedicationRequest:</p><blockquote><p class="res-header-id"/><a name="ExampleERefBackReferralBundle/ExampleERefDischargeMedicationMethyldopa"> </a><a name="hcExampleERefBackReferralBundle/ExampleERefDischargeMedicationMethyldopa"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-ereferral-medication-request.html">PH eReferral MedicationRequest</a></p></div><p><b>status</b>: Active</p><p><b>intent</b>: Order</p><p><b>subject</b>: <a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-d7e33c3b-e90b-464e-a5eb-a92f60c71542">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</a></p><p><b>encounter</b>: <a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-51f71c33-07d3-4f96-98cb-8ad15703ad8a">Encounter: status = finished; class = inpatient encounter (ActCode#IMP); period = 2026-06-18 11:00:00+0800 --&gt; 2026-06-24 10:00:00+0800</a></p><p><b>authoredOn</b>: 2026-06-24 09:45:00+0800</p><p><b>requester</b>: <a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-35108c5e-43c7-478c-bc84-eda21924947b">Teresa Santos (official) (https://www.prc.gov.ph#6123457): Medical practitioner at Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513) (https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role#513-6123457)</a></p><blockquote><p><b>dosageInstruction</b></p></blockquote></blockquote><p>Request:</p><pre>POST MedicationRequest
+</pre><a name="urn-uuid-932277b6-8fdd-49fa-aa4a-651490f5e1f0"> </a><a name="MedicationRequest_ExampleERefDischargeMedicationFerrousSulfate"> </a><a name="hcMedicationRequest_ExampleERefDischargeMedicationFerrousSulfate"> </a><hr/><p>Entry 13 - fullUrl = urn:uuid:932277b6-8fdd-49fa-aa4a-651490f5e1f0</p><p>Resource MedicationRequest:</p><blockquote><p class="res-header-id"/><a name="ExampleERefBackReferralBundle/ExampleERefDischargeMedicationFerrousSulfate"> </a><a name="hcExampleERefBackReferralBundle/ExampleERefDischargeMedicationFerrousSulfate"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-ereferral-medication-request.html">PH eReferral MedicationRequest</a></p></div><p><b>status</b>: Active</p><p><b>intent</b>: Order</p><p><b>subject</b>: <a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-d7e33c3b-e90b-464e-a5eb-a92f60c71542">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</a></p><p><b>encounter</b>: <a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-51f71c33-07d3-4f96-98cb-8ad15703ad8a">Encounter: status = finished; class = inpatient encounter (ActCode#IMP); period = 2026-06-18 11:00:00+0800 --&gt; 2026-06-24 10:00:00+0800</a></p><p><b>authoredOn</b>: 2026-06-24 09:45:00+0800</p><p><b>requester</b>: <a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-35108c5e-43c7-478c-bc84-eda21924947b">Teresa Santos (official) (https://www.prc.gov.ph#6123457): Medical practitioner at Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513) (https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role#513-6123457)</a></p><blockquote><p><b>dosageInstruction</b></p></blockquote></blockquote><p>Request:</p><pre>POST MedicationRequest
+</pre><a name="urn-uuid-27f134dc-11d3-48e3-bd83-56b751d8144e"> </a><a name="MedicationStatement_ExampleERefTreatmentRegimenAntihypertensive"> </a><a name="hcMedicationStatement_ExampleERefTreatmentRegimenAntihypertensive"> </a><hr/><p>Entry 14 - fullUrl = urn:uuid:27f134dc-11d3-48e3-bd83-56b751d8144e</p><p>Resource MedicationStatement:</p><blockquote><p class="res-header-id"/><a name="ExampleERefBackReferralBundle/ExampleERefTreatmentRegimenAntihypertensive"> </a><a name="hcExampleERefBackReferralBundle/ExampleERefTreatmentRegimenAntihypertensive"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-ereferral-medication-statement.html">PH eReferral MedicationStatement</a></p></div><p><b>status</b>: active</p><p><b>status</b>: recorded</p><p><b>subject</b>: <a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-d7e33c3b-e90b-464e-a5eb-a92f60c71542">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</a></p><p><b>effective</b>: 2026-06-19 --&gt; (ongoing)</p><blockquote><p><b>dosage</b></p></blockquote></blockquote><p>Request:</p><pre>POST MedicationStatement
+</pre><a name="urn-uuid-a163b82d-ba20-440f-a316-ee51f19b84bc"> </a><a name="MedicationStatement_ExampleERefTreatmentNotGivenCalcium"> </a><a name="hcMedicationStatement_ExampleERefTreatmentNotGivenCalcium"> </a><hr/><p>Entry 15 - fullUrl = urn:uuid:a163b82d-ba20-440f-a316-ee51f19b84bc</p><p>Resource MedicationStatement:</p><blockquote><p class="res-header-id"/><a name="ExampleERefBackReferralBundle/ExampleERefTreatmentNotGivenCalcium"> </a><a name="hcExampleERefBackReferralBundle/ExampleERefTreatmentNotGivenCalcium"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-ereferral-medication-statement.html">PH eReferral MedicationStatement</a></p></div><p><b>Extension Definition for MedicationStatement.statusReason for Version 4.0</b>: <span title="Codes:">Held while on magnesium sulfate and nothing by mouth before surgery. Resume at the health center if still indicated.</span></p><p><b>status</b>: not-taken</p><p><b>status</b>: recorded</p><p><b>subject</b>: <a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-d7e33c3b-e90b-464e-a5eb-a92f60c71542">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</a></p><blockquote><p><b>dosage</b></p></blockquote></blockquote><p>Request:</p><pre>POST MedicationStatement
+</pre><a name="urn-uuid-ee086ca2-8d1d-46aa-a594-3a232a706970"> </a><a name="ServiceRequest_ExampleERefBackReferralServiceRequest"> </a><a name="hcServiceRequest_ExampleERefBackReferralServiceRequest"> </a><hr/><p>Entry 16 - fullUrl = urn:uuid:ee086ca2-8d1d-46aa-a594-3a232a706970</p><p>Resource ServiceRequest:</p><blockquote><p class="res-header-id"/><a name="ExampleERefBackReferralBundle/ExampleERefBackReferralServiceRequest"> </a><a name="hcExampleERefBackReferralBundle/ExampleERefBackReferralServiceRequest"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-ereferral-back-referral-service-request.html">PH eReferral Back Referral ServiceRequest</a></p></div><p><b>identifier</b>: <code>https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/513/service-request</code>/REF-2026-000124</p><p><b>basedOn</b>: <a href="ServiceRequest-ExampleERefServiceRequest.html">ServiceRequest: identifier = https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/3056/service-request#REF-2026-000123; requisition = urn:oid:1.2.840.113619.21.1.2#REF-2026-001234; status = active; intent = order; category = Emergency; occurrence[x] = 2026-06-18 08:30:00+0800; authoredOn = 2026-06-18 08:30:00+0800; reasonCode = Severe pre-eclampsia requiring IV antihypertensive, seizure prophylaxis, and maternal-fetal monitoring; note = Ana Reyes, 38-year-old G2P1, 32 weeks AOG. BP 180/110 mmHg with severe headache, dizziness, and blurring of vision. Proteinuria 3+. Referred for urgent management of severe pre-eclampsia.</a></p><p><b>status</b>: Active</p><p><b>intent</b>: Order</p><p><b>category</b>: <span title="Codes:{http://snomed.info/sct 440655000}">Outpatient</span></p><p><b>priority</b>: Routine</p><p><b>code</b>: No display for ServiceRequest.code  (concept: Back referral)</p><p><b>subject</b>: <a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-d7e33c3b-e90b-464e-a5eb-a92f60c71542">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</a></p><p><b>encounter</b>: <a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-51f71c33-07d3-4f96-98cb-8ad15703ad8a">Encounter: status = finished; class = inpatient encounter (ActCode#IMP); period = 2026-06-18 11:00:00+0800 --&gt; 2026-06-24 10:00:00+0800</a></p><p><b>authoredOn</b>: 2026-06-24 10:30:00+0800</p><p><b>requester</b>: <a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-35108c5e-43c7-478c-bc84-eda21924947b">Teresa Santos (official) (https://www.prc.gov.ph#6123457): Medical practitioner at Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513) (https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role#513-6123457)</a></p><p><b>performer</b>: <a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-a038f451-6557-4b01-b05c-aa4ff967545b">Kalibo Health Center (https://nhfr.doh.gov.ph/#3056)</a></p><p><b>supportingInfo</b>: </p><ul><li>No display for ServiceRequest.supportingInfo  (reference: -&gt;Observation Physical findings of General status Narrative)</li><li>No display for ServiceRequest.supportingInfo  (reference: -&gt;Condition Severe pre-eclampsia, 32 weeks AOG, G2P1)</li><li>No display for ServiceRequest.supportingInfo  (reference: -&gt;Procedure Emergency cesarean section)</li><li>No display for ServiceRequest.supportingInfo  (reference: -&gt;Diagnostic Report for 'CBC panel - Blood by Automated count' for '-&gt;Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)')</li><li>No display for ServiceRequest.supportingInfo  (reference: -&gt;MedicationRequest: status = active; intent = order; medication[x] = Methyldopa 250 mg tablet, oral; authoredOn = 2026-06-24 09:45:00+0800)</li><li>No display for ServiceRequest.supportingInfo  (reference: -&gt;MedicationRequest: status = active; intent = order; medication[x] = Ferrous sulfate 325 mg tablet, oral; authoredOn = 2026-06-24 09:45:00+0800)</li><li>No display for ServiceRequest.supportingInfo  (reference: -&gt;MedicationStatement: status = active; medication[x] = Methyldopa 250 mg three times a day (postpartum antihypertensive regimen); effective[x] = 2026-06-19 --&gt; (ongoing))</li><li>No display for ServiceRequest.supportingInfo  (reference: -&gt;MedicationStatement: status = not-taken; statusReason = Held while on magnesium sulfate and nothing by mouth before surgery. Resume at the health center if still indicated.; medication[x] = Calcium carbonate 500 mg three times a day)</li></ul><p><b>note</b>: </p><blockquote><div><p>Baby remains in the DRSTMH NICU. Mother counselled on family planning and breastfeeding.</p>
+</div></blockquote><p><b>patientInstruction</b>: No display for ServiceRequest.patientInstruction  (instruction[x]: Recommendations: Monitor BP twice a week; refer back if BP is 160/110 mmHg or higher. Continue methyldopa and ferrous sulfate.
+Home instructions: Keep the wound clean and dry. Return right away for severe headache, blurred vision, seizures, or heavy bleeding.
+Follow-up visit date: 2026-07-01.
+Follow-up facility: Kalibo Health Center (NHFR 3056).)</p></blockquote><p>Request:</p><pre>POST ServiceRequest
+If-None-Exist = identifier=https://fhir.doh.gov.ph/pheref/Identifier/nhfr-scoped/513/service-request|REF-2026-000124
+</pre><a name="urn-uuid-87bedcd1-2528-43c5-aa14-fb82802574dd"> </a><a name="Task_ExampleERefBackReferralTaskRequested"> </a><a name="hcTask_ExampleERefBackReferralTaskRequested"> </a><hr/><p>Entry 17 - fullUrl = urn:uuid:87bedcd1-2528-43c5-aa14-fb82802574dd</p><p>Resource Task:</p><blockquote><p class="res-header-id"/><a name="ExampleERefBackReferralBundle/ExampleERefBackReferralTaskRequested"> </a><a name="hcExampleERefBackReferralBundle/ExampleERefBackReferralTaskRequested"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-ereferral-task.html">PH eReferral Task</a></p></div><p><b>status</b>: Requested</p><p><b>intent</b>: Order</p><p><b>code</b>: <span title="Codes:{https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow back-referral}">Back referral</span></p><p><b>focus</b>: No display for Task.focus  (value[x]: -&gt;ServiceRequest Back referral)</p><p><b>for</b>: <a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-d7e33c3b-e90b-464e-a5eb-a92f60c71542">Ana Luisa Reyes (official) Female, DoB: 1988-03-12 ( http://philhealth.gov.ph/fhir/Identifier/philhealth-id#PhilHealthID#78-658064775-3)</a></p><p><b>authoredOn</b>: 2026-06-24 10:30:00+0800</p><p><b>lastModified</b>: 2026-06-24 10:30:00+0800</p><p><b>requester</b>: <a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-35108c5e-43c7-478c-bc84-eda21924947b">Teresa Santos (official) (https://www.prc.gov.ph#6123457): Medical practitioner at Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513) (https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role#513-6123457)</a></p><p><b>owner</b>: <a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-a038f451-6557-4b01-b05c-aa4ff967545b">Kalibo Health Center (https://nhfr.doh.gov.ph/#3056)</a></p></blockquote><p>Request:</p><pre>POST Task
+</pre><a name="urn-uuid-db836657-f2d5-4123-bb33-b42b563143f3"> </a><a name="Provenance_ExampleERefBackReferralProvenance"> </a><a name="hcProvenance_ExampleERefBackReferralProvenance"> </a><hr/><p>Entry 18 - fullUrl = urn:uuid:db836657-f2d5-4123-bb33-b42b563143f3</p><p>Resource Provenance:</p><blockquote><p class="res-header-id"/><a name="ExampleERefBackReferralBundle/ExampleERefBackReferralProvenance"> </a><a name="hcExampleERefBackReferralBundle/ExampleERefBackReferralProvenance"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-ereferral-provenance.html">PH eReferral Provenance</a></p></div><p>Provenance for <a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-ee086ca2-8d1d-46aa-a594-3a232a706970">ServiceRequest Back referral</a></p><p>Summary</p><table class="grid" data-fhir="generated"><tr><td>Recorded</td><td>2026-06-24 10:30:00+0800</td></tr><tr><td>Activity</td><td><span title="Codes:{http://terminology.hl7.org/CodeSystem/v3-DataOperation CREATE}">create</span></td></tr></table><p><b>Agents</b></p><table class="grid" data-fhir="generated"><tr><td><b>Type</b></td><td><b>who</b></td><td><b>On Behalf Of</b></td></tr><tr><td><span title="Codes:{http://terminology.hl7.org/CodeSystem/provenance-participant-type author}">Author</span></td><td><a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-35108c5e-43c7-478c-bc84-eda21924947b">Teresa Santos (official) (https://www.prc.gov.ph#6123457): Medical practitioner at Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513) (https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role#513-6123457)</a></td><td><a href="Bundle-ExampleERefBackReferralBundle.html#urn-uuid-8c97c63e-4dbf-45d5-894e-f671e385a126">Dr. Rafael S. Tumbokon Memorial Hospital (https://nhfr.doh.gov.ph/#513)</a></td></tr></table></blockquote><p>Request:</p><pre>POST Provenance
+</pre></div>
+
+  
+
+  <!-- insert notes if present -->
+  
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2025+ <a style="color:var(--footer-hyperlink-text-color)" href="https://github.com/UP-Manila-SILab">SILab CoP IG Accelerator (eReferral)</a>.  
+          Package fhir.ph.ereferral#0.2.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-07 08:44:00 +0000">
+    2026-12-07
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">QA Report</a>
+                 
+                
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

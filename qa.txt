@@ -1,0 +1,435 @@
+PHeReferralImplementationGuide : Validation Results
+=========================================
+
+err = 1, warn = 41, info = 57, broken links = 0
+IG Publisher Version: 3.0.9
+Generated Mon Dec 07 08:46:55 UTC 2026. FHIR version 4.0.1 for fhir.ph.ereferral#0.2.0 (canonical = https://fhir.doh.gov.ph/pheref)
+ Build Errors : 1 / 2 / 0
+ /github/workspace/fsh-generated/resources/Bundle-ExampleERefBackReferralBundle : 0 / 16 / 55
+ /github/workspace/fsh-generated/resources/Bundle-ExampleERefSubmissionBundle : 0 / 20 / 73
+ /github/workspace/fsh-generated/resources/CodeSystem-PHCW : 0 / 1 / 1
+ /github/workspace/fsh-generated/resources/CodeSystem-PSOC : 0 / 1 / 1
+ /github/workspace/fsh-generated/resources/CodeSystem-ereferral-workflow : 0 / 1 / 1
+ /github/workspace/fsh-generated/resources/CodeSystem-pwd-disability-type-cs : 0 / 1 / 1
+ /github/workspace/fsh-generated/resources/Condition-ExampleERefBackReferralFinalDiagnosis : 0 / 0 / 1
+ /github/workspace/fsh-generated/resources/Condition-ExampleERefBackReferralInitialImpression : 0 / 0 / 1
+ /github/workspace/fsh-generated/resources/Condition-ExampleERefCondition : 0 / 0 / 1
+ /github/workspace/fsh-generated/resources/Condition-ExampleERefConditionChiefComplaint : 0 / 0 / 1
+ /github/workspace/fsh-generated/resources/DiagnosticReport-ExampleERefBackReferralDiagnosticReport : 0 / 0 / 1
+ /github/workspace/fsh-generated/resources/DiagnosticReport-ExampleERefDiagnosticReport : 0 / 0 / 1
+ /github/workspace/fsh-generated/resources/DiagnosticReport-ExampleERefDiagnosticReportPDF : 0 / 0 / 1
+ /github/workspace/fsh-generated/resources/Encounter-ExampleERefBackReferralEncounter : 0 / 0 / 1
+ /github/workspace/fsh-generated/resources/Encounter-ExampleERefSubmissionEncounter : 0 / 0 / 1
+ /github/workspace/fsh-generated/resources/Immunization-ExampleERefImmunizationRoutine : 0 / 1 / 1
+ /github/workspace/fsh-generated/resources/ImplementationGuide-fhir.ph.ereferral : 0 / 0 / 2
+ /github/workspace/fsh-generated/resources/Medication-ExampleERefMedicationAntibiotic : 0 / 0 / 3
+ /github/workspace/fsh-generated/resources/Medication-ExampleERefMedicationTwinact : 0 / 0 / 3
+ /github/workspace/fsh-generated/resources/MedicationAdministration-ExampleERefMedicationAdministrationAntibiotic : 0 / 0 / 1
+ /github/workspace/fsh-generated/resources/MedicationAdministration-ExampleERefMedicationAdministrationChronic : 0 / 1 / 1
+ /github/workspace/fsh-generated/resources/MedicationRequest-ExampleERefDischargeMedicationFerrousSulfate : 0 / 0 / 1
+ /github/workspace/fsh-generated/resources/MedicationRequest-ExampleERefDischargeMedicationMethyldopa : 0 / 0 / 1
+ /github/workspace/fsh-generated/resources/MedicationStatement-ExampleERefTreatmentNotGivenCalcium : 0 / 0 / 1
+ /github/workspace/fsh-generated/resources/MedicationStatement-ExampleERefTreatmentRegimenAntihypertensive : 0 / 0 / 1
+ /github/workspace/fsh-generated/resources/Observation-ExampleERefBackReferralPhysicalExam : 0 / 0 / 1
+ /github/workspace/fsh-generated/resources/Observation-ExampleERefObservationBP : 0 / 0 / 4
+ /github/workspace/fsh-generated/resources/Observation-ExampleERefObservationHR : 0 / 0 / 2
+ /github/workspace/fsh-generated/resources/Observation-ExampleERefObservationRR : 0 / 0 / 2
+ /github/workspace/fsh-generated/resources/Observation-ExampleERefObservationSpO2 : 0 / 0 / 2
+ /github/workspace/fsh-generated/resources/Observation-ExampleERefObservationTemp : 0 / 0 / 2
+ /github/workspace/fsh-generated/resources/Observation-ExampleERefObservationWeight : 0 / 0 / 2
+ /github/workspace/fsh-generated/resources/Organization-ExampleERefOrganizationDRSTMH : 0 / 5 / 5
+ /github/workspace/fsh-generated/resources/Organization-ExampleERefOrganizationKaliboHC : 0 / 5 / 5
+ /github/workspace/fsh-generated/resources/Patient-ExampleERefPatient : 0 / 2 / 5
+ /github/workspace/fsh-generated/resources/Practitioner-ExampleERefPractitionerAttending : 0 / 2 / 1
+ /github/workspace/fsh-generated/resources/Practitioner-ExampleERefPractitionerReceiving : 0 / 2 / 1
+ /github/workspace/fsh-generated/resources/Practitioner-ExampleERefPractitionerSubmission : 0 / 2 / 1
+ /github/workspace/fsh-generated/resources/PractitionerRole-ExampleERefPractitionerRoleAttending : 0 / 1 / 2
+ /github/workspace/fsh-generated/resources/PractitionerRole-ExampleERefPractitionerRoleReceiving : 0 / 1 / 2
+ /github/workspace/fsh-generated/resources/PractitionerRole-ExampleERefPractitionerRoleSubmission : 0 / 1 / 2
+ /github/workspace/fsh-generated/resources/Procedure-ExampleERefBackReferralProcedure : 0 / 0 / 1
+ /github/workspace/fsh-generated/resources/Procedure-ExampleERefProcedureTreatment : 0 / 0 / 1
+ /github/workspace/fsh-generated/resources/Provenance-ExampleERefBackReferralProvenance : 0 / 0 / 1
+ /github/workspace/fsh-generated/resources/Provenance-ExampleERefProvenanceSubmission : 0 / 0 / 1
+ /github/workspace/fsh-generated/resources/RelatedPerson-ExampleERefRelatedPersonAccompanying : 0 / 0 / 2
+ /github/workspace/fsh-generated/resources/RelatedPerson-ExampleERefRelatedPersonNextOfKin : 0 / 0 / 2
+ /github/workspace/fsh-generated/resources/ServiceRequest-ExampleERefBackReferralServiceRequest : 0 / 1 / 2
+ /github/workspace/fsh-generated/resources/ServiceRequest-ExampleERefServiceRequest : 0 / 2 / 1
+ /github/workspace/fsh-generated/resources/StructureDefinition-ereferral-back-referral-encounter : 0 / 0 / 41
+ /github/workspace/fsh-generated/resources/StructureDefinition-ereferral-back-referral-service-request : 0 / 0 / 59
+ /github/workspace/fsh-generated/resources/StructureDefinition-ereferral-condition : 0 / 0 / 34
+ /github/workspace/fsh-generated/resources/StructureDefinition-ereferral-diagnostic-report : 0 / 0 / 17
+ /github/workspace/fsh-generated/resources/StructureDefinition-ereferral-encounter : 0 / 0 / 12
+ /github/workspace/fsh-generated/resources/StructureDefinition-ereferral-immunization : 0 / 0 / 47
+ /github/workspace/fsh-generated/resources/StructureDefinition-ereferral-medication-administration : 0 / 2 / 21
+ /github/workspace/fsh-generated/resources/StructureDefinition-ereferral-medication-request : 0 / 2 / 36
+ /github/workspace/fsh-generated/resources/StructureDefinition-ereferral-medication-statement : 0 / 2 / 27
+ /github/workspace/fsh-generated/resources/StructureDefinition-ereferral-observation : 0 / 0 / 11
+ /github/workspace/fsh-generated/resources/StructureDefinition-ereferral-patient : 0 / 0 / 57
+ /github/workspace/fsh-generated/resources/StructureDefinition-ereferral-practitioner-role : 0 / 0 / 33
+ /github/workspace/fsh-generated/resources/StructureDefinition-ereferral-procedure : 0 / 0 / 22
+ /github/workspace/fsh-generated/resources/StructureDefinition-ereferral-provenance : 0 / 0 / 43
+ /github/workspace/fsh-generated/resources/StructureDefinition-ereferral-pwd-disability : 0 / 1 / 2
+ /github/workspace/fsh-generated/resources/StructureDefinition-ereferral-related-person : 0 / 0 / 28
+ /github/workspace/fsh-generated/resources/StructureDefinition-ereferral-service-request : 0 / 0 / 38
+ /github/workspace/fsh-generated/resources/StructureDefinition-ereferral-task : 0 / 0 / 23
+ /github/workspace/fsh-generated/resources/Task-ExampleERefBackReferralTaskReceived : 0 / 0 / 3
+ /github/workspace/fsh-generated/resources/Task-ExampleERefBackReferralTaskRequested : 0 / 0 / 2
+ /github/workspace/fsh-generated/resources/Task-ExampleERefTaskAccepted : 0 / 0 / 2
+ /github/workspace/fsh-generated/resources/Task-ExampleERefTaskCompleted : 0 / 0 / 3
+ /github/workspace/fsh-generated/resources/Task-ExampleERefTaskReceived : 0 / 0 / 2
+ /github/workspace/fsh-generated/resources/Task-ExampleERefTaskReferredOnward : 0 / 0 / 3
+ /github/workspace/fsh-generated/resources/Task-ExampleERefTaskRejected : 0 / 0 / 2
+ /github/workspace/fsh-generated/resources/Task-ExampleERefTaskRequested : 0 / 0 / 1
+ /github/workspace/fsh-generated/resources/ValueSet-ereferral-receiving-response : 0 / 1 / 1
+ /github/workspace/fsh-generated/resources/ValueSet-ereferral-relationship-type : 0 / 1 / 1
+ /github/workspace/fsh-generated/resources/ValueSet-pwd-disability-type-vs : 0 / 1 / 1
+ /github/workspace/fsh-generated/resources/ValueSet-vs-practitioner-role : 0 / 2 / 8
+ /github/workspace/fsh-generated/resources/ValueSet-vs-reason-for-referral-service-type : 0 / 2 / 3
+ /github/workspace/fsh-generated/resources/ValueSet-vs-referral-category : 0 / 2 / 3
+</table>
+
+== n/a ==
+WARNING: ImplementationGuide: The IG's repository has 2 scripts or programs in sub-folders: input/generate_data_dictionary_table.py, input/generate_references.py. The IG Publisher doesn't run them, but they arrive with every pull: don't run them unless you know what they do. Scripts and programs don't belong in an IG's repository
+ERROR: ImplementationGuide: The IG's repository has 8 scripts or programs in its root folder (/github/workspace): _build.bat, _build.sh, _gencontinuous.bat, _gencontinuous.sh, _genonce.bat, _genonce.sh, _updatePublisher.bat, _updatePublisher.sh. Scripts and programs don't belong in an IG's repository: they arrive with every pull, and people run them out of habit, so anyone who can change the repository can run code on the computer of everyone who builds the IG. Remove them from the repository (people who want them can get them from their source, and keep them out of the IG's repository). IMPORTANT: in a future version of the IG Publisher, the build will stop here, and the ci-build will refuse to build the IG. If you accept these as they are, you can say so now by running the IG Publisher with '-allow-committed-scripts' (recorded in /home/publisher/.fhir/fhir-settings.json, for this IG), and local builds will go on then (but not the ci-build). The IG Publisher doesn't check what they do: accepting them is your decision
+WARNING: /github/workspace/output/en/index.html: The html source has duplicate element ids: dep,dep-a,dep-aa,dep-ab,dep-ac,dep-ad. An id must be unique in a page - a link to one of these is ambiguous, and it is invalid HTML
+
+
+== fsh-generated/resources/Bundle-ExampleERefBackReferralBundle.json ==
+WARNING: Bundle/ExampleERefBackReferralBundle: Bundle.entry[0].resource/*Patient/ExampleERefPatient*/.address[0].extension[2].value.ofType(Coding).code: Unknown Code '0600407000' in the CodeSystem 'https://psa.gov.ph/classification/psgc' version '0.2.1' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
+WARNING: Bundle/ExampleERefBackReferralBundle: Bundle.entry[0].resource/*Patient/ExampleERefPatient*/.address[0].extension[3].value.ofType(Coding).code: Unknown Code '0600407013' in the CodeSystem 'https://psa.gov.ph/classification/psgc' version '0.2.1' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
+WARNING: Bundle/ExampleERefBackReferralBundle: Bundle.entry[2].resource/*Organization/ExampleERefOrganizationKaliboHC*/.address[0].extension[2].value.ofType(Coding).code: Unknown Code '0600407000' in the CodeSystem 'https://psa.gov.ph/classification/psgc' version '0.2.1' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
+WARNING: Bundle/ExampleERefBackReferralBundle: Bundle.entry[2].resource/*Organization/ExampleERefOrganizationKaliboHC*/.address[0].extension[3].value.ofType(Coding).code: Unknown Code '0600407013' in the CodeSystem 'https://psa.gov.ph/classification/psgc' version '0.2.1' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
+WARNING: Bundle/ExampleERefBackReferralBundle: Bundle.entry[3].resource/*Organization/ExampleERefOrganizationDRSTMH*/.address[0].extension[2].value.ofType(Coding).code: Unknown Code '0600407000' in the CodeSystem 'https://psa.gov.ph/classification/psgc' version '0.2.1' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
+WARNING: Bundle/ExampleERefBackReferralBundle: Bundle.entry[3].resource/*Organization/ExampleERefOrganizationDRSTMH*/.address[0].extension[3].value.ofType(Coding).code: Unknown Code '0600407013' in the CodeSystem 'https://psa.gov.ph/classification/psgc' version '0.2.1' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
+INFORMATION: Bundle/ExampleERefBackReferralBundle: Bundle.entry[4].resource/*PractitionerRole/ExampleERefPractitionerRoleAttending*/.code[0]: None of the codings provided are in the value set 'PRC Profession Codes ValueSet' (https://fhir.doh.gov.ph/phcore/ValueSet/prc-profession-codes|0.2.1) specified in an additional binding, and a coding is recommended to come from this value set (codes = http://snomed.info/sct#158965000)
+INFORMATION: Bundle/ExampleERefBackReferralBundle: Bundle.entry[5].resource/*Encounter/ExampleERefBackReferralEncounter*/.basedOn[0]: The URL 'ServiceRequest/ExampleERefServiceRequest' cannot be resolved unless the fullURL is a RESTFul base URL, or a baseURL has been provided and the Bundle is a batch or transaction
+INFORMATION: Bundle/ExampleERefBackReferralBundle: Bundle.entry[15].resource/*ServiceRequest/ExampleERefBackReferralServiceRequest*/.basedOn[0]: The URL 'ServiceRequest/ExampleERefServiceRequest' cannot be resolved unless the fullURL is a RESTFul base URL, or a baseURL has been provided and the Bundle is a batch or transaction
+INFORMATION: Bundle/ExampleERefBackReferralBundle: Bundle.entry[15].resource/*ServiceRequest/ExampleERefBackReferralServiceRequest*/.code: Reference to draft CodeSystem https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow|0.2.0
+INFORMATION: Bundle/ExampleERefBackReferralBundle: Bundle.entry[16].resource/*Task/ExampleERefBackReferralTaskRequested*/.code: Reference to draft CodeSystem https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow|0.2.0
+
+
+== fsh-generated/resources/Bundle-ExampleERefSubmissionBundle.json ==
+WARNING: Bundle/ExampleERefSubmissionBundle: Bundle.entry[0].resource/*Patient/ExampleERefPatient*/.address[0].extension[2].value.ofType(Coding).code: Unknown Code '0600407000' in the CodeSystem 'https://psa.gov.ph/classification/psgc' version '0.2.1' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
+WARNING: Bundle/ExampleERefSubmissionBundle: Bundle.entry[0].resource/*Patient/ExampleERefPatient*/.address[0].extension[3].value.ofType(Coding).code: Unknown Code '0600407013' in the CodeSystem 'https://psa.gov.ph/classification/psgc' version '0.2.1' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
+WARNING: Bundle/ExampleERefSubmissionBundle: Bundle.entry[3].resource/*Organization/ExampleERefOrganizationKaliboHC*/.address[0].extension[2].value.ofType(Coding).code: Unknown Code '0600407000' in the CodeSystem 'https://psa.gov.ph/classification/psgc' version '0.2.1' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
+WARNING: Bundle/ExampleERefSubmissionBundle: Bundle.entry[3].resource/*Organization/ExampleERefOrganizationKaliboHC*/.address[0].extension[3].value.ofType(Coding).code: Unknown Code '0600407013' in the CodeSystem 'https://psa.gov.ph/classification/psgc' version '0.2.1' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
+WARNING: Bundle/ExampleERefSubmissionBundle: Bundle.entry[4].resource/*Organization/ExampleERefOrganizationDRSTMH*/.address[0].extension[2].value.ofType(Coding).code: Unknown Code '0600407000' in the CodeSystem 'https://psa.gov.ph/classification/psgc' version '0.2.1' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
+WARNING: Bundle/ExampleERefSubmissionBundle: Bundle.entry[4].resource/*Organization/ExampleERefOrganizationDRSTMH*/.address[0].extension[3].value.ofType(Coding).code: Unknown Code '0600407013' in the CodeSystem 'https://psa.gov.ph/classification/psgc' version '0.2.1' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
+INFORMATION: Bundle/ExampleERefSubmissionBundle: Bundle.entry[5].resource/*PractitionerRole/ExampleERefPractitionerRoleSubmission*/.code[0]: None of the codings provided are in the value set 'PRC Profession Codes ValueSet' (https://fhir.doh.gov.ph/phcore/ValueSet/prc-profession-codes|0.2.1) specified in an additional binding, and a coding is recommended to come from this value set (codes = http://snomed.info/sct#158965000)
+INFORMATION: Bundle/ExampleERefSubmissionBundle: Bundle.entry[6].resource/*PractitionerRole/ExampleERefPractitionerRoleReceiving*/.code[0]: None of the codings provided are in the value set 'PRC Profession Codes ValueSet' (https://fhir.doh.gov.ph/phcore/ValueSet/prc-profession-codes|0.2.1) specified in an additional binding, and a coding is recommended to come from this value set (codes = http://snomed.info/sct#158965000)
+
+
+== fsh-generated/resources/CodeSystem-PHCW.json ==
+WARNING: Resource: The resource CodeSystem/PHCW should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/CodeSystem-PSOC.json ==
+WARNING: Resource: The resource CodeSystem/PSOC should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/CodeSystem-ereferral-workflow.json ==
+WARNING: Resource: The resource CodeSystem/ereferral-workflow should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/CodeSystem-pwd-disability-type-cs.json ==
+WARNING: Resource: The resource CodeSystem/pwd-disability-type-cs should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/Condition-ExampleERefBackReferralFinalDiagnosis.json ==
+
+
+== fsh-generated/resources/Condition-ExampleERefBackReferralInitialImpression.json ==
+
+
+== fsh-generated/resources/Condition-ExampleERefCondition.json ==
+
+
+== fsh-generated/resources/Condition-ExampleERefConditionChiefComplaint.json ==
+
+
+== fsh-generated/resources/DiagnosticReport-ExampleERefBackReferralDiagnosticReport.json ==
+
+
+== fsh-generated/resources/DiagnosticReport-ExampleERefDiagnosticReport.json ==
+
+
+== fsh-generated/resources/DiagnosticReport-ExampleERefDiagnosticReportPDF.json ==
+
+
+== fsh-generated/resources/Encounter-ExampleERefBackReferralEncounter.json ==
+
+
+== fsh-generated/resources/Encounter-ExampleERefSubmissionEncounter.json ==
+
+
+== fsh-generated/resources/Immunization-ExampleERefImmunizationRoutine.json ==
+
+
+== fsh-generated/resources/ImplementationGuide-fhir.ph.ereferral.json ==
+INFORMATION: Resource: The resource ImplementationGuide/fhir.ph.ereferral could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/Medication-ExampleERefMedicationAntibiotic.json ==
+INFORMATION: Medication/ExampleERefMedicationAntibiotic: Medication.code: None of the codings provided are in the value set 'Drugs' (https://fhir.doh.gov.ph/phcore/ValueSet/drugs-vs|0.2.1) specified in an additional binding, and a coding is recommended to come from this value set (codes = http://snomed.info/sct#105590001)
+INFORMATION: Medication/ExampleERefMedicationAntibiotic: Medication.code: The SNOMED CT code 105590001 ('Substance') is a substance, not a medicinal product
+
+
+== fsh-generated/resources/Medication-ExampleERefMedicationTwinact.json ==
+INFORMATION: Medication/ExampleERefMedicationTwinact: Medication.code: None of the codings provided are in the value set 'Drugs' (https://fhir.doh.gov.ph/phcore/ValueSet/drugs-vs|0.2.1) specified in an additional binding, and a coding is recommended to come from this value set (codes = http://snomed.info/sct#105590001)
+INFORMATION: Medication/ExampleERefMedicationTwinact: Medication.code: The SNOMED CT code 105590001 ('Substance') is a substance, not a medicinal product
+
+
+== fsh-generated/resources/MedicationAdministration-ExampleERefMedicationAdministrationAntibiotic.json ==
+
+
+== fsh-generated/resources/MedicationAdministration-ExampleERefMedicationAdministrationChronic.json ==
+WARNING: MedicationAdministration/ExampleERefMedicationAdministrationChronic: MedicationAdministration.dosage.dose: UCUM Codes that contain human readable annotations like {tablet} can be misleading (e.g. they are ignored when comparing units). Best Practice is not to depend on annotations in the UCUM code, so this usage should be checked
+
+
+== fsh-generated/resources/MedicationRequest-ExampleERefDischargeMedicationFerrousSulfate.json ==
+
+
+== fsh-generated/resources/MedicationRequest-ExampleERefDischargeMedicationMethyldopa.json ==
+
+
+== fsh-generated/resources/MedicationStatement-ExampleERefTreatmentNotGivenCalcium.json ==
+
+
+== fsh-generated/resources/MedicationStatement-ExampleERefTreatmentRegimenAntihypertensive.json ==
+
+
+== fsh-generated/resources/Observation-ExampleERefBackReferralPhysicalExam.json ==
+
+
+== fsh-generated/resources/Observation-ExampleERefObservationBP.json ==
+
+
+== fsh-generated/resources/Observation-ExampleERefObservationHR.json ==
+
+
+== fsh-generated/resources/Observation-ExampleERefObservationRR.json ==
+
+
+== fsh-generated/resources/Observation-ExampleERefObservationSpO2.json ==
+
+
+== fsh-generated/resources/Observation-ExampleERefObservationTemp.json ==
+
+
+== fsh-generated/resources/Observation-ExampleERefObservationWeight.json ==
+
+
+== fsh-generated/resources/Organization-ExampleERefOrganizationDRSTMH.json ==
+WARNING: Organization/ExampleERefOrganizationDRSTMH: Organization.address[0].extension[2].value.ofType(Coding).code: Unknown Code '0600407000' in the CodeSystem 'https://psa.gov.ph/classification/psgc' version '0.2.1' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
+WARNING: Organization/ExampleERefOrganizationDRSTMH: Organization.address[0].extension[3].value.ofType(Coding).code: Unknown Code '0600407013' in the CodeSystem 'https://psa.gov.ph/classification/psgc' version '0.2.1' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
+
+
+== fsh-generated/resources/Organization-ExampleERefOrganizationKaliboHC.json ==
+WARNING: Organization/ExampleERefOrganizationKaliboHC: Organization.address[0].extension[2].value.ofType(Coding).code: Unknown Code '0600407000' in the CodeSystem 'https://psa.gov.ph/classification/psgc' version '0.2.1' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
+WARNING: Organization/ExampleERefOrganizationKaliboHC: Organization.address[0].extension[3].value.ofType(Coding).code: Unknown Code '0600407013' in the CodeSystem 'https://psa.gov.ph/classification/psgc' version '0.2.1' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
+
+
+== fsh-generated/resources/Patient-ExampleERefPatient.json ==
+WARNING: Patient/ExampleERefPatient: Patient.address[0].extension[2].value.ofType(Coding).code: Unknown Code '0600407000' in the CodeSystem 'https://psa.gov.ph/classification/psgc' version '0.2.1' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
+WARNING: Patient/ExampleERefPatient: Patient.address[0].extension[3].value.ofType(Coding).code: Unknown Code '0600407013' in the CodeSystem 'https://psa.gov.ph/classification/psgc' version '0.2.1' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
+
+
+== fsh-generated/resources/Practitioner-ExampleERefPractitionerAttending.json ==
+
+
+== fsh-generated/resources/Practitioner-ExampleERefPractitionerReceiving.json ==
+
+
+== fsh-generated/resources/Practitioner-ExampleERefPractitionerSubmission.json ==
+
+
+== fsh-generated/resources/PractitionerRole-ExampleERefPractitionerRoleAttending.json ==
+INFORMATION: PractitionerRole/ExampleERefPractitionerRoleAttending: PractitionerRole.code[0]: None of the codings provided are in the value set 'PRC Profession Codes ValueSet' (https://fhir.doh.gov.ph/phcore/ValueSet/prc-profession-codes|0.2.1) specified in an additional binding, and a coding is recommended to come from this value set (codes = http://snomed.info/sct#158965000)
+
+
+== fsh-generated/resources/PractitionerRole-ExampleERefPractitionerRoleReceiving.json ==
+INFORMATION: PractitionerRole/ExampleERefPractitionerRoleReceiving: PractitionerRole.code[0]: None of the codings provided are in the value set 'PRC Profession Codes ValueSet' (https://fhir.doh.gov.ph/phcore/ValueSet/prc-profession-codes|0.2.1) specified in an additional binding, and a coding is recommended to come from this value set (codes = http://snomed.info/sct#158965000)
+
+
+== fsh-generated/resources/PractitionerRole-ExampleERefPractitionerRoleSubmission.json ==
+INFORMATION: PractitionerRole/ExampleERefPractitionerRoleSubmission: PractitionerRole.code[0]: None of the codings provided are in the value set 'PRC Profession Codes ValueSet' (https://fhir.doh.gov.ph/phcore/ValueSet/prc-profession-codes|0.2.1) specified in an additional binding, and a coding is recommended to come from this value set (codes = http://snomed.info/sct#158965000)
+
+
+== fsh-generated/resources/Procedure-ExampleERefBackReferralProcedure.json ==
+
+
+== fsh-generated/resources/Procedure-ExampleERefProcedureTreatment.json ==
+
+
+== fsh-generated/resources/Provenance-ExampleERefBackReferralProvenance.json ==
+
+
+== fsh-generated/resources/Provenance-ExampleERefProvenanceSubmission.json ==
+
+
+== fsh-generated/resources/RelatedPerson-ExampleERefRelatedPersonAccompanying.json ==
+INFORMATION: RelatedPerson/ExampleERefRelatedPersonAccompanying: RelatedPerson.relationship[0]: None of the codings provided are in the value set 'Patient relationship type' (http://hl7.org/fhir/ValueSet/relatedperson-relationshiptype|4.0.1), and a coding is recommended to come from this value set (codes = http://terminology.hl7.org/CodeSystem/v3-RoleCode#ECON)
+
+
+== fsh-generated/resources/RelatedPerson-ExampleERefRelatedPersonNextOfKin.json ==
+INFORMATION: RelatedPerson/ExampleERefRelatedPersonNextOfKin: RelatedPerson.relationship[0]: None of the codings provided are in the value set 'Patient relationship type' (http://hl7.org/fhir/ValueSet/relatedperson-relationshiptype|4.0.1), and a coding is recommended to come from this value set (codes = http://terminology.hl7.org/CodeSystem/v3-RoleCode#NOK)
+
+
+== fsh-generated/resources/ServiceRequest-ExampleERefBackReferralServiceRequest.json ==
+INFORMATION: ServiceRequest/ExampleERefBackReferralServiceRequest: ServiceRequest.code: Reference to draft CodeSystem https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow|0.2.0
+
+
+== fsh-generated/resources/ServiceRequest-ExampleERefServiceRequest.json ==
+
+
+== fsh-generated/resources/StructureDefinition-ereferral-back-referral-encounter.json ==
+INFORMATION: Resource: The resource StructureDefinition/ereferral-back-referral-encounter could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/StructureDefinition-ereferral-back-referral-service-request.json ==
+INFORMATION: Resource: The resource StructureDefinition/ereferral-back-referral-service-request could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/StructureDefinition-ereferral-condition.json ==
+INFORMATION: Resource: The resource StructureDefinition/ereferral-condition could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/StructureDefinition-ereferral-diagnostic-report.json ==
+INFORMATION: Resource: The resource StructureDefinition/ereferral-diagnostic-report could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/StructureDefinition-ereferral-encounter.json ==
+INFORMATION: Resource: The resource StructureDefinition/ereferral-encounter could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/StructureDefinition-ereferral-immunization.json ==
+INFORMATION: Resource: The resource StructureDefinition/ereferral-immunization could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/StructureDefinition-ereferral-medication-administration.json ==
+WARNING: StructureDefinition/ereferral-medication-administration: StructureDefinition: The definition builds on 'https://fhir.doh.gov.ph/phcore/StructureDefinition/ph-core-medicationadministration' which is experimental, but this definition is not labeled as experimental
+WARNING: StructureDefinition/ereferral-medication-administration: StructureDefinition.snapshot.element[17].binding.extension[0]: The definition for the element 'MedicationAdministration.medication[x]' binds to the value set 'https://fhir.doh.gov.ph/phcore/ValueSet/drugs-vs' which is experimental, but this structure is not labeled as experimental
+INFORMATION: Resource: The resource StructureDefinition/ereferral-medication-administration could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/StructureDefinition-ereferral-medication-request.json ==
+WARNING: StructureDefinition/ereferral-medication-request: StructureDefinition: The definition builds on 'https://fhir.doh.gov.ph/phcore/StructureDefinition/ph-core-medicationrequest' which is experimental, but this definition is not labeled as experimental
+WARNING: StructureDefinition/ereferral-medication-request: StructureDefinition.snapshot.element[19].binding.extension[0]: The definition for the element 'MedicationRequest.medication[x]' binds to the value set 'https://fhir.doh.gov.ph/phcore/ValueSet/drugs-vs' which is experimental, but this structure is not labeled as experimental
+INFORMATION: Resource: The resource StructureDefinition/ereferral-medication-request could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/StructureDefinition-ereferral-medication-statement.json ==
+WARNING: StructureDefinition/ereferral-medication-statement: StructureDefinition: The definition builds on 'https://fhir.doh.gov.ph/phcore/StructureDefinition/ph-core-medicationstatement' which is experimental, but this definition is not labeled as experimental
+WARNING: StructureDefinition/ereferral-medication-statement: StructureDefinition.snapshot.element[17].binding.extension[0]: The definition for the element 'MedicationStatement.medication[x]' binds to the value set 'https://fhir.doh.gov.ph/phcore/ValueSet/drugs-vs' which is experimental, but this structure is not labeled as experimental
+INFORMATION: Resource: The resource StructureDefinition/ereferral-medication-statement could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/StructureDefinition-ereferral-observation.json ==
+INFORMATION: Resource: The resource StructureDefinition/ereferral-observation could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/StructureDefinition-ereferral-patient.json ==
+INFORMATION: Resource: The resource StructureDefinition/ereferral-patient could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/StructureDefinition-ereferral-practitioner-role.json ==
+INFORMATION: Resource: The resource StructureDefinition/ereferral-practitioner-role could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/StructureDefinition-ereferral-procedure.json ==
+INFORMATION: Resource: The resource StructureDefinition/ereferral-procedure could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/StructureDefinition-ereferral-provenance.json ==
+INFORMATION: Resource: The resource StructureDefinition/ereferral-provenance could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/StructureDefinition-ereferral-pwd-disability.json ==
+INFORMATION: Resource: The resource StructureDefinition/ereferral-pwd-disability could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+WARNING: StructureDefinition.where(url = 'https://fhir.doh.gov.ph/pheref/StructureDefinition/ereferral-pwd-disability'): The Implementation Guide contains no examples for this extension
+
+
+== fsh-generated/resources/StructureDefinition-ereferral-related-person.json ==
+INFORMATION: Resource: The resource StructureDefinition/ereferral-related-person could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/StructureDefinition-ereferral-service-request.json ==
+INFORMATION: Resource: The resource StructureDefinition/ereferral-service-request could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/StructureDefinition-ereferral-task.json ==
+INFORMATION: Resource: The resource StructureDefinition/ereferral-task could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/Task-ExampleERefBackReferralTaskReceived.json ==
+INFORMATION: Task/ExampleERefBackReferralTaskReceived: Task.businessStatus: Reference to draft CodeSystem https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow|0.2.0
+INFORMATION: Task/ExampleERefBackReferralTaskReceived: Task.code: Reference to draft CodeSystem https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow|0.2.0
+
+
+== fsh-generated/resources/Task-ExampleERefBackReferralTaskRequested.json ==
+INFORMATION: Task/ExampleERefBackReferralTaskRequested: Task.code: Reference to draft CodeSystem https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow|0.2.0
+
+
+== fsh-generated/resources/Task-ExampleERefTaskAccepted.json ==
+INFORMATION: Task/ExampleERefTaskAccepted: Task.businessStatus: Reference to draft CodeSystem https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow|0.2.0
+
+
+== fsh-generated/resources/Task-ExampleERefTaskCompleted.json ==
+INFORMATION: Task/ExampleERefTaskCompleted: Task.businessStatus: Reference to draft CodeSystem https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow|0.2.0
+INFORMATION: Task/ExampleERefTaskCompleted: Task.output[0].type: Reference to draft CodeSystem https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow|0.2.0
+
+
+== fsh-generated/resources/Task-ExampleERefTaskReceived.json ==
+INFORMATION: Task/ExampleERefTaskReceived: Task.businessStatus: Reference to draft CodeSystem https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow|0.2.0
+
+
+== fsh-generated/resources/Task-ExampleERefTaskReferredOnward.json ==
+INFORMATION: Task/ExampleERefTaskReferredOnward: Task.statusReason: Reference to draft CodeSystem https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow|0.2.0
+INFORMATION: Task/ExampleERefTaskReferredOnward: Task.businessStatus: Reference to draft CodeSystem https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow|0.2.0
+
+
+== fsh-generated/resources/Task-ExampleERefTaskRejected.json ==
+INFORMATION: Task/ExampleERefTaskRejected: Task.businessStatus: Reference to draft CodeSystem https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow|0.2.0
+
+
+== fsh-generated/resources/Task-ExampleERefTaskRequested.json ==
+
+
+== fsh-generated/resources/ValueSet-ereferral-receiving-response.json ==
+WARNING: Resource: The resource ValueSet/ereferral-receiving-response should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/ValueSet-ereferral-relationship-type.json ==
+WARNING: Resource: The resource ValueSet/ereferral-relationship-type should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/ValueSet-pwd-disability-type-vs.json ==
+WARNING: Resource: The resource ValueSet/pwd-disability-type-vs should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/ValueSet-vs-practitioner-role.json ==
+INFORMATION: ValueSet/vs-practitioner-role: ValueSet.compose.include[0].concept[1]: Wrong Display Name 'Nurse' for http://snomed.info/sct#265937000. Valid display is one of 3 choices: 'Nursing occupation' (en), 'Nursing occupations' (en) or 'Nursing occupation (occupation)' (en) (for the language(s) 'en'). Note that the display in the ValueSet does not have to match; this check exists to help check that it's not accidentally the wrong code
+INFORMATION: ValueSet/vs-practitioner-role: ValueSet.compose.include[0].concept[4]: Wrong Display Name 'Medical Technologist' for http://snomed.info/sct#386629007. Valid display is one of 2 choices: 'Laboratory technologist' (en) or 'Laboratory technologist (occupation)' (en) (for the language(s) 'en'). Note that the display in the ValueSet does not have to match; this check exists to help check that it's not accidentally the wrong code
+INFORMATION: ValueSet/vs-practitioner-role: ValueSet.compose.include[0].concept[5]: Wrong Display Name 'Laboratory Aide' for http://snomed.info/sct#159282002. Valid display is one of 2 choices: 'Laboratory technician' (en) or 'Laboratory technician (occupation)' (en) (for the language(s) 'en'). Note that the display in the ValueSet does not have to match; this check exists to help check that it's not accidentally the wrong code
+INFORMATION: ValueSet/vs-practitioner-role: ValueSet.compose.include[0].concept[7]: Wrong Display Name 'Dental Aide' for http://snomed.info/sct#4162009. Valid display is one of 2 choices: 'Dental assistant' (en) or 'Dental assistant (occupation)' (en) (for the language(s) 'en'). Note that the display in the ValueSet does not have to match; this check exists to help check that it's not accidentally the wrong code
+INFORMATION: ValueSet/vs-practitioner-role: ValueSet.compose.include[1]: The value set references CodeSystem 'https://fhir.doh.gov.ph/phcore/CodeSystem/PSOC' which has status 'fragment'
+INFORMATION: ValueSet/vs-practitioner-role: ValueSet.compose.include[1].concept[0]: Wrong Display Name 'Barangay Health Worker' for https://fhir.doh.gov.ph/phcore/CodeSystem/PSOC#3253. Valid display is 'Community health workers' (for the language(s) 'en'). Note that the display in the ValueSet does not have to match; this check exists to help check that it's not accidentally the wrong code
+INFORMATION: ValueSet/vs-practitioner-role: ValueSet.compose.include[2]: The value set references CodeSystem 'https://fhir.doh.gov.ph/phcore/CodeSystem/PHCW' which has status 'fragment'
+WARNING: ValueSet/vs-practitioner-role: ValueSet: Published value sets SHOULD conform to the ShareableValueSet profile, which says that the element ValueSet.experimental is mandatory, but it is not present
+WARNING: Resource: The resource ValueSet/vs-practitioner-role should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/ValueSet-vs-reason-for-referral-service-type.json ==
+INFORMATION: ValueSet/vs-reason-for-referral-service-type: ValueSet.compose.include[0].concept[1]: Wrong Display Name 'Diagnostics' for http://snomed.info/sct#165197003. Valid display is one of 2 choices: 'Diagnostic assessment' (en) or 'Diagnostic assessment (procedure)' (en) (for the language(s) 'en'). Note that the display in the ValueSet does not have to match; this check exists to help check that it's not accidentally the wrong code
+INFORMATION: ValueSet/vs-reason-for-referral-service-type: ValueSet.compose.include[0].concept[3]: Wrong Display Name 'Others' for http://snomed.info/sct#3457005. Valid display is one of 5 choices: 'Patient referral' (en), 'Patient referral, NOS' (en), 'Patient referral (procedure)' (en), 'Referral procedure' (en) or 'Referral' (en) (for the language(s) 'en'). Note that the display in the ValueSet does not have to match; this check exists to help check that it's not accidentally the wrong code
+WARNING: ValueSet/vs-reason-for-referral-service-type: ValueSet: Published value sets SHOULD conform to the ShareableValueSet profile, which says that the element ValueSet.experimental is mandatory, but it is not present
+WARNING: Resource: The resource ValueSet/vs-reason-for-referral-service-type should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/ValueSet-vs-referral-category.json ==
+INFORMATION: ValueSet/vs-referral-category: ValueSet.compose.include[0].concept[0]: Wrong Display Name 'Emergency' for http://snomed.info/sct#73770003. Valid display is one of 4 choices: 'Hospital-based outpatient emergency care center' (en), 'Hospital-based outpatient emergency care centre' (en-GB), 'Hospital-based outpatient emergency room' (en) or 'Hospital-based outpatient emergency care center (environment)' (en) (for the language(s) 'en'). Note that the display in the ValueSet does not have to match; this check exists to help check that it's not accidentally the wrong code
+INFORMATION: ValueSet/vs-referral-category: ValueSet.compose.include[0].concept[1]: Wrong Display Name 'Outpatient' for http://snomed.info/sct#440655000. Valid display is one of 2 choices: 'Outpatient environment' (en) or 'Outpatient environment (environment)' (en) (for the language(s) 'en'). Note that the display in the ValueSet does not have to match; this check exists to help check that it's not accidentally the wrong code
+WARNING: ValueSet/vs-referral-category: ValueSet: Published value sets SHOULD conform to the ShareableValueSet profile, which says that the element ValueSet.experimental is mandatory, but it is not present
+WARNING: Resource: The resource ValueSet/vs-referral-category should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
