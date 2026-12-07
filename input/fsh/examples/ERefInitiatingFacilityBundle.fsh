@@ -350,8 +350,9 @@ Description: "Blood pressure taken at Kalibo Health Center: 180/110 mmHg."
 // Linked By: Observation.encounter Reference(PHeRefEncounter)
 * encounter.reference = "urn:uuid:a86d5b74-f8b5-42c2-b27a-5faff8d84cce"
 
-// BP profile requires LOINC component codes for SystolicBP (8480-6) and DiastolicBP (8462-4) slices.
-// SNOMED component codes are co-coded per TDG REF-33.
+// The bp profile slices component.code.coding on (system, code), so the LOINC slice code comes first
+// and the SNOMED co-coding (TDG REF-33) follows. The second coding cannot match a slice; the validator
+// files that as an information-level unnamed-slice note, which input/ignoreWarnings.txt records.
 * component[0].code.coding[0] = $loinc#8480-6 "Systolic blood pressure"
 * component[=].code.coding[+] = $sct#271649006 "Systolic blood pressure"
 * component[=].valueQuantity = 180 'mm[Hg]' "mmHg"
