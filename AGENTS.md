@@ -47,8 +47,8 @@ The following scripts live in `input/` and regenerate derived content before bui
 ```bash
 python input/generate_data_dictionary_table.py
 ```
-- Reads: `input/images/data-dictionary.csv`
-- Writes: `input/includes/data-dictionary-table.html`
+- Reads: `TDG FHIR Mapping.csv` in the repo root (gitignored, so get a copy first), or another file passed with `--csv`. The committed `input/images/data-dictionary.csv` has different columns and is not the default input.
+- Writes: `input/includes/data-dictionary-table.md`
 - Path-agnostic — resolves relative to the script location.
 
 **Reference Pages (from PDFs + YAML):**
@@ -66,7 +66,7 @@ python input/generate_references.py
 
 ### Table Styling Convention
 
-All markdown tables in narrative pages must be wrapped in `<div class="ph-table" markdown="1">` to receive consistent styling from `input/includes/fragment-css.html`:
+All markdown tables in narrative pages must carry the `ph-table` class to receive consistent styling from `input/includes/fragment-css.html`. Either put `{:.ph-table}` on the line right after the table, or wrap the table in a div:
 
 ```markdown
 <div class="ph-table" markdown="1">
@@ -97,7 +97,7 @@ This ensures tables receive the `.ph-table` CSS (light headers, borders, zebra s
 - **Vocabulary**: Code systems tracked in `input/fsh/terminology/`
 - **Content**: Markdown pages in `input/pagecontent/` and images for IG documentation
 - **Examples**: Instance examples in `input/fsh/examples/`
-- **ID pattern**: Use camelCase (e.g., `eRefPatient`, `eRefServiceRequest`)
+- **ID pattern**: Use lowercase with hyphens. Profile IDs are `ereferral-{resource}` (e.g., `ereferral-patient`, `ereferral-service-request`); profile names are `ERef{Resource}` (e.g., `ERefPatient`)
 - **Branch naming**: Use hyphens, never slashes (e.g., `feat-name` not `feat/name`)
 - **Bundle entry `fullUrl`**: Always use `urn:uuid:xxx` for transaction bundle entry `fullUrl` values. The IG Publisher enforces `BUNDLE_ENTRY_URL_ABSOLUTE` — relative URLs like `Patient/Example` will fail validation. To make intra-bundle references resolve correctly, always set FSH references directly via `.reference = "urn:uuid:xxx"` instead of using `Reference(InstanceName)` so that both the `fullUrl` and the reference use the same `urn:uuid:` identifier.
 
@@ -174,7 +174,7 @@ All Organization instances in the eReferral IG must include at minimum an NHFR (
 
 | Identifier | System URL | Purpose |
 |---|---|---|
-| NHFR | `https://fhir.doh.gov.ph/phcore/Identifier/doh-nhfr-code` | DOH National Health Facility Registry code |
+| NHFR | `https://nhfr.doh.gov.ph/` | DOH National Health Facility Registry code |
 | HCPN | `https://fhir.doh.gov.ph/phcore/Identifier/hcpn-code` | Health Care Provider Network identifier |
 
 ### Organization Example Pattern
@@ -183,10 +183,10 @@ All Organization instances in the eReferral IG must include at minimum an NHFR (
 Instance: ExampleOrganizationFacility
 InstanceOf: PHCoreOrganization
 * name = "Example Health Center"
-* identifier[0].system = "https://fhir.doh.gov.ph/phcore/Identifier/doh-nhfr-code"
-* identifier[0].value = "FAC-12345"
-* identifier[+].system = "https://fhir.doh.gov.ph/phcore/Identifier/hcpn-code"
-* identifier[=].value = "Aklan HCPN"
+* identifier[NhfrCode].system = "https://nhfr.doh.gov.ph/"
+* identifier[NhfrCode].value = "3056"
+* identifier[HcpnSite].system = "https://fhir.doh.gov.ph/phcore/Identifier/hcpn-code"
+* identifier[HcpnSite].value = "Aklan HCPN"
 * address.line = "123 Hospital Road"
 * address.postalCode = "5600"
 * address.country = "PH"
@@ -200,7 +200,7 @@ InstanceOf: PHCoreOrganization
 
 ## Dependencies
 
-This IG extends the **PH Core IG** (`fhir.ph.core`). For the complete and current list of inherited profiles, extensions, and terminology, see the PH Core IG at [build.fhir](https://build.fhir.org/ig/UP-Manila-SILab/ph-core) or the [PH Core Repository](https://github.com/UP-Manila-SILab/ph-core).
+This IG extends the **PH Core IG** (`fhir.ph.core`). For the complete and current list of inherited profiles, extensions, and terminology, see the PH Core IG at [build.fhir](https://build.fhir.org/ig/UPM-NTHC/ph-core) or the [PH Core Repository](https://github.com/UPM-NTHC/ph-core).
 
 ## Debugging Tips
 
@@ -213,8 +213,8 @@ This IG extends the **PH Core IG** (`fhir.ph.core`). For the complete and curren
 
 ## Resources
 
-- **PH eReferral Repository**: https://github.com/ph-ereferral-organization/ph-ereferral
-- **PH Core Repository**: https://github.com/UP-Manila-SILab/ph-core
+- **PH eReferral Repository**: https://github.com/UPM-NTHC/ph-ereferral
+- **PH Core Repository**: https://github.com/UPM-NTHC/ph-core
 - **Publisher**: https://github.com/HL7/fhir-ig-publisher
 - **SUSHI/FSH**: https://fshschool.org/
 
