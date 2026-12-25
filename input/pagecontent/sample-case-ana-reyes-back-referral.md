@@ -188,7 +188,7 @@ This records receipt of the back referral and closes the loop in this example.
 | --- | --- |
 | Has my referral been answered with a back referral? | `GET /ServiceRequest?based-on=ServiceRequest/{forward-sr-id}` |
 | Which back referrals are waiting at my facility? | `GET /Task?code=https://fhir.doh.gov.ph/pheref/CodeSystem/ereferral-workflow%7Cback-referral&owner=Organization/{khc-id}&status=requested` |
-| What did the receiving facility send back? | `GET /ServiceRequest/{back-referral-sr-id}?_include=ServiceRequest:supporting-info` (where supported) |
+| What did the receiving facility send back? | `GET /ServiceRequest/{back-referral-sr-id}`, then read each `supportingInfo` reference |
 
 </div>
 
