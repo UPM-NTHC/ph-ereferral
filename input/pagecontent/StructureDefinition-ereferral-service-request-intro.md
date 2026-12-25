@@ -251,9 +251,9 @@ Implementers should use the following identifier systems for Philippine healthca
 
 | Identifier Type | System URL | Description |
 |-----------------|------------|-------------|
-| Philippine Health Insurance (PhilHealth) | `urn:oid:2.16.840.1.113883.2.9.4.3.2` | Patient PhilHealth ID |
-| Professional Regulation Commission (PRC) | `urn:oid:2.16.840.1.113883.2.9.4.3.3` | Practitioner license |
-| National Health Facility Registry (NHFR) | `urn:oid:2.16.840.1.113883.2.9.4.1.1` | Facility identifier |
+| Philippine Health Insurance (PhilHealth) | `http://philhealth.gov.ph/fhir/Identifier/philhealth-id` | Patient PhilHealth ID |
+| Professional Regulation Commission (PRC) | `https://www.prc.gov.ph` | Practitioner license |
+| National Health Facility Registry (NHFR) | `https://nhfr.doh.gov.ph/` | Facility identifier |
 {:.ph-table}
 
 ---
