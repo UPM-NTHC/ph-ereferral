@@ -6,11 +6,10 @@ Description: "Profile for tracking audit trail of eReferral actions including si
 
 
 // Reference constraint: target must be eReferral ServiceRequest
-* target only Reference(ERefServiceRequest)
+* target only Reference(ERefServiceRequest or ERefBackReferralServiceRequest)
 
 // TDG Row REF-3: "Date & Time of Signature"
 * recorded MS
-* recorded insert ObligationOptional
 
 // TDG Row REF-4: "Professional Signature" -> Provenance.signature with child constraints per issue #31
 // Must Support and cardinality for professional signature (REF-4)

@@ -39,13 +39,11 @@ Description: "Patient profile for the Philippine eReferral system. Extends PHCor
 // Address requirements for referral
 // PHCorePatient already provides PSGC extensions via PHCoreAddress
 * address MS
-* address insert ObligationOptional
 * address ^short = "Patient Address"
 * address ^definition = "Current residence address of the patient. Use PHCoreAddress extensions for PSGC-coded barangay, city/municipality, and province. (REF-27)"
 
 // Telecom requirements
 * telecom MS
-* telecom insert ObligationOptional
 * telecom ^short = "Contact Number"
 * telecom ^definition = "Patient's contact information including phone numbers and email addresses. (REF-28)"
 * telecom.system from http://hl7.org/fhir/ValueSet/contact-point-system (required)
@@ -53,13 +51,10 @@ Description: "Patient profile for the Philippine eReferral system. Extends PHCor
 
 // Make key referral demographics required as per TDG mapping
 * name 1.. MS
-* name insert ObligationRequired
 
 * gender 1.. MS
-* gender insert ObligationRequired
 
 * birthDate 1.. MS
-* birthDate insert ObligationRequired
 
 
 // Civil status (BREF-15, back referral form)

@@ -7,7 +7,7 @@ Description: "Encounter profile for the Philippine eReferral system. Extends PHC
 * subject only Reference(ERefPatient)
 
 // TDG for Receiving Facility
-* basedOn only Reference(ERefServiceRequest)
+* basedOn only Reference(ERefServiceRequest or ERefBackReferralServiceRequest)
 
 
 * reasonReference only Reference(ERefCondition or ERefObservation or ERefProcedure)

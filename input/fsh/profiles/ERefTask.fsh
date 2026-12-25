@@ -32,7 +32,7 @@ Description: "Task profile for Philippine eReferral workflow management. Tracks 
 // -----------------------------------------------------------------------------
 * focus 1..1 MS
 * focus insert ObligationRequired
-* focus only Reference(ERefServiceRequest)
+* focus only Reference(ERefServiceRequest or ERefBackReferralServiceRequest)
 
 // -----------------------------------------------------------------------------
 // requester: PH Core has 0..1 (NOT MS), TDG requires 1..1 MS

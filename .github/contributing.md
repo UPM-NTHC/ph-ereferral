@@ -126,9 +126,11 @@ Map cardinality constraints to Must Support flags and obligation extensions:
 * status insert ObligationRequired
 
 // Optional element
-* birthDate 0..1 MS
-* birthDate insert ObligationOptional
+* maritalStatus 0..1 MS
+* maritalStatus insert ObligationOptional
 ```
+
+Do not insert obligations on an element that already inherits them from its parent profile. SUSHI merges the two and produces malformed extensions (#196).
 
 #### Rule 4: Example-Driven
 
@@ -270,8 +272,8 @@ Title: "ERefPatient"
 Description: "Patient profile for Philippine eReferral."
 
 // 3. Rules
-* name 1..*
-* name insert ObligationRequired
+* maritalStatus MS
+* maritalStatus insert ObligationOptional
 
 // 4. Invariants
 Invariant: ereferral-patient-1

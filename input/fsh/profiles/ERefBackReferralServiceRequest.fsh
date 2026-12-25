@@ -12,12 +12,25 @@
 // =============================================================================
 
 Profile: ERefBackReferralServiceRequest
-Parent: ERefServiceRequest
+Parent: ERefServiceRequestBase
 Id: ereferral-back-referral-service-request
 Title: "PH eReferral Back Referral ServiceRequest"
 Description: "Back referral (return referral) from the receiving facility to the referring or destination facility after the patient is discharged. Carries the discharge summary, final diagnosis, management, discharge medications, and follow-up instructions. Linked to the original forward referral through ServiceRequest.basedOn."
 
 * ^purpose = "Supports the back referral steps of the PH eReferral minimum viable workflow: fill out the back referral form, instruct the patient about follow-up, send the patient home with the back referral form, record the back referral in the registry, and receive the back referral at the destination facility (DOH AO 2020-0019 two-way referral)."
+
+// -----------------------------------------------------------------------------
+// Obligations on elements whose constraints are inherited from ERefServiceRequestBase.
+// Obligations on the elements profiled below are next to those elements.
+// -----------------------------------------------------------------------------
+* requester insert ObligationRequired
+* relevantHistory insert ObligationOptional
+* category insert ObligationOptional
+* intent insert ObligationOptional
+* occurrence[x] insert ObligationOptional
+* reasonCode insert ObligationOptional
+* subject insert ObligationOptional
+* note insert ObligationOptional
 
 // -----------------------------------------------------------------------------
 // Link to the forward referral (D-009)

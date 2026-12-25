@@ -111,6 +111,8 @@ PH Core provides the **parent/base profiles** used by this IG. PH eReferral:
 - Documents the complete referral lifecycle from creation to fulfillment
 - Provides RESTful API guidance for referral operations
 
+**Receiving data:** PH Core profiles list only a populate obligation for clients. Clients must also handle the data they receive, as described in [PH Core Client and Server conformance](https://build.fhir.org/ig/UPM-NTHC/ph-core/client-server-conformance.html).
+
 This layered approach enables reuse of common PH Core definitions while addressing the specific needs of HCPN referral workflows mandated by the [UHC Act](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/86448).
 
 ## Contributors

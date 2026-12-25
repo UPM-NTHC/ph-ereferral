@@ -14,7 +14,6 @@ Description: "Discharge medication prescribed by the receiving facility and shar
 
 // BREF-24: generic name, strength, dosage form and route
 * medication[x] MS
-* medication[x] insert ObligationRequired
 * medication[x] ^short = "Discharge medicine (BREF-24)"
 * medication[x] ^comment = "The EMR form holds generic name, strength, dosage form and route in one cell. Send coding when available (Philippine National Formulary, ATC or SNOMED CT) and always send text with the full form entry."
 
