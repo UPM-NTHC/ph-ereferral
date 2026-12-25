@@ -47,16 +47,16 @@ Expected SUSHI result:
 - The summary reports `0 Errors`.
 - If `fhir.ph.core#dev` is not cached locally, SUSHI may fall back to the locally available PH Core package. Record that package state in test evidence.
 
-Run the full IG build on Windows:
-
-```bat
-_genonce.bat
-```
-
-Run the full IG build on macOS or Linux:
+Download the IG Publisher (use `curl.exe` in Windows PowerShell):
 
 ```bash
-./_genonce.sh
+curl -L https://github.com/HL7/fhir-ig-publisher/releases/latest/download/publisher.jar -o input-cache/publisher.jar --create-dirs
+```
+
+Run the full IG build:
+
+```bash
+java -jar input-cache/publisher.jar -ig .
 ```
 
 Run the Publisher directly in offline terminology mode:
@@ -163,7 +163,7 @@ Optional fixtures:
 Available checks:
 
 - `sushi .` checks FSH syntax, generates JSON resources, and catches duplicate instance names.
-- `_genonce.bat` or `./_genonce.sh` runs the project build path.
+- `java -jar input-cache/publisher.jar -ig .` runs the full project build.
 - `java -jar input-cache/publisher.jar -ig . -tx n/a` runs an offline Publisher build that can be used when terminology server access is slow or unavailable.
 - GitHub Actions runs repository validation on pull requests according to `.github/workflows/validate-docs.yml`.
 

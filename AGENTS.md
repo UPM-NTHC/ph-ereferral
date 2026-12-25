@@ -4,19 +4,11 @@
 
 ### Full IG Build (IG Publisher)
 
-**macOS/Linux:**
-- **One-time build**: `./_genonce.sh` (auto-detects online/offline)
-- **Interactive menu**: `./_build.sh` then select:
-  - **Option 2**: Full build (with terminology server) - echo "2" | ./_build.sh
-  - **Option 4**: Build without TX server (offline, faster for large codesystems) - echo "4" | ./_build.sh
-
-**Windows:**
-- **One-time build**: `_genonce.bat` (auto-detects online/offline)
-- **Interactive menu**: `_build.bat` then select Option 2 or 4 - echo "2" | ./_build.bat or - echo "4" | ./_build.bat
-
 **Direct commands (all platforms):**
 - With terminology: `java -jar input-cache/publisher.jar -ig .`
 - Offline (no TX): `java -jar input-cache/publisher.jar -ig . -tx n/a`
+
+**Helper scripts** (`_genonce`, `_updatePublisher`, etc.): do not commit them, they fail the CI QA check. For local use, copy them from [HL7/ig-publisher-scripts](https://github.com/HL7/ig-publisher-scripts); they are gitignored.
 
 ### Quick Build (SUSHI only) - Avoid
 - Optional for profile checks, but not when testing examples/ and pagecontent/ items
@@ -29,15 +21,14 @@
 
 ### Other Commands
 
-**Update publisher:**
-- macOS/Linux: `./_updatePublisher.sh`
-- Windows: `_updatePublisher.bat`
+**Download or update the publisher** (`curl.exe` in Windows PowerShell):
+```bash
+curl -L https://github.com/HL7/fhir-ig-publisher/releases/latest/download/publisher.jar -o input-cache/publisher.jar --create-dirs
+```
 
-**Clean temp directories:**
-- macOS/Linux: `./_build.sh clean`
-- Windows: `_build.bat clean`
+**Clean generated directories:** delete `fsh-generated/`, `output/`, `temp/` and `template/`. All are gitignored and rebuilt by the next publisher run.
 
-> **Pattern:** [Local Build Parity](https://fhirpatterns.net/ig-authoring-patterns/patterns/local-build-parity/) — The equivalent macOS/Linux/Windows build scripts above follow this pattern: every developer should be able to reproduce the CI build locally. See also [GitHub Actions Pipeline](https://fhirpatterns.net/ig-authoring-patterns/patterns/github-actions-pipeline/) for the CI workflow structure in `.github/workflows/`.
+> **Pattern:** [Local Build Parity](https://fhirpatterns.net/ig-authoring-patterns/patterns/local-build-parity/) — The direct commands above follow this pattern: every developer should be able to reproduce the CI build locally. See also [GitHub Actions Pipeline](https://fhirpatterns.net/ig-authoring-patterns/patterns/github-actions-pipeline/) for the CI workflow structure in `.github/workflows/`.
 
 ### Content Generation Scripts
 
@@ -227,7 +218,7 @@ This IG applies patterns from the [FHIR Pattern Languages](https://fhirpatterns.
 | Pattern | Relevance to this repo |
 |---|---|
 | [Standard IG Layout](https://fhirpatterns.net/ig-authoring-patterns/patterns/standard-ig-layout/) | `input/` directory structure, file placement conventions |
-| [Local Build Parity](https://fhirpatterns.net/ig-authoring-patterns/patterns/local-build-parity/) | `_genonce.sh` / `_build.sh` scripts match CI behaviour |
+| [Local Build Parity](https://fhirpatterns.net/ig-authoring-patterns/patterns/local-build-parity/) | The direct publisher commands match what CI runs |
 | [GitHub Actions Pipeline](https://fhirpatterns.net/ig-authoring-patterns/patterns/github-actions-pipeline/) | `.github/workflows/validate-docs.yml` CI pipeline |
 | [Issue Templates](https://fhirpatterns.net/ig-authoring-patterns/patterns/issue-templates/) | Structured issue types in `.github/ISSUE_TEMPLATE/` |
 | [PR Templates & CODEOWNERS](https://fhirpatterns.net/ig-authoring-patterns/patterns/pr-templates-and-codeowners/) | PR checklist and review ownership |

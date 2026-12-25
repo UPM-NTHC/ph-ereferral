@@ -209,9 +209,9 @@ When profiles reference other resources, follow this priority:
    sushi .
 
    # Build the IG
-   ./_genonce.sh  # macOS/Linux
-   _genonce.bat   # Windows
+   java -jar input-cache/publisher.jar -ig .
    ```
+   See [Building & Validating](#building--validating) if you do not have `publisher.jar` yet.
 5. **Commit:**
    ```bash
    git commit -m "Description (#N)"
@@ -385,20 +385,21 @@ git config --global user.email "your.email@example.com"
    sushi .
    ```
 
-3. **Update IG Publisher**
+3. **Download or Update IG Publisher** (use `curl.exe` in Windows PowerShell)
    ```bash
-   ./_updatePublisher.sh  # macOS/Linux
-   _updatePublisher.bat   # Windows
+   curl -L https://github.com/HL7/fhir-ig-publisher/releases/latest/download/publisher.jar -o input-cache/publisher.jar --create-dirs
    ```
 
 4. **Build the IG**
    ```bash
-   ./_genonce.sh  # macOS/Linux
-   _genonce.bat   # Windows
+   java -jar input-cache/publisher.jar -ig .
    ```
+   Add `-tx n/a` to build offline, without the terminology server.
 
 5. **Preview**
    Open `output/index.html` in your browser.
+
+> **Do not commit build scripts** (`_genonce`, `_updatePublisher`, etc.). They fail the CI QA check. For local use, copy them from [HL7/ig-publisher-scripts](https://github.com/HL7/ig-publisher-scripts); they are gitignored.
 
 ---
 
