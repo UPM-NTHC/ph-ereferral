@@ -126,7 +126,8 @@ Description: "Ana Luisa Reyes, 38-year-old female, G2P1, 32 weeks AOG, from Bara
 * maritalStatus = http://terminology.hl7.org/CodeSystem/v3-MaritalStatus#M "Married"
 
 // Next of Kin — Husband (REF-29, profile requires contact.relationship + contact.name)
-* contact.relationship[0] = http://terminology.hl7.org/CodeSystem/v3-RoleCode#HUSB "Husband"
+* contact.relationship[0] = http://terminology.hl7.org/CodeSystem/v2-0131#N "Next-of-Kin"
+* contact.relationship[0].text = "Husband"
 * contact.name.use = #official
 * contact.name.family = "Reyes"
 * contact.name.given[0] = "Roberto"

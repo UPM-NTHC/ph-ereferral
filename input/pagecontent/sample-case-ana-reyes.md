@@ -45,6 +45,7 @@ This tutorial walks you through the complete eReferral initiation workflow using
 | **Address** | Area 4, Barangay Mabuhay, Kalibo, Aklan |
 | **PhilHealth ID** | 78-658064775-3 |
 | **PhilSys ID** | 7731-0812-4491-0326 |
+| **Next of Kin** | Roberto Reyes (husband) |
 | **Blood Pressure** | 180/110 mmHg (Severe Hypertension) |
 | **Heart Rate** | 112 bpm |
 | **Respiratory Rate** | 24/min |
@@ -97,7 +98,7 @@ The eReferral IG uses codes from multiple terminology systems. Here is how to ve
 | `http://terminology.hl7.org/CodeSystem/condition-category` | Condition Category | problem-list-item, encounter-diagnosis |
 | `http://terminology.hl7.org/CodeSystem/observation-category` | Observation Category | vital-signs, laboratory, imaging, survey, etc. |
 | `http://terminology.hl7.org/CodeSystem/v3-ActCode` | HL7 v3 ActCode | Encounter class (AMB, EMER, IMP, etc.) |
-| `http://terminology.hl7.org/CodeSystem/v3-RoleCode` | HL7 v3 RoleCode | Contact relationships (HUSB, WIFE, etc.) |
+| `http://terminology.hl7.org/CodeSystem/v2-0131` | HL7 v2 Contact Role (Table 0131) | Patient contact relationships (N = Next-of-Kin, etc.) |
 | `http://terminology.hl7.org/CodeSystem/v3-DataOperation` | HL7 v3 DataOperation | Provenance activity (CREATE, UPDATE, etc.) |
 | `urn:iso-astm:E1762-95:2013` | Signature Type Codes | Digital signature types |
 {:.ph-table}
@@ -248,7 +249,7 @@ Accept: application/fhir+json
           ]
         }],
         "contact": [{
-          "relationship": [{"coding": [{"system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "HUSB"}]}],
+          "relationship": [{"coding": [{"system": "http://terminology.hl7.org/CodeSystem/v2-0131", "code": "N"}], "text": "Husband"}],
           "name": {"use": "official", "family": "Reyes", "given": ["Roberto"]}
         }]
       },
