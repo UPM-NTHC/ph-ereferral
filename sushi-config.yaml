@@ -89,6 +89,7 @@ menu:
     Logical Information Model: logical-information-model.html
   Artifacts:
     Artifacts Summary: artifacts.html
+    Server CapabilityStatement: CapabilityStatement-ereferral-server-capability-statement.html
     Table of Contents: toc.html
   References:
     Data Dictionary: data-dictionary.html
