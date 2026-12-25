@@ -28,6 +28,10 @@ RuleSet: CapSearchParam(name, type, definition, exp, doc)
 * rest[0].resource[=].searchParam[=].type = #{type}
 * rest[0].resource[=].searchParam[=].documentation = {doc}
 
+RuleSet: CapInclude(value, exp)
+* rest[0].resource[=].searchInclude[+] = "{value}"
+* insert CapExpectation(rest[0].resource[=].searchInclude[=], {exp})
+
 RuleSet: CapRevInclude(value, exp)
 * rest[0].resource[=].searchRevInclude[+] = "{value}"
 * insert CapExpectation(rest[0].resource[=].searchRevInclude[=], {exp})
