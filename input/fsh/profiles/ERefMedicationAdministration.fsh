@@ -19,7 +19,6 @@ Description: "Profile for medications administered to patients in the Philippine
 * status insert ObligationRequired
 
 * medication[x] MS
-* medication[x] insert ObligationRequired
 
 
 * subject MS

@@ -15,6 +15,7 @@ Description: "The admission or visit at the receiving facility that ends in disc
 
 // Link to the forward referral that brought the patient in
 * basedOn 1..* MS
+* basedOn only Reference(ERefServiceRequest)
 * basedOn insert ObligationRequired
 * basedOn ^short = "The forward referral that led to this encounter"
 
@@ -31,7 +32,6 @@ Description: "The admission or visit at the receiving facility that ends in disc
 
 // BREF-04, BREF-05 Attending physician
 * participant 1..* MS
-* participant insert ObligationRequired
 * participant.type MS
 * participant.type insert ObligationOptional
 * participant.type ^short = "ATND (attender) for the attending physician"
@@ -42,5 +42,4 @@ Description: "The admission or visit at the receiving facility that ends in disc
 
 // BREF-08, BREF-10 Receiving facility returning the patient
 * serviceProvider 1..1 MS
-* serviceProvider insert ObligationRequired
 * serviceProvider ^short = "Receiving facility returning the patient (BREF-08, BREF-10)"

@@ -15,7 +15,5 @@ Description: "RelatedPerson profile for the Philippine eReferral system. This pr
 * patient ^definition = "The patient this related person is associated with. RelatedPerson.patient remains required by the inherited FHIR structure, while use of a separate RelatedPerson resource in an eReferral is optional."
 
 * name MS
-* name insert ObligationOptional
 
 * telecom MS
-* telecom insert ObligationOptional

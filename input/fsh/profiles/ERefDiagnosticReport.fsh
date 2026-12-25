@@ -14,7 +14,7 @@ Description: "Diagnostic report profile for laboratory, diagnostic imaging, path
 
 * basedOn MS
 * basedOn insert ObligationOptional
-* basedOn only Reference(ERefServiceRequest)
+* basedOn only Reference(ERefServiceRequest or ERefBackReferralServiceRequest)
 
 * subject MS
 * subject insert ObligationOptional

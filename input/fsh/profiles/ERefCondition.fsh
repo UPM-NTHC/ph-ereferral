@@ -10,19 +10,15 @@ Description: "Condition profile for diagnoses, problems, or clinical conditions 
 
 
 * subject MS
-* subject insert ObligationOptional
 * subject only Reference(ERefPatient)
 
 * encounter MS
-* encounter insert ObligationOptional
 * encounter only Reference(ERefEncounter)
 
 
 // TDG REF-31	Chief Complaint	Presenting complaint
 * category MS
   * ^definition = "Chief complaint: problem-list-item | Working Impression: encounter-diagnosis"
-* category insert ObligationOptional
 
 // TDG REF-32	Clinical History
 * note MS
-* note insert ObligationOptional

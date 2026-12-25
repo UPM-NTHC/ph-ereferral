@@ -27,7 +27,6 @@ Description: "Treatment regimen the patient was started on, resumed, or not give
 
 // BREF-26: treatment regimen
 * medication[x] MS
-* medication[x] insert ObligationRequired
 * medication[x] ^short = "Treatment regimen (BREF-26)"
 
 * subject MS
