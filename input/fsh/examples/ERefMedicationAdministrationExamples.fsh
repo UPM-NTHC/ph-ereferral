@@ -1,5 +1,6 @@
 // Supporting resources defined in ERefInitiatingFacilityBundle.fsh:
 //   - ExampleERefPatient
+//   - ExampleERefSubmissionEncounter
 
 Instance: ExampleERefMedicationAdministrationAntibiotic
 InstanceOf: ERefMedicationAdministration
@@ -10,6 +11,8 @@ Description: "Example IV antibiotic administration for a patient with suspected 
 * status = #completed
 * medicationReference = Reference(ExampleERefMedicationAntibiotic)
 * subject = Reference(ExampleERefPatient)
+// context (MS): the Kalibo Health Center visit where the referral was made
+* context = Reference(ExampleERefSubmissionEncounter)
 * effectivePeriod.start = "2026-06-18T08:00:00+08:00"
 * effectivePeriod.end = "2026-06-18T08:30:00+08:00"
 * performer.actor = Reference(ExampleERefPractitionerSubmission)
@@ -29,7 +32,7 @@ Description: "Example chronic medication administration (antihypertensive) demon
 * medicationReference = Reference(ExampleERefMedicationTwinact)
 * subject = Reference(ExampleERefPatient)
 * effectiveDateTime = "2026-06-18T07:00:00+08:00"
-// context removed — ExampleERefEncounter does not exist yet. Can be restored when encounter example is created.
+// context omitted: this 07:00 dose was before the 08:00 Kalibo Health Center visit
 * performer.actor = Reference(ExampleERefPractitionerSubmission)
 * performer.function = $sct#158965000 "Medical practitioner"
 * dosage.route = $sct#26643006 "Oral route"
