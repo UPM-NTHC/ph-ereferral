@@ -14,4 +14,13 @@ obligation-systematic-review.md
 \[TDG Internal] FHIR Mapping v0.1 - \[CLEAN 20260605] Synchronous TDG FHIR Mapping.csv
 download.txt
 mermaid.md
+# HL7 helper scripts: optional local copies, never committed (the IG Publisher reports them as a QA error)
+/_build.bat
+/_build.sh
+/_gencontinuous.bat
+/_gencontinuous.sh
+/_genonce.bat
+/_genonce.sh
+/_updatePublisher.bat
+/_updatePublisher.sh
 TDG FHIR Mapping.csv

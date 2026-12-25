@@ -58,7 +58,7 @@ jobs:
         uses: docker://hl7fhir/ig-publisher-base:latest
         with:
           # Clean up cached PH Core packages to force refresh, then run the publisher
-          args: bash -c "rm -rf ~/.fhir/packages/fhir.ph.core#* && java -Xms19000m -Xmx19000m -jar ./input-cache/publisher.jar -ig . -tx http://tx.fhir.org"
+          args: bash -c "rm -rf ~/.fhir/packages/fhir.ph.core#* && java -Xmx8g -jar ./input-cache/publisher.jar -ig . -tx http://tx.fhir.org"
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
