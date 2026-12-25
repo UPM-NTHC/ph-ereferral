@@ -264,9 +264,10 @@ Servers may not support PATCH; PUT is the baseline for the connectathon. To chan
 | ServiceRequest (referral) | Yes | `ServiceRequest?identifier={sr-system}\|{sr-value}` + `identifier` |
 | Task | No | `Task?focus:ServiceRequest.identifier={sr-system}\|{sr-value}` |
 | Back-referral ServiceRequest | Yes, and `basedOn` → forward referral by identifier | `ServiceRequest?based-on:ServiceRequest.identifier={sr-system}\|{sr-value}` |
-| Encounter | No | `Encounter?based-on:ServiceRequest.identifier={sr-system}\|{sr-value}` |
-| Condition, Observation, Procedure, DiagnosticReport, MedicationRequest | No | `Condition?encounter.based-on:ServiceRequest.identifier={sr-system}\|{sr-value}` (substitute the resource type) |
-| MedicationStatement | No | `MedicationStatement?context.based-on:ServiceRequest.identifier={sr-system}\|{sr-value}` |
+| Encounter (receiving facility) | No | `Encounter?based-on:ServiceRequest.identifier={sr-system}\|{sr-value}` |
+| Condition, Observation, Procedure, DiagnosticReport, MedicationRequest (receiving facility) | No | `Condition?encounter:Encounter.based-on:ServiceRequest.identifier={sr-system}\|{sr-value}` (substitute the resource type) |
+| Encounter and clinical data (referring facility) | No | `ServiceRequest?identifier={sr-system}\|{sr-value}&_include=ServiceRequest:encounter`, then `Condition?encounter=Encounter/{id}` |
+| MedicationStatement | No | `MedicationStatement?context:Encounter.based-on:ServiceRequest.identifier={sr-system}\|{sr-value}` |
 | Provenance | No | `Provenance?target:ServiceRequest.identifier={sr-system}\|{sr-value}` |
 
 </div>
@@ -313,7 +314,7 @@ Use the `?identifier=` form inside a transaction Bundle; add the same `identifie
 
 | Who asks | Question | Query |
 | --- | --- | --- |
-| Receiving | New referrals assigned to me | `GET [base]/Task?owner:identifier=https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role\|{role}&status=requested` |
+| Receiving | New referrals assigned to me | `GET [base]/Task?owner:PractitionerRole.identifier=https://fhir.doh.gov.ph/pheref/Identifier/practitioner-role\|{role}&status=requested` |
 | Referring | What happened to my referral | `GET [base]/Task?focus:ServiceRequest.identifier={sr-system}\|{sr-value}` |
 | Referring | Was my referral already received by the server | `GET [base]/ServiceRequest?identifier={sr-system}\|{sr-value}` |
 | Either | Referral with its Task, back referral and Encounter | `GET [base]/ServiceRequest?identifier={sr-system}\|{sr-value}&_revinclude=Task:focus&_revinclude=ServiceRequest:based-on&_revinclude=Encounter:based-on` |
